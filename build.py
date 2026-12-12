@@ -1,5 +1,5 @@
 import re
-S='/tmp/claude-0/s/468708000297/scratchpad/'
+S='src/'
 ad_css=open(S+'ad_css.txt').read()
 ad_html=open(S+'ad_html.txt').read()
 js_old=open(S+'js_old.txt').read()
