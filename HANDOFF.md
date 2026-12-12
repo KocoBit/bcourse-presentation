@@ -5,9 +5,12 @@
 A코스는 다른 분이 먼저 발표하고, 그 직후 올라가서 이 자료로 발표한다.
 형식: HTML 한 파일 인터랙티브 프레젠테이션 (1920×1080 무대, → 키만으로 모든 단계 진행).
 
+- 깃허브 저장소: https://github.com/KocoBit/bcourse-presentation (main 푸시 → GitHub Pages 자동 배포)
+- 발표용 주소: https://kocobit.github.io/bcourse-presentation/
 - 게시된 아티팩트: https://claude.ai/artifact/HmSEu2JA71EE4n1HfdBQBo
   (slug `87c67fb7-be04-4157-87d5-dc7699b13d3e`, 최신 버전 `1797068487-b73a`, read: owner)
-- 새 세션에서 소스를 얻는 법: `read_artifact`로 위 slug를 읽으면 index.html 전체가 나온다.
+- 새 세션에서는 저장소를 붙이면 된다. index.html은 `python3 build.py`로 생성한다(src/ 안의 광고 CSS·HTML·JS 조각을 조립). 직접 index.html을 고치지 말고 build.py를 고친 뒤 생성한다.
+- 수정 후: `python3 build.py` → `node shot2.js`로 전 장 캡처 확인 → 커밋·푸시(사이트 자동 갱신) → 아티팩트 재게시 + 파일 전송.
 - 파일명: `B코스 설명회.html` (index.html과 동일 내용)
 
 ## 스타일 원칙 (사용자 확정)
