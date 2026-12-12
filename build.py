@@ -137,6 +137,59 @@ button:focus-visible{outline:4px solid #fff;outline-offset:4px}
 .sup div{height:230px;border-radius:24px;background:var(--panel);border:2px solid var(--line);padding:0 30px;display:flex;flex-direction:column;justify-content:center}
 .sup b{font-size:44px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
 .sup span{font-size:26px;color:var(--dim);font-weight:600}
+/* 순위표 */
+.rk{flex:1;display:grid;grid-template-columns:150px repeat(3,1fr);gap:18px}
+.rk .lab{display:grid;grid-template-rows:70px 170px 170px;gap:18px}
+.rk .lab span,.rk .yr span{display:flex;align-items:center;font-size:40px;font-weight:800;color:var(--dim)}
+.rk .yr{display:grid;grid-template-rows:70px 170px 170px;gap:18px}
+.rk .yr span{justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px}
+.rk .yr div{border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:900;letter-spacing:-.02em}
+.rk .yr .x1{background:var(--ac);color:#0A0D14;box-shadow:0 0 60px rgba(200,255,77,.25)}
+.rk .yr .x2{background:var(--panel);border:2px solid var(--line);color:var(--dim)}
+/* 점 그리드 */
+.wl{flex:none;width:900px}
+.wl .line{font-size:72px}
+.waf{display:grid;grid-template-columns:repeat(12,40px);gap:12px}
+.waf i{width:40px;height:40px;border-radius:50%;background:#1B2030;transition:background .25s,transform .25s;transform:scale(.6)}
+.waf i.on{background:var(--ac);transform:none;box-shadow:0 0 18px rgba(200,255,77,.35)}
+.waf i.off{transform:none}
+.wkey{margin-top:26px;font-size:26px;color:var(--dim);font-weight:600}
+.wkey b{color:var(--ac)}
+/* 궤도 */
+.orb{position:relative;width:940px;height:860px;flex:none}
+.orb .o{position:absolute;left:50%;top:50%;border:2px solid #2A3040;border-radius:50%;animation:spin 40s linear infinite}
+.orb .o::after{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 20px var(--ac)}
+.orb .o1{width:720px;height:640px;margin:-320px 0 0 -360px}
+.orb .o2{width:440px;height:400px;margin:-200px 0 0 -220px;animation-duration:24s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb .core{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E4FF9A,var(--ac) 45%,#7DA81E);color:#0A0D14;display:flex;align-items:center;justify-content:center;text-align:center;font-size:54px;font-weight:900;line-height:1.1;z-index:1}
+.orb .glow{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,77,.35),rgba(200,255,77,0) 62%);animation:breath 2.4s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.15);opacity:.7}}
+.orb .nd{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:var(--panel);border:2px solid #3a4356;border-radius:22px;padding:18px 30px;text-align:center;font-size:42px;font-weight:900;white-space:nowrap;z-index:2}
+.orb .nd.b{transform:translate(-50%,-50%) scale(.6)}
+.orb .nd.b.in{transform:translate(-50%,-50%)}
+.orb .nd small{display:block;font-size:24px;font-weight:600;color:var(--ac);margin-top:6px}
+.orbtxt{margin-left:40px;flex:1}
+/* 도미노 */
+.dom{display:grid;grid-template-columns:150px repeat(5,1fr);gap:16px;margin-top:44px;width:100%}
+.dom .rl{display:flex;align-items:center;font-size:34px;font-weight:800;color:var(--dim)}
+.dom .rl.ac{color:var(--ac)}
+.dom .t{height:132px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:31px;white-space:nowrap;font-weight:900;letter-spacing:-.02em;padding:0 10px}
+.dom .t small{font-size:19px;font-weight:600;margin-top:6px;opacity:.75}
+.dom .t.d{background:var(--ac);color:#0A0D14;transform-origin:50% 100%;transform:perspective(900px) rotateX(-88deg);opacity:.2;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.dom .t.d.fall{transform:none;opacity:1}
+.dom .t.l{border:2px dashed #3B4356;color:var(--dim)}
+/* 사람 */
+.ppl{display:flex;gap:34px}
+.ppl .p{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:32px;font-weight:800}
+.ppl svg{width:110px;height:140px}
+.ppl .c svg{fill:var(--ac)}.ppl .c{color:var(--ac)}
+.ppl .it svg{fill:#E8ECF4}
+/* 로드맵 연결선 */
+.tl{position:relative}
+.tl .col{position:relative}
+.tl .col::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:8px;border-radius:24px 24px 0 0;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .6s .15s}
+.tl .col.in::before{transform:none}
 .where.one{grid-template-columns:1fr}
 .where.one div{font-size:112px}
 .where.one div.ac.in{color:var(--ac)}
@@ -180,45 +233,62 @@ body = r'''
   <div class="src">잡코리아 2023~2025년 채용공고 분석 (한국경제, 2026.3)</div>
 </section>
 
-<section class="slide">
-  <div class="k">엑셀</div>
-  <div class="giant ac rv num"><span data-count="3">0</span>년</div>
-  <div class="line rv">연속 1위</div>
-  <div class="sub b gap1">어느 회사든 사무직을 뽑을 때 엑셀부터 봅니다.</div>
-  <div class="src">잡코리아 2023~2025년 채용공고 분석</div>
+<section class="slide" style="flex-direction:row;align-items:center;gap:90px">
+  <div class="k">채용 공고가 찾는 능력 순위</div>
+  <div style="flex:none">
+    <div class="giant ac rv num" style="font-size:300px"><span data-count="3">0</span>년</div>
+    <div class="line rv">연속 1위</div>
+  </div>
+  <div class="rk">
+    <div class="lab"><span></span><span>1위</span><span>2위</span></div>
+    <div class="yr b"><span>2023</span><div class="x1">엑셀</div><div class="x2">포토샵</div></div>
+    <div class="yr b"><span>2024</span><div class="x1">엑셀</div><div class="x2">포토샵</div></div>
+    <div class="yr b"><span>2025</span><div class="x1">엑셀</div><div class="x2">포토샵</div></div>
+  </div>
+  <div class="src">잡코리아 2023~2025년 채용공고 분석 (한국경제, 2026.3) · 3~5위는 PPT·일러스트레이터·워드</div>
 </section>
 
 <section class="slide center">
   <div class="big rv">사무 능력은<br>선택이 아니라 <span class="ac">기본</span>입니다</div>
 </section>
 
-<section class="slide">
-  <div class="k">공기업 사무직</div>
-  <div class="giant ac rv num"><span data-count="60">0</span>%</div>
-  <div class="line rv">컴활을 인정합니다</div>
-  <div class="sub b gap1">사무직을 뽑는 공기업 10곳 중 6곳이 컴활에 점수를 줍니다.</div>
+<section class="slide" data-type="waf" style="flex-direction:row;align-items:center;justify-content:space-between">
+  <div class="k">공기업 사무직 138곳</div>
+  <div class="wl">
+    <div class="giant ac rv num"><span data-count="60">0</span>%</div>
+    <div class="line rv">컴활을<br>인정합니다</div>
+    <div class="sub b gap1">10곳 중 6곳이<br>컴활에 점수를 줍니다.</div>
+  </div>
+  <div class="rv"><div class="waf" data-on="83"></div><div class="wkey"><b>●</b> 인정 83곳 · 점 하나가 공기업 한 곳</div></div>
   <div class="src">사무 직렬 채용 138곳 중 83곳 · 2026년 공고, 패스베리 집계</div>
 </section>
 
-<section class="slide">
-  <div class="k">공기업 사무직</div>
-  <div class="giant ac rv num"><span data-count="41">0</span>%</div>
-  <div class="line rv">사무자동화산업기사를 인정합니다</div>
-  <div class="sub b gap1">10곳 중 4곳. B코스에서 따는 바로 그 자격증입니다.</div>
+<section class="slide" data-type="waf" style="flex-direction:row;align-items:center;justify-content:space-between">
+  <div class="k">공기업 사무직 138곳</div>
+  <div class="wl">
+    <div class="giant ac rv num"><span data-count="41">0</span>%</div>
+    <div class="line rv">사무자동화산업기사를<br>인정합니다</div>
+    <div class="sub b gap1">10곳 중 4곳.<br>B코스에서 따는 바로 그 자격증입니다.</div>
+  </div>
+  <div class="rv"><div class="waf" data-on="57"></div><div class="wkey"><b>●</b> 인정 57곳 · 점 하나가 공기업 한 곳</div></div>
   <div class="src">사무 직렬 채용 138곳 중 57곳 · 2026년 공고, 패스베리 집계</div>
 </section>
 
-<section class="slide">
+<section class="slide" style="flex-direction:row;align-items:center">
   <div class="k">사무 능력을 보는 곳</div>
-  <div class="where">
-    <div class="b">민간 기업<small>공고 1위 엑셀</small></div>
-    <div class="b">공기업<small>100여 곳 우대</small></div>
-    <div class="b">한국은행<small>특성화고 전형 우대</small></div>
-    <div class="b">소방공무원<small>컴활 1급 3% 가산</small></div>
-    <div class="b">군 간부<small>장교·부사관 가점</small></div>
-    <div class="b ac">어디를 가도.</div>
+  <div class="orb">
+    <i class="glow"></i><i class="o o1"></i><i class="o o2"></i>
+    <div class="core rv">사무<br>능력</div>
+    <div class="nd b" style="--x:50%;--y:9%">민간 기업<small>공고 1위 엑셀</small></div>
+    <div class="nd b" style="--x:88%;--y:34%">공기업<small>100여 곳 우대</small></div>
+    <div class="nd b" style="--x:80%;--y:84%">한국은행<small>특성화고 전형 우대</small></div>
+    <div class="nd b" style="--x:20%;--y:84%">소방공무원<small>컴활 1급 3% 가산</small></div>
+    <div class="nd b" style="--x:12%;--y:34%">군 간부<small>장교·부사관 가점</small></div>
   </div>
-  <div class="sub b gap2">회사도, 공기업도, 공무원도 사무 능력은 똑같이 봅니다.</div>
+  <div class="orbtxt">
+    <div class="big ac b">어디를<br>가도.</div>
+    <div class="sub b gap1">회사도, 공기업도, 공무원도<br>사무 능력은 똑같이 봅니다.</div>
+  </div>
   <div class="src">대한상공회의소 · 한국은행 2026년 채용 공고 · 2026년 소방 가산점 기준</div>
 </section>
 
@@ -268,9 +338,8 @@ body = r'''
 
 <section class="slide" data-type="half">
   <div class="k">배울 것 10가지</div>
-  <div class="giant ac rv num"><span data-count="5">0</span><span class="dm" style="font-size:150px"> / 10</span></div>
-  <div class="path rv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="line b gap2">이미 절반 왔습니다</div>
+  <div style="display:flex;align-items:baseline;gap:60px"><div class="huge ac rv num"><span data-count="5">0</span><span class="dm" style="font-size:110px"> / 10</span></div><div class="line rv">이미 절반 왔습니다</div></div>
+  <div class="dom rv" id="dom"></div>
   <div class="sub b gap1">1학년 수업이 그대로 자격증 과정의 절반이었습니다. 2학년에 나머지 5가지를 합니다.</div>
 </section>
 
@@ -322,21 +391,22 @@ body = r'''
 <section class="slide">
   <div class="k">1학년 겨울방학부터 3학년까지 · 취업부 추천 자격증</div>
   <div class="tl">
-    <div class="col b"><div class="when">1학년 겨울방학</div><div class="mo">2027년 1~2월 · 지금</div><div class="it">컴활 2급 필기<small>상시 · 1/4 접수 시작</small></div><div class="it dim">전산회계 2급 공부 시작</div><div class="why">방학에 시작하면<br>1학기가 가볍습니다</div></div>
-    <div class="col b"><div class="when">2학년 1학기</div><div class="mo">3~7월</div><div class="it">컴활 2급 실기<small>상시 · 수업 엑셀 그대로</small></div><div class="it">전산회계 2급<small>4/3(토) · 예비 6/5</small></div><div class="why">회계 시험은 두 달마다<br>한 번 떨어져도 바로 다음</div></div>
-    <div class="col b"><div class="when">여름방학</div><div class="mo">8월</div><div class="it">ITQ 마스터<small>8/7(토) · 한글·엑셀·PPT</small></div><div class="it dim">전산회계 1급 준비</div><div class="why">3과목 A등급이면 마스터<br>하루에 다 볼 수 있습니다</div></div>
-    <div class="col b"><div class="when">2학년 2학기</div><div class="mo">9~12월</div><div class="it">전산회계 1급<small>10/2(토)</small></div><div class="it">한국사 심화<small>10/16(토) · 예비 11/27</small></div><div class="it">틴매경TEST<small>12/4(토)</small></div><div class="why">공기업 서류 조건을<br>2학년에 다 채웁니다</div></div>
-    <div class="col b"><div class="when">2학년 겨울방학</div><div class="mo">2028년 2~3월</div><div class="it g">사무자동화산업기사<small>외부평가 1회 · 1월 접수</small></div><div class="why">본 시험<br>1년 공부의 결실</div></div>
-    <div class="col b"><div class="when">3학년</div><div class="mo">2028년 3~10월</div><div class="it">전산세무 2급<small>4월 · 예비 6월</small></div><div class="it">NCS<small>매일 조금씩</small></div><div class="it dim">공채 지원</div><div class="why">서류에 자격증 8개<br>남은 건 면접</div></div>
+    <div class="col b"><div class="when">1학년 겨울방학</div><div class="mo">2027년 1~2월 · 지금</div><div class="it">컴활 2급 필기<small>상시 시험 · 1월</small></div><div class="it dim">전산회계 2급 공부 시작</div><div class="why">방학에 시작하면<br>1학기가 가볍습니다</div></div>
+    <div class="col b"><div class="when">2학년 1학기</div><div class="mo">3~7월</div><div class="it">컴활 2급 실기<small>상시 · 수업 엑셀 그대로</small></div><div class="it">전산회계 2급<small>4월 · 놓치면 6월</small></div><div class="why">회계 시험은 두 달마다<br>한 번 떨어져도 바로 다음</div></div>
+    <div class="col b"><div class="when">여름방학</div><div class="mo">8월</div><div class="it">ITQ 마스터<small>8월 · 한글·엑셀·PPT</small></div><div class="it dim">전산회계 1급 준비</div><div class="why">3과목 A등급이면 마스터<br>하루에 다 볼 수 있습니다</div></div>
+    <div class="col b"><div class="when">2학년 2학기</div><div class="mo">9~12월</div><div class="it">전산회계 1급<small>10월</small></div><div class="it">한국사 심화<small>10월 · 놓치면 11월</small></div><div class="it">틴매경TEST<small>12월</small></div><div class="why">공기업 서류 조건을<br>2학년에 다 채웁니다</div></div>
+    <div class="col b"><div class="when">2학년 겨울방학</div><div class="mo">2028년 2~3월</div><div class="it g">사무자동화산업기사<small>외부평가 · 2~3월</small></div><div class="why">본 시험<br>1년 공부의 결실</div></div>
+    <div class="col b"><div class="when">3학년</div><div class="mo">2028년 3~10월</div><div class="it">전산세무 2급<small>4월 · 놓치면 6월</small></div><div class="it">NCS<small>매일 조금씩</small></div><div class="it dim">공채 지원</div><div class="why">서류에 자격증 8개<br>남은 건 면접</div></div>
   </div>
-  <div class="sub b gap2">한 학기에 두 개씩. 날짜는 2027년 시행기관 일정이고, 전산회계·틴매경은 공고 전 예정일입니다.</div>
-  <div class="src">대한상공회의소 · 한국세무사회(2027 예정) · 한국생산성본부(ITQ 2027) · 국사편찬위원회(82~86회) · 매일경제(2027) · CQ-Net(2026 1회 기준)</div>
+  <div class="sub b gap2">한 학기에 두 개씩. 시험 달은 최근 시행 일정으로 잡은 예상입니다.</div>
+  <div class="src">대한상공회의소 · 한국세무사회 · 한국생산성본부 · 국사편찬위원회 · 매일경제 · CQ-Net 최근 일정 기준</div>
 </section>
 
 <section class="slide">
   <div class="k">B코스 지원</div>
   <div class="big rv"><span class="strike">혼자 하라고요?</span></div>
-  <div class="huge ac b gap1">4명</div>
+  <div class="b gap1" style="display:flex;align-items:center;gap:80px"><div class="huge ac">4명</div>
+    <div class="ppl"><div class="p c"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>상업</div><div class="p c"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>상업</div><div class="p it"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>정보</div><div class="p it"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>정보</div></div></div>
   <div class="line b">전담 선생님이 붙습니다</div>
   <div class="sub b gap1">상업 선생님 2분, 정보 선생님 2분. 수업부터 방과후, 동아리, 대외 활동까지 1:1로 챙깁니다.</div>
 </section>
@@ -401,9 +471,11 @@ body = r'''
 js = js_old
 # 셀 관련: 광고 셀만 남김
 js = js.replace("$('#ad-cells').innerHTML=cellHTML(DONE.concat(LEFT));$('#half-a').innerHTML=easyHTML(DONE);$('#half-b').innerHTML=easyHTML(LEFT);",
-                "$('#ad-cells').innerHTML=cellHTML(DONE.concat(LEFT));")
+                "$('#ad-cells').innerHTML=cellHTML(DONE.concat(LEFT));"+
+                "$('#dom').innerHTML='<div class=\"rl ac\">1학년 ✓</div>'+DONE.map(t=>`<div class=\"t d\">${EASY[t]}<small>${t}</small></div>`).join('')+'<div class=\"rl\">2학년</div>'+LEFT.map(t=>`<div class=\"t l\">${EASY[t]}<small>${t}</small></div>`).join('');"+
+                "$$('.waf').forEach(w=>{w.innerHTML='<i></i>'.repeat(138)});")
 # enter 교체
-a=js.index('function enter(el){'); b=js.index('/* 30초 광고 */')
+a=js.index('function enter(el){'); b=js.index('/* 13초 오프닝 영상')
 enter = r'''function enter(el){
   const rv=$$('.rv',el);rv.forEach(e=>e.classList.remove('in'));$$('.b',el).forEach(e=>e.classList.remove('in'));$$('.strike',el).forEach(e=>e.classList.remove('in'));void el.offsetWidth;
   rv.forEach((e,k)=>RM?e.classList.add('in'):later(120+k*160,()=>e.classList.add('in')));
@@ -411,7 +483,8 @@ enter = r'''function enter(el){
   $$('[data-count]',el).forEach(e=>{e.textContent='0';later(350,()=>countUp(e))});
   const t=el.dataset.type;
   if(t==='ad')playAd();
-  if(t==='half'){const d=$$('.path i',el);d.forEach(x=>x.classList.remove('lit'));d.slice(0,5).forEach((x,k)=>later(RM?0:600+k*220,()=>{x.classList.add('lit');ping(523+k*98)}))}
+  if(t==='half'){const d=$$('.dom .t.d',el);d.forEach(x=>x.classList.remove('fall'));d.forEach((x,k)=>later(RM?0:700+k*170,()=>{x.classList.add('fall');tick();ping(523+k*98)}))}
+  if(t==='waf'){const w=el.querySelector('.waf'),on=+w.dataset.on,d=$$('i',w);d.forEach(x=>x.classList.remove('on','off'));d.forEach((x,k)=>later(RM?0:(k<on?500+k*9:500+on*9+(k-on)*4),()=>x.classList.add(k<on?'on':'off')))}
   if(t==='demo'){$('#sumV').textContent='?';$('#fxT').innerHTML='&nbsp;';$$('.sheet .g i').forEach(d=>d.style.width='0')}
   if(t==='tier'){$('.tiers',el).classList.remove('focus');$$('.tr',el).forEach(x=>x.classList.remove('now'))}
 }
@@ -439,7 +512,7 @@ html = '''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>금융정보과 B코스 설명회</title>
-<meta name="claude:search" content="금융정보과 2학년 B코스(사무자동화산업기사 과정평가형 과정)를 학생에게 소개하는 키노트식 발표 슬라이드. 30초 자동 재생 오프닝 영상으로 시작해 한 화면에 큰 글자 하나, 숫자 하나씩 화살표 키로 넘기며 본다. 검은 바탕에 연두색 강조이며, 엑셀 합계 시연과 빈칸 퀴즈가 들어 있다.">
+<meta name="claude:search" content="금융정보과 2학년 B코스(사무자동화산업기사 과정평가형 과정)를 학생에게 소개하는 키노트식 발표 슬라이드. 13초 자동 재생 오프닝 영상(입자·글리치 연출)으로 시작해 한 화면에 큰 글자 하나, 숫자 하나씩 화살표 키로 넘기며 본다. 검은 바탕에 연두색 강조이며, 엑셀 합계 시연과 빈칸 퀴즈가 들어 있다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>'''+css+'''</style>
 </head>
