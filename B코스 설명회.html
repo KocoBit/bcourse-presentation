@@ -4,651 +4,595 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>금융정보과 B코스 설명회</title>
-<meta name="claude:search" content="금융정보과 2학년 B코스(사무자동화산업기사 과정평가형 과정)를 학생에게 소개하는 키노트식 발표 슬라이드. 13초 자동 재생 오프닝 영상(입자·글리치 연출)으로 시작해 한 화면에 큰 글자 하나, 숫자 하나씩 화살표 키로 넘기며 본다. 검은 바탕에 연두색 강조이며, 엑셀 합계 시연과 빈칸 퀴즈가 들어 있다.">
+<meta name="claude:search" content="금융정보과 2학년 B코스(사무자동화산업기사 과정평가형)를 '내 캐릭터 키우기' 육성 게임처럼 소개하는 인터랙티브 설명회 슬라이드. 13초 오프닝 영상, 튜토리얼 퀴즈, 아이템 감정서, 1년 월드맵 로드맵, 자격증 배지 도감, 최종 평가 조건, 전담 서포터, 보급품, 엔딩 캐릭터 카드로 구성되며 모든 데이터에 출처를 붙였다. 크림색 바탕에 남색 굵은 테두리, 분홍·민트·노랑 강조.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#050608;--panel:#12151C;--line:#262B36;--tx:#F4F5F7;--dim:#8A93A5;--ac:#C8FF4D;--warn:#FF5266}
+:root{--bg:#FFF8EE;--ink:#1D2343;--mut:#6E7491;--line:#E9E0CF;--pk:#FF5C8A;--pk2:#FFE3EB;--mt:#21B98F;--mt2:#DDF6EE;--yl:#FFC93C;--yl2:#FFF1C9;--sky:#4E7CFF;--sky2:#E3EAFF}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden}
-body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;color:var(--tx);word-break:keep-all;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:#E9E3D8;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
 #viewport{position:fixed;inset:0;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--bg);overflow:hidden}
-.slide{position:absolute;inset:0;padding:0 140px;opacity:0;visibility:hidden;transition:opacity .35s;display:flex;flex-direction:column;justify-content:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--bg);overflow:hidden;
+  background-image:radial-gradient(#E8DECC 2px,transparent 2px);background-size:40px 40px}
+.slide{position:absolute;inset:0;padding:170px 120px 120px;opacity:0;visibility:hidden;transition:opacity .3s;display:flex;flex-direction:column}
 .slide.on{opacity:1;visibility:visible}
-.k{position:absolute;left:140px;top:84px;font-size:28px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
-.src{position:absolute;left:140px;bottom:56px;font-size:22px;color:#565E6E}
-#hud{position:absolute;right:140px;bottom:52px;font-size:22px;color:#565E6E;font-variant-numeric:tabular-nums;z-index:5}
-#bar{position:absolute;left:0;bottom:0;height:5px;background:var(--ac);transition:width .35s;z-index:5}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible{outline:4px solid #fff;outline-offset:4px}
-.ac{color:var(--ac)}.dm{color:var(--dim)}
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
+
+/* HUD */
+#hud{position:absolute;left:120px;right:120px;top:56px;height:72px;display:flex;align-items:center;justify-content:space-between;z-index:20;transition:opacity .3s}
+#chap{height:60px;padding:0 28px;border-radius:30px;background:var(--ink);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;gap:14px;letter-spacing:.02em}
+#chap b{color:var(--yl)}
+#me{display:flex;align-items:center;gap:16px;height:72px;padding:0 24px 0 8px;border-radius:36px;background:#fff;border:4px solid var(--ink)}
+#me .mini{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--pk2)}
+#me .mini svg{width:56px;height:68px;margin-top:2px}
+#me .lv{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;width:76px}
+#me .xp{width:240px;height:18px;border-radius:9px;background:#EFE7D8;overflow:hidden;border:3px solid var(--ink)}
+#me .xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pk),var(--yl));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+#pg{position:absolute;right:120px;bottom:44px;font-size:22px;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums;z-index:20}
+.src{position:absolute;left:120px;bottom:44px;font-size:21px;color:#9A9DB0;font-weight:500}
+.src b{display:inline-block;padding:2px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:16px;font-weight:800;margin-right:10px;letter-spacing:.08em;vertical-align:2px}
+
+/* 글자 */
+.t1{font-size:92px;font-weight:900;letter-spacing:-.035em;line-height:1.12}
+.t2{font-size:60px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.lead{font-size:38px;font-weight:600;color:var(--mut);line-height:1.45}
+.pk{color:var(--pk)}.mt{color:var(--mt)}.sky{color:var(--sky)}
+.hl{background:linear-gradient(transparent 58%,var(--yl) 58%,var(--yl) 92%,transparent 92%);background-size:0 100%;background-repeat:no-repeat;transition:background-size .7s .25s}
+.hl.in,.rv.in .hl{background-size:100% 100%}
+.gap1{margin-top:28px}.gap2{margin-top:52px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.b{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+.b{opacity:0;transform:translateY(30px) scale(.95);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.3,1.5,.5,1)}
 .b.in{opacity:1;transform:none}
-.giant{font-size:360px;font-weight:900;letter-spacing:-.05em;line-height:.95}
-.huge{font-size:220px;font-weight:900;letter-spacing:-.04em;line-height:1}
-.big{font-size:132px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
-.line{font-size:88px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.sub{font-size:46px;font-weight:600;color:var(--dim);line-height:1.35}
-.center{align-items:center;text-align:center}
-.num{font-variant-numeric:tabular-nums}
-.gap1{margin-top:28px}.gap2{margin-top:56px}
-.strike{position:relative;display:inline-block;color:var(--dim)}
-.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:var(--warn);transform:scaleX(0);transform-origin:left;transition:transform .5s .2s}
-.strike.in::after,.b.in .strike::after{transform:scaleX(1)}
+.card{background:#fff;border:4px solid var(--ink);border-radius:32px;box-shadow:0 10px 0 var(--ink)}
+.chip{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:23px;font-size:22px;font-weight:800;background:var(--ink);color:#fff;letter-spacing:.02em}
+.chip.pk{background:var(--pk);color:#fff}.chip.mt{background:var(--mt);color:#fff}.chip.yl{background:var(--yl);color:var(--ink)}.chip.ln{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.strike{position:relative;display:inline-block;color:var(--mut)}
+.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.1em;background:var(--pk);transform:scaleX(0);transform-origin:left;transition:transform .5s .3s;border-radius:4px}
+.rv.in .strike::after,.strike.in::after{transform:scaleX(1)}
 
-/* 시작 */
-#s-start .k{color:var(--ac)}
-#s-start .giant span{color:var(--ac)}
-#startBtn{margin-top:70px;height:112px;padding:0 56px;border-radius:56px;background:var(--ac);color:#0A0D14;font-size:42px;font-weight:800;align-self:flex-start}
-#s-start .keys{margin-top:40px;font-size:26px;color:#565E6E}
-.cta{height:170px;padding:0 130px;border-radius:85px;background:var(--ac);color:#0A0D14;font-size:92px;font-weight:900;display:flex;align-items:center;transition:transform .15s,box-shadow .3s;box-shadow:0 0 0 0 rgba(200,255,77,.5)}
-.cta.press{transform:scale(.93);box-shadow:0 0 0 60px rgba(200,255,77,0)}
-/* 오프닝 영상 (13초) */
-#s-ad{padding:0;background:#05070B}
-#fx{position:absolute;inset:0;width:1920px;height:1080px}
-.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s;z-index:2}
-.sc.show{opacity:1;visibility:visible;animation:push 3s cubic-bezier(.2,.6,.3,1) both}
-@keyframes push{0%{transform:scale(1.12);filter:blur(10px)}14%{filter:blur(0)}100%{transform:scale(1)}}
-#ad-q{font-size:124px;font-weight:900;letter-spacing:-.02em;min-height:160px;white-space:nowrap}
-#ad-q::after{content:"";display:inline-block;width:10px;height:112px;margin-left:12px;background:var(--ac);vertical-align:-14px;animation:blink .6s steps(1) infinite}
+/* 캐릭터 */
+.av svg{display:block;width:100%;height:100%}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+/* 1 타이틀 */
+#s-start{align-items:center;justify-content:center;text-align:center;padding:0}
+#s-start .av{width:300px;height:360px}
+#s-start .logo{font-size:190px;font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:10px}
+#s-start .logo span{color:var(--pk)}
+#s-start .logo small{font-size:80px;letter-spacing:-.03em;margin-left:16px}
+#s-start .tag{margin-top:18px;font-size:34px;font-weight:700;color:var(--mut)}
+#startBtn{margin-top:46px;height:110px;padding:0 70px;border-radius:55px;background:var(--pk);color:#fff;font-size:44px;font-weight:900;border:4px solid var(--ink);box-shadow:0 10px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+#startBtn:active{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+#s-start .keys{position:absolute;bottom:44px;left:0;right:0;font-size:22px;color:#9A9DB0}
+.blob{position:absolute;border-radius:50%;opacity:.55}
+
+/* 2 오프닝 영상 */
+#s-op{padding:0;background:var(--bg)}
+#cf{position:absolute;inset:0;width:1920px;height:1080px;z-index:6;pointer-events:none}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;z-index:2}
+.sc.show{opacity:1;visibility:visible;animation:zin .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes zin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}
+#wipe{position:absolute;inset:0;z-index:8;background:var(--pk);transform:translateX(-101%);pointer-events:none}
+#wipe.go{animation:wipe .55s cubic-bezier(.7,0,.3,1)}
+#wipe.y{background:var(--yl)}#wipe.m{background:var(--mt)}#wipe.k{background:var(--sky)}
+@keyframes wipe{0%{transform:translateX(-101%)}45%,55%{transform:none}100%{transform:translateX(101%)}}
+.oplogo{display:flex;align-items:flex-end;gap:6px}
+.oplogo span{display:inline-block;font-size:300px;font-weight:900;letter-spacing:-.05em;line-height:.9;opacity:0}
+.oplogo span.p{color:var(--pk)}
+.show .oplogo span{animation:drop .7s cubic-bezier(.3,1.6,.5,1) both}
+.show .oplogo span:nth-child(2){animation-delay:.12s}.show .oplogo span:nth-child(3){animation-delay:.24s}
+@keyframes drop{0%{opacity:0;transform:translateY(-300px) rotate(-12deg)}100%{opacity:1;transform:none}}
+.opsub{margin-top:36px;opacity:0}
+.show .opsub{animation:zin .6s .7s both}
+#op-q{font-size:120px;font-weight:900;letter-spacing:-.03em;min-height:150px}
+#op-q::after{content:"";display:inline-block;width:10px;height:104px;margin-left:12px;background:var(--pk);vertical-align:-10px;animation:blink .6s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.glitch #ad-q,.glitch #fx{animation:gl .11s steps(2) infinite;text-shadow:10px 0 var(--warn),-10px 0 #49d6ff}
-.glitch .sc.show{clip-path:polygon(0 0,100% 0,100% 38%,0 38%,0 44%,100% 44%,100% 100%,0 100%)}
-@keyframes gl{0%{transform:translate(-16px,4px) skewX(-9deg)}50%{transform:translate(18px,-6px) skewX(11deg)}100%{transform:translate(-6px,2px)}}
-#ad-x{font-size:150px;font-weight:900;letter-spacing:-.03em;text-align:center;line-height:1.1}
-#ad-x em{display:block;font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px;font-weight:700;color:var(--warn);letter-spacing:.2em;margin-bottom:30px}
-#ad-x small{display:block;font-size:150px;font-weight:900;color:var(--warn);margin-top:6px;letter-spacing:-.03em}
-.sc.show #ad-x small{animation:stamp .45s .45s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-8deg)}100%{opacity:1;transform:rotate(-3deg)}}
-.save{width:1500px}
-.save .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:36px;color:var(--dim);font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace}
-.save .hd b{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:130px;color:var(--tx);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.track{height:22px;border-radius:11px;background:#1B2130;margin:22px 0 54px;overflow:hidden}
-.track i{display:block;height:100%;width:0;background:var(--ac);border-radius:11px;box-shadow:0 0 30px var(--ac)}
-.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-.cell{height:150px;border-radius:20px;border:2px dashed #303A52;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 18px;font-size:29px;line-height:1.25;font-weight:700;color:transparent;transition:all .3s;transform:scale(.9);opacity:.5}
-.cell.lit{border:2px solid var(--ac);background:rgba(200,255,77,.14);color:var(--ac);transform:none;opacity:1;box-shadow:0 0 40px rgba(200,255,77,.25)}
-.cell.open{border:2px solid #56617C;background:var(--panel);color:var(--tx);transform:none;opacity:1}
-.save .cap{margin-top:44px;font-size:60px;font-weight:900;text-align:center;min-height:80px}
-.card{width:1180px;height:520px;border-radius:36px;border:3px solid var(--ac);background:linear-gradient(135deg,rgba(26,34,18,.92),rgba(14,18,24,.92) 60%);display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-shadow:0 0 140px rgba(200,255,77,.28)}
-.sc.show .card{animation:flip 1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes flip{0%{opacity:0;transform:perspective(1600px) rotateY(-70deg) scale(.7)}100%{opacity:1;transform:none}}
-.card .t1{font-size:34px;font-weight:700;color:var(--ac);letter-spacing:.14em}
-.card .t2{font-size:120px;font-weight:900;letter-spacing:-.03em;margin:18px 0 26px;line-height:1.05}
-.card .t3{font-size:40px;color:var(--dim);font-weight:500}
-#ad-c .q{font-size:100px;font-weight:900;margin-bottom:70px}
-#ad-c.show .cta{animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 34px rgba(200,255,77,0),0 0 90px rgba(200,255,77,.5)}}
-#grain{position:absolute;inset:-50%;z-index:6;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .4s steps(3) infinite}
-@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-5%)}100%{transform:translate(-2%,2%)}}
-#vig{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.75))}
-#lb i{position:absolute;left:0;right:0;height:0;background:#000;z-index:8;transition:height .9s cubic-bezier(.7,0,.2,1)}
-#lb i:first-child{top:0}#lb i:last-child{bottom:0}
-.cine #lb i{height:104px}
-#tc,#tt{position:absolute;top:36px;z-index:9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;color:#6B7385;letter-spacing:.12em;opacity:0;transition:opacity .6s .5s}
-#tc{left:60px}#tt{right:60px}#tc b{color:var(--warn);animation:blink 1s steps(1) infinite}
-.cine #tc,.cine #tt{opacity:1}
-#flash{position:absolute;inset:0;background:var(--ac);opacity:0;pointer-events:none;transition:opacity .5s;z-index:10}
-#flash.on{opacity:1;transition:opacity .1s}
-#flash.w{background:#fff}
-#adskip{position:absolute;right:60px;bottom:36px;font-size:22px;color:#6B7385;z-index:9}
+.save{width:1240px;padding:56px 70px}
+.save .hd{display:flex;justify-content:space-between;align-items:center}
+.save .hd b{font-size:120px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.save .nm{font-size:44px;font-weight:900}
+.save .nm small{display:block;font-size:26px;font-weight:700;color:var(--mut);margin-top:6px}
+.save .bar{height:44px;border-radius:22px;border:4px solid var(--ink);background:#F3ECDF;overflow:hidden;margin:26px 0 34px}
+.save .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--pk) 0 22px,#FF7FA3 22px 44px)}
+.save .dots{display:flex;gap:18px}
+.save .dots i{flex:1;height:70px;border-radius:18px;border:4px dashed #CFC4B0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:36px;font-weight:900;color:transparent;transition:all .25s}
+.save .dots i.on{border:4px solid var(--ink);background:var(--mt);color:#fff;transform:scale(1.06)}
+.grow{display:flex;align-items:center;gap:90px}
+.grow .av{width:360px;height:430px}
+.show .grow .av{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{0%{transform:scale(0) rotate(-10deg)}100%{transform:none}}
+.stats{width:760px;display:grid;gap:22px}
+.st{display:grid;grid-template-columns:200px 1fr 90px;align-items:center;gap:20px;font-size:36px;font-weight:900}
+.st .g{height:40px;border-radius:20px;border:4px solid var(--ink);background:#fff;overflow:hidden}
+.st .g i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.st em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.grow .cap{font-size:46px;font-weight:900;margin-top:16px;min-height:64px}
+#op-e .q{font-size:110px;font-weight:900;letter-spacing:-.03em;margin-bottom:60px}
+.cta{height:160px;padding:0 110px;border-radius:80px;background:var(--pk);color:#fff;font-size:84px;font-weight:900;border:5px solid var(--ink);box-shadow:0 14px 0 var(--ink);display:inline-flex;align-items:center;gap:24px;transition:transform .12s,box-shadow .12s}
+.cta.press{transform:translateY(12px);box-shadow:0 2px 0 var(--ink);animation:none!important}
+.show .cta,.endr .cta.in{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;transition:opacity .45s}
+#flash.on{opacity:1;transition:opacity .08s}
+#opskip{position:absolute;right:56px;bottom:36px;font-size:22px;color:#9A9DB0;z-index:9;font-weight:700}
 
-/* 어디를 가도 */
-.where{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;width:100%}
-.where div{font-size:84px;font-weight:900;letter-spacing:-.02em;line-height:1.5;color:#2A3040;transition:color .4s}
-.where div.in{color:var(--tx)}
-.where div small{font-size:30px;font-weight:600;color:var(--dim);margin-left:22px;opacity:0;transition:opacity .4s}
-.where div.in small{opacity:1}
+/* 3 튜토리얼 퀴즈 */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
+.opt{height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:58px;font-weight:900;transition:all .4s}
+.opt i{font-style:normal;font-size:26px;font-weight:800;color:var(--mut)}
+.s-ans .opt{opacity:.35;transform:scale(.94)}
+.s-ans .opt.ok{opacity:1;transform:scale(1.06);background:var(--mt);color:#fff}
+.s-ans .opt.ok i{color:#E3FFF5}
+.ansc{margin-top:56px;display:flex;align-items:center;gap:40px;padding:34px 50px}
+.ansc .big{font-size:84px;font-weight:900;color:var(--pk);letter-spacing:-.03em;white-space:nowrap}
+.ansc .yrs{display:flex;gap:14px}
+.ansc .yr{width:150px;height:96px;border-radius:20px;border:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:900;background:var(--yl2)}
+.ansc .yr small{font-size:20px;font-weight:700;color:var(--mut)}
+.ansc p{font-size:32px;font-weight:700;color:var(--mut);line-height:1.4}
 
-/* 동심원 */
-.rings{position:relative;width:820px;height:820px;flex:none}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%) scale(0);transition:transform .9s cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-start;justify-content:center;padding-top:36px;font-size:40px;font-weight:800}
-.ring.in{transform:translate(-50%,-50%) scale(1)}
-.r1{width:300px;height:300px;background:#2A3040;color:var(--dim);align-items:center;padding:0}
-.r2{width:560px;height:560px;background:#1B2030;color:var(--tx)}
-.r3{width:820px;height:820px;background:var(--ac);color:#0A0D14;font-size:52px}
-.ringtxt{margin-left:90px;flex:1}
+/* 4 아이템 감정서 */
+.items{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:50px}
+.item{padding:46px 54px}
+.item .top{display:flex;align-items:center;gap:26px}
+.item .ic{width:120px;height:120px;border-radius:30px;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;flex:none}
+.item .nm{font-size:50px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.item .nm small{display:block;font-size:24px;font-weight:700;color:var(--mut);margin-top:6px;letter-spacing:0}
+.item .val{display:flex;align-items:baseline;gap:20px;margin-top:40px}
+.item .val b{font-size:140px;font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.item .val .of{font-size:40px;font-weight:800;color:var(--mut)}
+.item .g{height:36px;border-radius:18px;border:4px solid var(--ink);background:#F3ECDF;overflow:hidden;margin-top:24px}
+.item .g i{display:block;height:100%;width:0;transition:width 1.1s .3s cubic-bezier(.2,.8,.2,1)}
+.item.in .g i{width:var(--w)}
+.item .note{margin-top:16px;font-size:26px;font-weight:700;color:var(--mut)}
 
-/* 학점 */
-.credits{width:100%;display:grid;gap:30px}
-.cr{display:grid;grid-template-columns:420px 1fr 240px;align-items:center;gap:40px}
-.cr span{font-size:46px;font-weight:800}
-.cr i{display:block;height:64px;border-radius:32px;background:#2A3040;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.cr.in i{width:var(--w)}
-.cr.hi i{background:var(--ac)}.cr.hi span,.cr.hi em{color:var(--ac)}
-.cr em{font-style:normal;font-size:120px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+/* 5 메인 퀘스트 */
+.quest{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;margin-top:60px;align-items:center}
+.qc{padding:56px 60px 40px;position:relative}
+.qc .flag{position:absolute;top:-30px;left:50px}
+.qc h2{font-size:92px;font-weight:900;letter-spacing:-.035em;margin:0 0 26px}
+.qc .row{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 0;border-top:3px dashed var(--line);font-size:35px;font-weight:700;align-items:baseline}
+.qc .row b{font-size:26px;font-weight:900;color:var(--pk)}
+.qr .t2{line-height:1.35}
 
-/* 엑셀 */
-.sheet{width:1180px;border-radius:24px;overflow:hidden;border:2px solid var(--line);background:#0F1420}
-.sheet .fx{display:flex;align-items:center;gap:20px;height:84px;padding:0 30px;background:#182033;font-size:36px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace}
-.sheet .fx b{color:var(--ac);font-style:italic}
-.sheet .rw{display:grid;grid-template-columns:80px 240px 240px 1fr;height:96px;border-top:2px solid var(--line);align-items:center;font-size:42px;font-weight:600}
-.sheet .rw>div{padding:0 26px}
-.sheet .rw .n{color:#565E6E;font-size:28px;text-align:center;padding:0}
-.sheet .rw .v{text-align:right;font-variant-numeric:tabular-nums}
-.sheet .rw .g i{display:block;height:38px;border-radius:10px;background:var(--ac);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.sheet .rw.t{background:#141B2B;font-weight:900}
-.sheet .rw.t .v{color:var(--ac);font-size:56px}
-.tools{display:flex;gap:24px;margin-top:50px}
-.chip{display:inline-flex;align-items:center;height:76px;padding:0 36px;border-radius:38px;border:2px solid var(--ac);font-size:38px;font-weight:700;color:var(--ac)}
-
-/* 절반 길 */
-.path{display:flex;gap:26px;margin-top:60px}
-.path i{width:134px;height:134px;border-radius:50%;background:#1B2030;border:4px solid #2A3040;transition:all .35s}
-.path i.lit{background:var(--ac);border-color:var(--ac);box-shadow:0 0 50px rgba(200,255,77,.4)}
-
-/* 하·중·상 */
-.tiers{width:100%;display:grid;gap:14px}
-.tr{display:grid;grid-template-columns:260px 1fr;align-items:center;transition:all .5s cubic-bezier(.2,.8,.2,1);transform-origin:left center;opacity:.25}
-.tr .lv{font-size:40px;font-weight:800;color:var(--dim)}
-.tr .mean{font-size:120px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
-.tr .say{font-size:40px;font-weight:600;color:var(--ac);margin-top:10px;max-height:0;overflow:hidden;opacity:0;transition:all .5s}
-.tr.in{opacity:1}
-.tr.in .say{max-height:120px;opacity:1}
-.tr.in .lv{color:var(--ac)}
-.tiers.focus .tr{opacity:.18}
-.tiers.focus .tr.now{opacity:1;transform:scale(1.06)}
-
-/* A vs B */
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;width:100%}
-.ab>div{border-radius:36px;padding:60px 64px;min-height:520px;display:flex;flex-direction:column;justify-content:center}
-.ab .a{background:var(--panel);border:2px solid var(--line)}
-.ab .bb{background:var(--ac);color:#0A0D14}
-.ab h3{font-size:60px;font-weight:900;margin-bottom:34px}
-.ab p{font-size:48px;font-weight:700;line-height:1.5}
-.ab .bb p{color:#1A2208}
-.ab .plus{margin-top:30px;font-size:60px;font-weight:900;border-top:3px solid rgba(0,0,0,.25);padding-top:26px}
-.ab .a .plus{border-top-color:var(--line);color:var(--dim);font-size:48px;font-weight:600}
-
-/* 로드맵 */
-.rm{width:100%;display:grid;gap:34px}
-.rm .row{display:grid;grid-template-columns:280px 1fr;align-items:center}
-.rm .lab{font-size:44px;font-weight:800}
-.rm .ch{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.rm .ch i{font-style:normal;font-size:40px;color:var(--dim)}
-.rm .bx{height:110px;border-radius:20px;background:var(--panel);border:2px solid var(--line);padding:0 34px;display:flex;align-items:center;font-size:38px;font-weight:800;white-space:nowrap}
-.rm .bx.g{background:var(--ac);border-color:var(--ac);color:#0A0D14}
-.rm .bx.dash{border-style:dashed;color:var(--dim)}
-
-/* 자세한 안내 */
-.tl{width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.tl .col{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:26px 16px;min-height:560px}
-.tl .col.b.in{border-color:#3a4356}
-.tl .when{font-size:32px;font-weight:900;letter-spacing:-.02em}
-.tl .mo{font-size:24px;color:var(--dim);margin:4px 0 22px}
-.tl .it{min-height:84px;border-radius:16px;background:#1a2030;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;font-weight:800;margin-bottom:12px;white-space:nowrap;padding:8px 6px}
-.tl .it small{display:block;font-size:17px;font-weight:600;color:var(--dim);margin-top:4px}
-.tl .it.g small{color:#2a3310}
-.tl .it.g{background:var(--ac);border-color:var(--ac);color:#0A0D14}
-.tl .it.dim{border-style:dashed;color:var(--dim);background:transparent}
-.tl .why{font-size:22px;color:var(--dim);line-height:1.4;margin-top:18px}
-.sup{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.sup div{height:230px;border-radius:24px;background:var(--panel);border:2px solid var(--line);padding:0 30px;display:flex;flex-direction:column;justify-content:center}
-.sup b{font-size:44px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
-.sup span{font-size:26px;color:var(--dim);font-weight:600}
-/* 순위표 */
-.rk{flex:1;display:grid;grid-template-columns:150px repeat(3,1fr);gap:18px}
-.rk .lab{display:grid;grid-template-rows:70px 170px 170px;gap:18px}
-.rk .lab span,.rk .yr span{display:flex;align-items:center;font-size:40px;font-weight:800;color:var(--dim)}
-.rk .yr{display:grid;grid-template-rows:70px 170px 170px;gap:18px}
-.rk .yr span{justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px}
-.rk .yr div{border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:900;letter-spacing:-.02em}
-.rk .yr .x1{background:var(--ac);color:#0A0D14;box-shadow:0 0 60px rgba(200,255,77,.25)}
-.rk .yr .x2{background:var(--panel);border:2px solid var(--line);color:var(--dim)}
-/* 점 그리드 */
-.wl{flex:none;width:900px}
-.wl .line{font-size:72px}
-.waf{display:grid;grid-template-columns:repeat(12,40px);gap:12px}
-.waf i{width:40px;height:40px;border-radius:50%;background:#1B2030;transition:background .25s,transform .25s;transform:scale(.6)}
-.waf i.on{background:var(--ac);transform:none;box-shadow:0 0 18px rgba(200,255,77,.35)}
-.waf i.off{transform:none}
-.wkey{margin-top:26px;font-size:26px;color:var(--dim);font-weight:600}
-.wkey b{color:var(--ac)}
-/* 궤도 */
-.orb{position:relative;width:940px;height:860px;flex:none}
-.orb .o{position:absolute;left:50%;top:50%;border:2px solid #2A3040;border-radius:50%;animation:spin 40s linear infinite}
-.orb .o::after{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 20px var(--ac)}
-.orb .o1{width:720px;height:640px;margin:-320px 0 0 -360px}
-.orb .o2{width:440px;height:400px;margin:-200px 0 0 -220px;animation-duration:24s;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.orb .core{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E4FF9A,var(--ac) 45%,#7DA81E);color:#0A0D14;display:flex;align-items:center;justify-content:center;text-align:center;font-size:54px;font-weight:900;line-height:1.1;z-index:1}
-.orb .glow{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,77,.35),rgba(200,255,77,0) 62%);animation:breath 2.4s ease-in-out infinite}
-@keyframes breath{50%{transform:scale(1.15);opacity:.7}}
-.orb .nd{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:var(--panel);border:2px solid #3a4356;border-radius:22px;padding:18px 30px;text-align:center;font-size:42px;font-weight:900;white-space:nowrap;z-index:2}
-.orb .nd.b{transform:translate(-50%,-50%) scale(.6)}
-.orb .nd.b.in{transform:translate(-50%,-50%)}
-.orb .nd small{display:block;font-size:24px;font-weight:600;color:var(--ac);margin-top:6px}
-.orbtxt{margin-left:40px;flex:1}
-/* 도미노 */
-.dom{display:grid;grid-template-columns:150px repeat(5,1fr);gap:16px;margin-top:44px;width:100%}
-.dom .rl{display:flex;align-items:center;font-size:34px;font-weight:800;color:var(--dim)}
-.dom .rl.ac{color:var(--ac)}
-.dom .t{height:132px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:31px;white-space:nowrap;font-weight:900;letter-spacing:-.02em;padding:0 10px}
-.dom .t small{font-size:19px;font-weight:600;margin-top:6px;opacity:.75}
-.dom .t.d{background:var(--ac);color:#0A0D14;transform-origin:50% 100%;transform:perspective(900px) rotateX(-88deg);opacity:.2;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+/* 6 세이브 데이터 */
+.half{display:flex;align-items:center;gap:60px}
+.half .num{font-size:230px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--pk);font-variant-numeric:tabular-nums;white-space:nowrap}
+.half .num span{font-size:110px;color:#C9C0AE}
+.dom{display:grid;grid-template-columns:150px repeat(5,1fr);gap:18px;margin-top:50px}
+.dom .rl{display:flex;flex-direction:column;justify-content:center;font-size:32px;font-weight:900}
+.dom .rl small{font-size:22px;color:var(--mut);font-weight:700}
+.dom .t{height:150px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:31px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;position:relative}
+.dom .t small{font-size:19px;font-weight:700;margin-top:8px;opacity:.85}
+.dom .t.d{background:var(--mt);color:#fff;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);transform-origin:50% 100%;transform:perspective(900px) rotateX(-85deg);opacity:.2;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
 .dom .t.d.fall{transform:none;opacity:1}
-.dom .t.l{border:2px dashed #3B4356;color:var(--dim)}
-/* 사람 */
-.ppl{display:flex;gap:34px}
-.ppl .p{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:32px;font-weight:800}
-.ppl svg{width:110px;height:140px}
-.ppl .c svg{fill:var(--ac)}.ppl .c{color:var(--ac)}
-.ppl .it svg{fill:#E8ECF4}
-/* 로드맵 연결선 */
-.tl{position:relative}
-.tl .col{position:relative}
-.tl .col::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:8px;border-radius:24px 24px 0 0;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .6s .15s}
-.tl .col.in::before{transform:none}
-.where.one{grid-template-columns:1fr}
-.where.one div{font-size:112px}
-.where.one div.ac.in{color:var(--ac)}
-.dt{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
-.dt div{height:176px;border-radius:24px;background:var(--panel);border:2px solid var(--line);padding:0 40px;display:flex;flex-direction:column;justify-content:center}
-.dt b{font-size:28px;color:var(--ac);font-weight:800;margin-bottom:10px}
-.dt span{font-size:38px;font-weight:700;line-height:1.3}
+.dom .t.d::after{content:"✓";position:absolute;top:-16px;right:-12px;width:44px;height:44px;border-radius:50%;background:var(--yl);color:var(--ink);border:4px solid var(--ink);font-size:24px;display:flex;align-items:center;justify-content:center}
+.dom .t.l{border:4px dashed #CFC4B0;color:var(--ink);background:rgba(255,255,255,.6)}
+.dom .t.l small{color:var(--pk);opacity:1}
 
-/* 퀴즈 */
-.qz{width:100%;display:grid;gap:14px}
-.qz .q{font-size:60px;font-weight:700;display:flex;align-items:center;gap:22px;height:132px;border-bottom:2px solid var(--line)}
-.qz .q i{font-style:normal;font-size:30px;color:var(--dim);width:64px;font-weight:800}
-.blank{display:inline-flex;align-items:center;justify-content:center;min-width:200px;height:92px;padding:0 30px;border-radius:18px;border:3px dashed #3B4356;font-size:60px;font-weight:900;color:transparent;transition:all .3s}
-.blank.in{border:3px solid var(--ac);color:var(--ac);background:rgba(200,255,77,.1);transform:none;opacity:1}
+/* 7 월드맵 */
+.map{position:relative;height:700px;margin-top:70px}
+.map svg.path{position:absolute;left:0;top:0;width:1680px;height:200px;overflow:visible}
+.node{position:absolute;width:280px;margin-left:-140px;display:flex;flex-direction:column;align-items:center}
+.node .dot{width:104px;height:104px;border-radius:50%;background:#fff;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;box-shadow:0 8px 0 var(--ink);transition:background .3s}
+.node.in .dot{background:var(--yl)}
+.node.boss .dot{background:var(--pk);color:#fff}
+.node .when{margin-top:22px;font-size:34px;font-weight:900;white-space:nowrap}
+.node .mo{font-size:24px;font-weight:700;color:var(--mut);margin-top:2px}
+.node .got{margin-top:18px;width:266px;padding:20px 12px;background:#fff;border:3px solid var(--ink);border-radius:20px;display:grid;gap:10px}
+.node .got div{font-size:27px;font-weight:800;text-align:center;white-space:nowrap}
+.node .got div small{display:block;font-size:19px;font-weight:700;color:var(--pk)}
+.node.boss .got{background:var(--pk2)}
+#walker{position:absolute;width:100px;height:120px;margin-left:-50px;transition:left .8s cubic-bezier(.4,0,.2,1),top .8s cubic-bezier(.4,0,.2,1);z-index:3}
+#walker .av{width:100px;height:120px}
 
-#s-end .cta{margin-top:50px}
-@media (prefers-reduced-motion:reduce){.rv,.b,.slide,.ring,.cr i,.tr{transition:none!important}.glitch #ad-q{animation:none}}
-@media print{html,body{overflow:visible;height:auto}#viewport{position:static}#stage{position:static;transform:none!important;height:auto}.slide{position:relative;height:1080px;opacity:1;visibility:visible;page-break-after:always}.rv,.b{opacity:1;transform:none}#hud,#bar,#s-ad,#s-start{display:none}}
+/* 8 배지 도감 */
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:46px}
+.bd{height:330px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bd .medal{width:118px;height:118px;border-radius:50%;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;line-height:1.05;margin-bottom:18px;position:relative}
+.bd .medal::before{content:"";position:absolute;inset:8px;border-radius:50%;border:3px dashed rgba(29,35,67,.35)}
+.bd b{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.bd span{font-size:21px;font-weight:700;color:var(--mut);margin-top:6px}
+.bd em{font-style:normal;margin-top:10px;font-size:20px;font-weight:900;color:var(--pk)}
+.bd.lg{background:var(--yl2)}
+.bd.lg .medal{background:var(--yl);box-shadow:0 0 0 10px rgba(255,201,60,.35)}
+.rv.bd{transform:translateY(30px) scale(.7);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rv.bd.in{transform:none}
+
+/* 9 최종 평가 */
+.clr{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:40px;margin-top:56px}
+.bx{padding:44px 44px;min-height:580px;display:flex;flex-direction:column}
+.bx h3{font-size:28px;font-weight:900;color:var(--pk);letter-spacing:.04em;margin-bottom:24px}
+.bx .ln{font-size:44px;font-weight:900;line-height:1.3;padding:16px 0;border-bottom:3px dashed var(--line)}
+.bx .ln small{display:block;font-size:24px;font-weight:700;color:var(--mut)}
+.split{display:flex;height:140px;border-radius:24px;overflow:hidden;border:4px solid var(--ink)}
+.split div{display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#fff}
+.split .w{width:40%;background:var(--sky)}.split .p{width:60%;background:var(--pk);border-left:4px solid var(--ink)}
+.tools{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.tools .chip{height:58px;padding:0 24px;font-size:26px;border-radius:29px}
+.pass{font-size:160px;font-weight:900;letter-spacing:-.05em;color:var(--pk);line-height:1;margin:6px 0 10px}
+.pass small{font-size:44px;color:var(--ink)}
+
+/* 10 서포터 */
+.party{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:46px}
+.pm{padding:30px 20px 30px;display:flex;flex-direction:column;align-items:center}
+.pm .av{width:240px;height:288px}
+.pm b{font-size:44px;font-weight:900;margin-top:10px}
+.pm span{font-size:24px;font-weight:700;color:var(--mut);margin-top:4px}
+.care{display:flex;align-items:center;gap:20px;margin-top:64px;font-size:34px;font-weight:900}
+.care .chip{height:58px;font-size:28px;padding:0 26px;border-radius:29px}
+
+/* 11 보급품 */
+.sup{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:46px}
+.box{height:300px;padding:30px 30px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.box .n{position:absolute;top:24px;left:30px;width:56px;height:56px;border-radius:16px;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.box b{font-size:42px;font-weight:900;letter-spacing:-.02em}
+.box span{font-size:25px;font-weight:700;color:var(--mut);margin-top:8px}
+.rv.box{transform:translateY(-40px) rotate(-4deg) scale(.8);transition:opacity .35s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.rv.box.in{transform:none}
+
+/* 12 A vs B */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:50px}
+.ab>div{padding:52px 60px;min-height:520px;display:flex;flex-direction:column}
+.ab h3{font-size:56px;font-weight:900;margin-bottom:26px;display:flex;align-items:center;gap:18px}
+.ab .sb{font-size:48px;font-weight:800;line-height:1.55}
+.ab .same{margin-top:auto;padding-top:22px;border-top:3px dashed var(--line);font-size:28px;font-weight:700;color:var(--mut)}
+.ab .bb{background:var(--pk2)}
+.ab .bb .plus{margin-top:auto;padding-top:22px;border-top:3px dashed #F5B8C9;font-size:34px;font-weight:900;color:var(--pk)}
+
+/* 13 추천 플레이어 */
+.wants{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.wt{height:420px;padding:44px;display:flex;flex-direction:column;justify-content:space-between}
+.wt .ic{width:90px;height:90px;border-radius:24px;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900}
+.wt b{font-size:66px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
+
+/* 14 엔딩 */
+#s-end{flex-direction:row;align-items:center;gap:90px;padding-top:150px}
+.endcard{width:720px;padding:40px 48px;flex:none}
+.endcard .hd{display:flex;align-items:center;gap:28px}
+.endcard .av{width:170px;height:204px;background:var(--pk2);border-radius:28px;border:4px solid var(--ink);overflow:hidden}
+.endcard .av svg{margin-top:16px}
+.endcard .nm{font-size:48px;font-weight:900}
+.endcard .nm small{display:block;font-size:24px;color:var(--mut);font-weight:700;margin-top:6px}
+.endcard .stats{width:100%;gap:16px;margin-top:30px}
+.endcard .st{grid-template-columns:140px 1fr 80px;font-size:28px}
+.endcard .st .g{height:30px;border-width:3px}
+.endcard .bds{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.endcard .bds i{font-style:normal;height:40px;padding:0 14px;border-radius:20px;border:3px solid var(--ink);font-size:19px;font-weight:800;display:flex;align-items:center;background:var(--yl2)}
+.endr .t1{font-size:110px}
+.endr .cta{margin-top:50px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{html,body{overflow:visible;height:auto}#viewport{position:static}#stage{position:static;transform:none!important;height:auto}.slide{position:relative;height:1080px;opacity:1;visibility:visible;page-break-after:always}.rv,.b{opacity:1;transform:none}#s-op,#hud,#pg{display:none}}
 </style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
 
 <section class="slide" id="s-start">
-  <div class="k">금융정보과 · 2학년 과정 설명회</div>
-  <div class="giant"><span>B</span>코스</div>
-  <button id="startBtn" data-i>▶ 시작</button>
-  <div class="keys">→ 키 하나로 끝까지 진행됩니다 · ← 이전 · F 전체 화면 · M 소리 <span id="snd">켜짐</span></div>
+  <i class="blob" style="left:-120px;top:-120px;width:520px;height:520px;background:var(--pk2)"></i>
+  <i class="blob" style="right:-100px;top:120px;width:380px;height:380px;background:var(--mt2)"></i>
+  <i class="blob" style="left:180px;bottom:-160px;width:420px;height:420px;background:var(--yl2)"></i>
+  <i class="blob" style="right:260px;bottom:-120px;width:300px;height:300px;background:var(--sky2)"></i>
+  <div class="av bob" data-av="me" style="position:relative"></div>
+  <div class="logo" style="position:relative"><span>B</span>코스<small>키우기</small></div>
+  <div class="tag" style="position:relative">금융정보과 2학년 · 1년 육성 시뮬레이션</div>
+  <button id="startBtn" data-i style="position:relative">▶ START</button>
+  <div class="keys">→ 키 하나로 끝까지 진행 · ← 이전 · F 전체 화면 · M 소리 <span id="snd">켜짐</span></div>
 </section>
-<section class="slide" id="s-ad" data-type="ad">
-  <canvas id="fx" width="1920" height="1080"></canvas>
-  <div class="sc" id="ad-a"><div id="ad-q"></div></div>
-  <div class="sc" id="ad-b"><div id="ad-x"><em>ERROR 404 · 잘못된 정보</em>컴퓨터 배우는 반?<small>아닙니다.</small></div></div>
-  <div class="sc" id="ad-s">
-    <div class="save">
-      <div class="hd"><span id="ad-st">1학년 기록 불러오는 중…</span><b><span id="ad-pc">0</span>%</b></div>
-      <div class="track"><i id="ad-bar"></i></div>
-      <div class="cells" id="ad-cells"></div>
-      <div class="cap" id="ad-cap"></div>
+
+<section class="slide" id="s-op" data-type="op">
+  <div class="sc" id="op-a"><div class="oplogo"><span class="p">B</span><span>코</span><span>스</span></div><div class="opsub chip pk" style="height:70px;font-size:36px;padding:0 34px;border-radius:35px">2학년 육성 시뮬레이션</div></div>
+  <div class="sc" id="op-b"><div id="op-q"></div></div>
+  <div class="sc" id="op-c"><div class="card save">
+    <div class="hd"><div class="nm">SAVE 01 · 1학년 클리어<small id="op-st">불러오는 중…</small></div><b><span id="op-pc">0</span>%</b></div>
+    <div class="bar"><i id="op-bar"></i></div>
+    <div class="dots" id="op-dots"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div>
+  <div class="sc" id="op-d"><div class="grow"><div class="av" data-av="me"></div><div>
+    <div class="stats" id="op-stats">
+      <div class="st"><span>엑셀력</span><div class="g"><i style="background:var(--mt)"></i></div><em>Lv.?</em></div>
+      <div class="st"><span>회계력</span><div class="g"><i style="background:var(--sky)"></i></div><em>Lv.?</em></div>
+      <div class="st"><span>한국사</span><div class="g"><i style="background:var(--yl)"></i></div><em>Lv.?</em></div>
+      <div class="st"><span>NCS</span><div class="g"><i style="background:var(--pk)"></i></div><em>Lv.?</em></div>
+    </div>
+    <div class="cap" id="op-cap"></div></div></div></div>
+  <div class="sc" id="op-e"><div class="q">이어하시겠습니까?</div><div class="cta" id="op-cta">▶ B코스</div></div>
+  <canvas id="cf" width="1920" height="1080"></canvas>
+  <div id="wipe"></div><div id="flash"></div>
+  <div id="opskip">→ 건너뛰기</div>
+</section>
+
+<section class="slide" data-ch="튜토리얼 · 퀴즈">
+  <div class="t1 rv">회사가 채용 공고에서<br>가장 많이 찾는 스킬은?</div>
+  <div class="opts">
+    <div class="opt card rv"><i>A</i>코딩</div>
+    <div class="opt card rv"><i>B</i>포토샵</div>
+    <div class="opt card rv ok"><i>C</i>엑셀</div>
+    <div class="opt card rv"><i>D</i>영어</div>
+  </div>
+  <div class="b" data-act="ans" style="height:0"></div>
+  <div class="card ansc b">
+    <div class="big">정답, 엑셀</div>
+    <div class="yrs"><div class="yr">1위<small>2023</small></div><div class="yr">1위<small>2024</small></div><div class="yr">1위<small>2025</small></div></div>
+    <p>3년 연속 1위.<br>2위는 포토샵이었습니다.</p>
+  </div>
+  <div class="src"><b>DATA</b>잡코리아 2023~2025년 채용공고 분석 (한국경제, 2026.3)</div>
+</section>
+
+<section class="slide" data-ch="STAGE 01 · 아이템 감정">
+  <div class="t1 rv">공기업 사무직 138곳이<br><span class="hl">인정한 아이템</span></div>
+  <div class="items">
+    <div class="item card b">
+      <div class="top"><div class="ic" style="background:var(--mt2)">컴활</div><div class="nm">컴퓨터활용능력<small>대한상공회의소 · 국가기술자격</small></div></div>
+      <div class="val"><b class="mt"><span data-count="83">0</span>곳</b><span class="of">138곳 중 · 60%</span></div>
+      <div class="g"><i style="--w:60%;background:var(--mt)"></i></div>
+      <div class="note">10곳 중 6곳이 점수를 줍니다</div>
+    </div>
+    <div class="item card b">
+      <div class="top"><div class="ic" style="background:var(--pk2);font-size:30px;text-align:center;line-height:1.1">사무<br>자동화</div><div class="nm">사무자동화산업기사<small>한국산업인력공단 · 국가기술자격</small></div></div>
+      <div class="val"><b class="pk"><span data-count="57">0</span>곳</b><span class="of">138곳 중 · 41%</span></div>
+      <div class="g"><i style="--w:41%;background:var(--pk)"></i></div>
+      <div class="note">B코스에서 따는 바로 그 자격증</div>
     </div>
   </div>
-  <div class="sc" id="ad-k"><div class="card"><div class="t1">국가기술자격 · 산업기사</div><div class="t2">사무자동화<br>산업기사</div><div class="t3">취업의 기본기를, 학교 수업으로</div></div></div>
-  <div class="sc" id="ad-c"><div class="q">이어하시겠습니까?</div><div class="cta" id="ad-cta">B코스</div></div>
-  <div id="grain"></div><div id="vig"></div>
-  <div id="lb"><i></i><i></i></div>
-  <div id="tc"><b>●</b> REC <span id="tcv">00:00:00</span></div><div id="tt">B-COURSE · TRAILER</div>
-  <div id="flash"></div>
-  <div id="adskip">→ 건너뛰기</div>
+  <div class="src"><b>DATA</b>공기업 사무 직렬 채용 138곳 · 2026년 공고, 패스베리 집계</div>
 </section>
 
-<section class="slide">
-  <div class="k">B코스</div>
-  <div class="big rv"><span class="strike">컴퓨터 배우는 반</span></div>
-  <div class="big ac b gap1">취업 기본기를 따는 반</div>
-  <div class="sub b gap2">컴퓨터가 목적이 아닙니다. 문서와 표를 다루는 능력을 자격증으로 만드는 반입니다.</div>
-</section>
-
-<section class="slide">
-  <div class="k">퀴즈</div>
-  <div class="line rv">기업이 채용 공고에서<br>가장 많이 찾는 능력은?</div>
-  <div class="huge ac b gap2">엑셀</div>
-  <div class="sub b gap1">코딩도, 포토샵도 아닙니다. 표를 만들고 계산하는 능력입니다.</div>
-  <div class="src">잡코리아 2023~2025년 채용공고 분석 (한국경제, 2026.3)</div>
-</section>
-
-<section class="slide" style="flex-direction:row;align-items:center;gap:90px">
-  <div class="k">채용 공고가 찾는 능력 순위</div>
-  <div style="flex:none">
-    <div class="giant ac rv num" style="font-size:300px"><span data-count="3">0</span>년</div>
-    <div class="line rv">연속 1위</div>
-  </div>
-  <div class="rk">
-    <div class="lab"><span></span><span>1위</span><span>2위</span></div>
-    <div class="yr b"><span>2023</span><div class="x1">엑셀</div><div class="x2">포토샵</div></div>
-    <div class="yr b"><span>2024</span><div class="x1">엑셀</div><div class="x2">포토샵</div></div>
-    <div class="yr b"><span>2025</span><div class="x1">엑셀</div><div class="x2">포토샵</div></div>
-  </div>
-  <div class="src">잡코리아 2023~2025년 채용공고 분석 (한국경제, 2026.3) · 3~5위는 PPT·일러스트레이터·워드</div>
-</section>
-
-<section class="slide center">
-  <div class="big rv">사무 능력은<br>선택이 아니라 <span class="ac">기본</span>입니다</div>
-</section>
-
-<section class="slide" data-type="waf" style="flex-direction:row;align-items:center;justify-content:space-between">
-  <div class="k">공기업 사무직 138곳</div>
-  <div class="wl">
-    <div class="giant ac rv num"><span data-count="60">0</span>%</div>
-    <div class="line rv">컴활을<br>인정합니다</div>
-    <div class="sub b gap1">10곳 중 6곳이<br>컴활에 점수를 줍니다.</div>
-  </div>
-  <div class="rv"><div class="waf" data-on="83"></div><div class="wkey"><b>●</b> 인정 83곳 · 점 하나가 공기업 한 곳</div></div>
-  <div class="src">사무 직렬 채용 138곳 중 83곳 · 2026년 공고, 패스베리 집계</div>
-</section>
-
-<section class="slide" data-type="waf" style="flex-direction:row;align-items:center;justify-content:space-between">
-  <div class="k">공기업 사무직 138곳</div>
-  <div class="wl">
-    <div class="giant ac rv num"><span data-count="41">0</span>%</div>
-    <div class="line rv">사무자동화산업기사를<br>인정합니다</div>
-    <div class="sub b gap1">10곳 중 4곳.<br>B코스에서 따는 바로 그 자격증입니다.</div>
-  </div>
-  <div class="rv"><div class="waf" data-on="57"></div><div class="wkey"><b>●</b> 인정 57곳 · 점 하나가 공기업 한 곳</div></div>
-  <div class="src">사무 직렬 채용 138곳 중 57곳 · 2026년 공고, 패스베리 집계</div>
-</section>
-
-<section class="slide" style="flex-direction:row;align-items:center">
-  <div class="k">사무 능력을 보는 곳</div>
-  <div class="orb">
-    <i class="glow"></i><i class="o o1"></i><i class="o o2"></i>
-    <div class="core rv">사무<br>능력</div>
-    <div class="nd b" style="--x:50%;--y:9%">민간 기업<small>공고 1위 엑셀</small></div>
-    <div class="nd b" style="--x:88%;--y:34%">공기업<small>100여 곳 우대</small></div>
-    <div class="nd b" style="--x:80%;--y:84%">한국은행<small>특성화고 전형 우대</small></div>
-    <div class="nd b" style="--x:20%;--y:84%">소방공무원<small>컴활 1급 3% 가산</small></div>
-    <div class="nd b" style="--x:12%;--y:34%">군 간부<small>장교·부사관 가점</small></div>
-  </div>
-  <div class="orbtxt">
-    <div class="big ac b">어디를<br>가도.</div>
-    <div class="sub b gap1">회사도, 공기업도, 공무원도<br>사무 능력은 똑같이 봅니다.</div>
-  </div>
-  <div class="src">대한상공회의소 · 한국은행 2026년 채용 공고 · 2026년 소방 가산점 기준</div>
-</section>
-
-<section class="slide" style="flex-direction:row;align-items:center">
-  <div class="k">사무자동화와 컴활</div>
-  <div class="rings">
-    <div class="ring r3 b">사무자동화산업기사</div>
-    <div class="ring r2 b">컴활 1급</div>
-    <div class="ring r1 b">컴활 2급</div>
-  </div>
-  <div class="ringtxt">
-    <div class="big rv">사무자동화는<br>컴활을 <span class="ac">품습니다</span></div>
-    <div class="sub gap1 b">한글 · PPT · 엑셀 · 액세스<br>컴활은 따로 응시해 추가로 딸 수 있습니다</div>
-  </div>
-  <div class="src">실기 과목 기준</div>
-</section>
-
-<section class="slide">
-  <div class="k">학점은행제가 인정하는 학점</div>
-  <div class="credits">
-    <div class="cr b" style="--w:37.5%"><span>컴활 2급</span><i></i><em>6</em></div>
-    <div class="cr b" style="--w:87.5%"><span>컴활 1급</span><i></i><em>14</em></div>
-    <div class="cr hi b" style="--w:100%"><span>사무자동화산업기사</span><i></i><em>16</em></div>
-  </div>
-  <div class="sub b gap2">나라가 매긴 값입니다. 사무자동화산업기사가 컴활 1급보다 높습니다.</div>
-  <div class="src">국가평생교육진흥원 학점은행 · 최대 인정 학점</div>
-</section>
-
-<section class="slide" data-type="demo" style="flex-direction:row;align-items:center;gap:80px">
-  <div class="k">실제로 하는 일</div>
-  <div class="rv">
-    <div class="sheet">
-      <div class="fx"><b>fx</b><span id="fxT">&nbsp;</span></div>
-      <div class="rw"><div class="n">1</div><div>3월</div><div class="v">120</div><div class="g"><i data-w="50"></i></div></div>
-      <div class="rw"><div class="n">2</div><div>4월</div><div class="v">180</div><div class="g"><i data-w="75"></i></div></div>
-      <div class="rw"><div class="n">3</div><div>5월</div><div class="v">150</div><div class="g"><i data-w="62.5"></i></div></div>
-      <div class="rw"><div class="n">4</div><div>6월</div><div class="v">240</div><div class="g"><i data-w="100"></i></div></div>
-      <div class="rw t"><div class="n">5</div><div>합계</div><div class="v" id="sumV">?</div><div></div></div>
+<section class="slide" data-ch="메인 퀘스트">
+  <div class="t1 rv">B코스의 메인 퀘스트</div>
+  <div class="quest">
+    <div class="card qc rv">
+      <div class="flag chip pk" style="height:60px;font-size:28px;padding:0 28px;border-radius:30px">국가기술자격 · 산업기사</div>
+      <h2>사무자동화산업기사</h2>
+      <div class="row"><b>방식</b><span>과정평가형 · 수업을 듣고 평가로 취득</span></div>
+      <div class="row"><b>기간</b><span>2학년 1년 동안 학교 수업으로</span></div>
+      <div class="row"><b>보상</b><span>산업기사 자격 + 학점은행 16학점</span></div>
     </div>
-    <div class="b" data-act="sum" style="height:0;overflow:hidden"></div>
+    <div class="qr">
+      <div class="t2 b"><span class="strike">컴퓨터 배우는 반</span></div>
+      <div class="t2 b gap1"><span class="hl">취업 기본기</span>를<br>자격증으로 만드는 반</div>
+      <div class="lead b gap1">한글·PPT·엑셀·액세스로<br>문서와 표를 다루는 능력입니다.</div>
+    </div>
   </div>
-  <div>
-    <div class="big rv">어렵지<br>않습니다</div>
-    <div class="tools rv"><span class="chip">한글</span><span class="chip">PPT</span><span class="chip">엑셀</span><span class="chip">액세스</span></div>
-  </div>
+  <div class="src"><b>DATA</b>한국산업인력공단 CQ-Net · 국가평생교육진흥원 학점은행(최대 인정 학점)</div>
 </section>
 
-<section class="slide" data-type="half">
-  <div class="k">배울 것 10가지</div>
-  <div style="display:flex;align-items:baseline;gap:60px"><div class="huge ac rv num"><span data-count="5">0</span><span class="dm" style="font-size:110px"> / 10</span></div><div class="line rv">이미 절반 왔습니다</div></div>
+<section class="slide" data-type="half" data-ch="세이브 데이터">
+  <div class="half rv"><div class="num"><span data-count="5" style="font-size:230px;color:var(--pk)">0</span><span> / 10</span></div>
+    <div><div class="t2">이미 절반 클리어</div><div class="lead">1학년 수업이 그대로 자격증 과정의 절반이었습니다</div></div></div>
   <div class="dom rv" id="dom"></div>
-  <div class="sub b gap1">1학년 수업이 그대로 자격증 과정의 절반이었습니다. 2학년에 나머지 5가지를 합니다.</div>
+  <div class="src"><b>DATA</b>사무자동화산업기사 과정평가형 필수 능력단위 10개 · 학교 교육과정 편성 기준</div>
 </section>
 
-<section class="slide center">
-  <div class="big rv"><span class="strike">학원</span></div>
-  <div class="big ac b gap1">수업 시간에 땁니다</div>
-  <div class="sub b gap2">따로 학원 갈 필요 없이, 2학년 수업만 따라오면 됩니다.</div>
-</section>
-
-<section class="slide center">
-  <div class="big rv"><span class="strike">외우는 수업</span></div>
-  <div class="big ac b gap1">만드는 수업</div>
-  <div class="sub b gap2">실기는 직접 만들고, 지필은 선생님이 만든 교재로 반복합니다</div>
-</section>
-
-<section class="slide" data-type="tier">
-  <div class="k">같은 자격증, 다른 의미</div>
-  <div class="tiers">
-    <div class="tr b"><div class="lv">하위권</div><div><div class="mean">첫 성공 경험</div><div class="say">꾸준히 나오면 딸 수 있습니다</div></div></div>
-    <div class="tr b"><div class="lv">중위권</div><div><div class="mean">이력서 한 줄 차이</div><div class="say">비슷한 친구들과 여기서 갈립니다</div></div></div>
-    <div class="tr b"><div class="lv">상위권</div><div><div class="mean">공기업 가점 확보</div><div class="say">2학년에 미리 끝냅니다</div></div></div>
+<section class="slide" data-type="map" data-ch="STAGE 02 · 1년 월드맵">
+  <div class="t1 rv" style="font-size:80px">1년 월드맵 공개</div>
+  <div class="map" id="map">
+    <svg class="path" viewBox="0 0 1680 200"><path d="M140 110 C 280 110,280 160,420 160 C 560 160,560 110,700 110 C 840 110,840 160,980 160 C 1120 160,1120 110,1260 110 C 1400 110,1400 160,1540 160" fill="none" stroke="#1D2343" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/></svg>
+    <div id="walker"><div class="av bob" data-av="me"></div></div>
+    <div class="node b" style="left:140px;top:62px"><div class="dot">1</div><div class="when">1학년 겨울방학</div><div class="mo">2027년 1~2월 · 지금</div><div class="got"><div>컴활 2급 필기<small>상시 시험</small></div><div>전산회계 2급<small>공부 시작</small></div></div></div>
+    <div class="node b" style="left:420px;top:112px"><div class="dot">2</div><div class="when">2학년 1학기</div><div class="mo">3~7월</div><div class="got"><div>컴활 2급 실기<small>상시 · 수업 엑셀 그대로</small></div><div>전산회계 2급<small>4월 · 놓치면 6월</small></div></div></div>
+    <div class="node b" style="left:700px;top:62px"><div class="dot">3</div><div class="when">여름방학</div><div class="mo">8월</div><div class="got"><div>ITQ 마스터<small>한글·엑셀·PPT A등급</small></div><div>전산회계 1급<small>준비</small></div></div></div>
+    <div class="node b" style="left:980px;top:112px"><div class="dot">4</div><div class="when">2학년 2학기</div><div class="mo">9~12월</div><div class="got"><div>전산회계 1급<small>10월</small></div><div>한국사 심화<small>10월 · 놓치면 11월</small></div><div>틴매경TEST<small>12월</small></div></div></div>
+    <div class="node b boss" style="left:1260px;top:62px"><div class="dot">★</div><div class="when">2학년 겨울방학</div><div class="mo">2028년 2~3월</div><div class="got"><div>사무자동화산업기사<small>최종 평가</small></div></div></div>
+    <div class="node b" style="left:1540px;top:112px"><div class="dot">6</div><div class="when">3학년</div><div class="mo">2028년</div><div class="got"><div>전산세무 2급<small>4월 · 놓치면 6월</small></div><div>NCS · 공채 지원<small>매일 아침 NCS</small></div></div></div>
   </div>
+  <div class="src"><b>DATA</b>시험 달은 대한상공회의소·한국세무사회·한국생산성본부·국사편찬위원회·매일경제·CQ-Net 최근 시행 일정으로 잡은 예상</div>
 </section>
 
-<section class="slide">
-  <div class="k">자주 하는 오해</div>
-  <div class="big rv"><span class="strike">금융마스터반은 A코스만?</span></div>
-  <div class="big ac b gap1">B코스도 됩니다</div>
-  <div class="sub b gap1">학교 방침입니다. 금융마스터반 방과후와 겹치면 B코스 방과후는 과제로 대체할 수 있습니다.</div>
-</section>
-
-<section class="slide">
-  <div class="k">A코스와 B코스</div>
-  <div class="line rv" style="margin-bottom:50px">달라지는 건 <span class="ac">과목 두 개</span></div>
-  <div class="ab">
-    <div class="a b"><h3>A코스</h3><p>기업과 경영<br>기업 자원 통합 관리</p><div class="plus">나머지 수업은 같습니다</div></div>
-    <div class="bb b"><h3>B코스</h3><p>컴퓨터 네트워크<br>정보 처리와 관리</p><div class="plus b">+ 사무자동화산업기사</div></div>
+<section class="slide" data-ch="배지 도감">
+  <div class="t1 rv" style="font-size:80px">2년 동안 모을 <span class="hl">배지 8개</span></div>
+  <div class="badges">
+    <div class="bd card rv"><div class="medal" style="background:var(--mt2)">컴활<br>2급</div><b>컴활 2급</b><span>대한상공회의소</span><em>1학년 겨울 ~ 2-1</em></div>
+    <div class="bd card rv"><div class="medal" style="background:var(--sky2)">회계<br>2급</div><b>전산회계 2급</b><span>한국세무사회</span><em>2-1 · 4월</em></div>
+    <div class="bd card rv"><div class="medal" style="background:var(--pk2)">ITQ</div><b>ITQ 마스터</b><span>한국생산성본부</span><em>여름방학 · 8월</em></div>
+    <div class="bd card rv"><div class="medal" style="background:var(--sky2)">회계<br>1급</div><b>전산회계 1급</b><span>한국세무사회</span><em>2-2 · 10월</em></div>
+    <div class="bd card rv"><div class="medal" style="background:var(--yl2)">한국사</div><b>한국사 심화</b><span>국사편찬위원회</span><em>2-2 · 10월</em></div>
+    <div class="bd card rv"><div class="medal" style="background:var(--mt2)">TEST</div><b>틴매경TEST</b><span>매일경제</span><em>2-2 · 12월</em></div>
+    <div class="bd card rv lg"><div class="medal">사무<br>자동화</div><b>사무자동화산업기사</b><span>한국산업인력공단</span><em>2학년 겨울 · 최종 평가</em></div>
+    <div class="bd card rv"><div class="medal" style="background:var(--sky2)">세무<br>2급</div><b>전산세무 2급</b><span>한국세무사회</span><em>3학년 · 4월</em></div>
   </div>
-  <div class="sub b gap1">회계·금융 수업도, 금융마스터반도, 공기업 준비도 두 코스 모두 같습니다.</div>
+  <div class="src"><b>DATA</b>취업부 추천 자격증 목록 기준 · 시기는 최근 일정으로 잡은 예상</div>
 </section>
 
-<section class="slide">
-  <div class="k">자격증 로드맵</div>
-  <div class="big rv"><span class="strike">자격증, 아직 하나도 없는데요?</span></div>
-  <div class="big ac b gap1">그래서 순서를 짰습니다</div>
-  <div class="sub b gap2">전산회계 2급이 없는 학생 기준입니다. 이번 겨울방학부터 시작합니다.</div>
-</section>
-
-<section class="slide">
-  <div class="k">1학년 겨울방학부터 3학년까지 · 취업부 추천 자격증</div>
-  <div class="tl">
-    <div class="col b"><div class="when">1학년 겨울방학</div><div class="mo">2027년 1~2월 · 지금</div><div class="it">컴활 2급 필기<small>상시 시험 · 1월</small></div><div class="it dim">전산회계 2급 공부 시작</div><div class="why">방학에 시작하면<br>1학기가 가볍습니다</div></div>
-    <div class="col b"><div class="when">2학년 1학기</div><div class="mo">3~7월</div><div class="it">컴활 2급 실기<small>상시 · 수업 엑셀 그대로</small></div><div class="it">전산회계 2급<small>4월 · 놓치면 6월</small></div><div class="why">회계 시험은 두 달마다<br>한 번 떨어져도 바로 다음</div></div>
-    <div class="col b"><div class="when">여름방학</div><div class="mo">8월</div><div class="it">ITQ 마스터<small>8월 · 한글·엑셀·PPT</small></div><div class="it dim">전산회계 1급 준비</div><div class="why">3과목 A등급이면 마스터<br>하루에 다 볼 수 있습니다</div></div>
-    <div class="col b"><div class="when">2학년 2학기</div><div class="mo">9~12월</div><div class="it">전산회계 1급<small>10월</small></div><div class="it">한국사 심화<small>10월 · 놓치면 11월</small></div><div class="it">틴매경TEST<small>12월</small></div><div class="why">공기업 서류 조건을<br>2학년에 다 채웁니다</div></div>
-    <div class="col b"><div class="when">2학년 겨울방학</div><div class="mo">2028년 2~3월</div><div class="it g">사무자동화산업기사<small>외부평가 · 2~3월</small></div><div class="why">본 시험<br>1년 공부의 결실</div></div>
-    <div class="col b"><div class="when">3학년</div><div class="mo">2028년 3~10월</div><div class="it">전산세무 2급<small>4월 · 놓치면 6월</small></div><div class="it">NCS<small>매일 조금씩</small></div><div class="it dim">공채 지원</div><div class="why">서류에 자격증 8개<br>남은 건 면접</div></div>
+<section class="slide" data-ch="최종 평가 · 클리어 조건">
+  <div class="t1 rv" style="font-size:80px">사무자동화산업기사, 이렇게 클리어</div>
+  <div class="clr">
+    <div class="bx card b"><h3>입장 조건</h3>
+      <div class="ln">출석 75% 이상<small>과목(능력단위)별</small></div>
+      <div class="ln" style="border:0">수업 평가 60점 이상<small>내부평가</small></div></div>
+    <div class="bx card b"><h3>최종 평가 구성</h3>
+      <div class="split"><div class="w">지필 40</div><div class="p">실무 60</div></div>
+      <div class="tools"><span class="chip ln">한글</span><span class="chip ln">PPT</span><span class="chip ln">엑셀</span><span class="chip ln">액세스</span></div>
+      <div class="lead" style="font-size:28px;margin-top:auto">첫 도전은 2학년을 마친 2~3월.<br>3학년에 다시 도전할 수 있습니다.</div></div>
+    <div class="bx card b" style="background:var(--pk2)"><h3>클리어 기준</h3>
+      <div class="pass">80<small>점</small></div>
+      <div class="ln" style="border:0;font-size:32px">수업 평가 50% +<br>최종 평가 50%<small>평균 80점 이상이면 합격</small></div></div>
   </div>
-  <div class="sub b gap2">한 학기에 두 개씩. 시험 달은 최근 시행 일정으로 잡은 예상입니다.</div>
-  <div class="src">대한상공회의소 · 한국세무사회 · 한국생산성본부 · 국사편찬위원회 · 매일경제 · CQ-Net 최근 일정 기준</div>
+  <div class="src"><b>DATA</b>한국산업인력공단 CQ-Net 과정평가형 자격 기준 · 시험 시기는 2026년 일정 기준</div>
 </section>
 
-<section class="slide">
-  <div class="k">B코스 지원</div>
-  <div class="big rv"><span class="strike">혼자 하라고요?</span></div>
-  <div class="b gap1" style="display:flex;align-items:center;gap:80px"><div class="huge ac">4명</div>
-    <div class="ppl"><div class="p c"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>상업</div><div class="p c"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>상업</div><div class="p it"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>정보</div><div class="p it"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="25"/><path d="M6 130Q6 64 50 64Q94 64 94 130Z"/></svg>정보</div></div></div>
-  <div class="line b">전담 선생님이 붙습니다</div>
-  <div class="sub b gap1">상업 선생님 2분, 정보 선생님 2분. 수업부터 방과후, 동아리, 대외 활동까지 1:1로 챙깁니다.</div>
+<section class="slide" data-ch="파티원 합류">
+  <div class="t1 rv" style="font-size:80px">혼자 키우지 않습니다. <span class="pk">서포터 4명</span></div>
+  <div class="party">
+    <div class="pm card b"><div class="av" data-av="t1"></div><b>상업 선생님</b><span>회계·자격증 담당</span></div>
+    <div class="pm card b"><div class="av" data-av="t2"></div><b>상업 선생님</b><span>회계·자격증 담당</span></div>
+    <div class="pm card b"><div class="av" data-av="t3"></div><b>정보 선생님</b><span>실무 프로그램 담당</span></div>
+    <div class="pm card b"><div class="av" data-av="t4"></div><b>정보 선생님</b><span>실무 프로그램 담당</span></div>
+  </div>
+  <div class="care b"><span>1:1 밀착 관리</span><span class="chip pk">정규 수업</span><span class="chip pk">방과후</span><span class="chip pk">동아리*</span><span class="chip pk">사업 활동</span></div>
+  <div class="src">* 산업기사 전문 동아리 학생에 한함</div>
 </section>
 
-<section class="slide">
-  <div class="k">B코스에만 있는 것</div>
+<section class="slide" data-ch="보급품 상자">
+  <div class="t1 rv" style="font-size:80px">B코스에만 있는 <span class="hl">보급품 8개</span></div>
   <div class="sup">
-    <div class="b"><b>전용 실습실</b><span>자습실까지 따로</span></div>
-    <div class="b"><b>캠프 연 2회</b><span>학기마다 한 번</span></div>
-    <div class="b"><b>응시료 페이백</b><span>자격증 따면 돌려받습니다</span></div>
-    <div class="b"><b>방과후비 페이백</b><span>출석률 90% 이상이면</span></div>
-    <div class="b"><b>매일 아침 NCS</b><span>등교하면 한 세트</span></div>
-    <div class="b"><b>AI 학습 지원</b><span>막히는 문제, 바로 풀이</span></div>
-    <div class="b"><b>대외 활동</b><span>여러 사업으로 기회 많음</span></div>
-    <div class="b"><b>1:1 밀착 관리</b><span>산업기사 전문 동아리 포함</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--yl)">1</div><b>전용 실습실</b><span>자습실까지 따로</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--mt2)">2</div><b>캠프 연 2회</b><span>학기마다 한 번</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--pk2)">3</div><b>응시료 페이백</b><span>자격증을 따면 돌려받기</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--sky2)">4</div><b>방과후비 페이백</b><span>출석률 90% 이상이면</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--sky2)">5</div><b>매일 아침 NCS</b><span>등교하면 한 세트</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--pk2)">6</div><b>AI 학습 지원</b><span>막히는 문제, 바로 풀이</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--mt2)">7</div><b>대외 활동</b><span>여러 사업으로 기회 많음</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--yl)">8</div><b>1:1 밀착 관리</b><span>전담 선생님 4명이</span></div>
   </div>
-  <div class="sub b gap2">돈과 시간을 학교가 댑니다. 학생은 출석과 연습만 하면 됩니다.</div>
+  <div class="src">돈과 시간은 학교가 댑니다. 학생은 출석과 연습만 하면 됩니다.</div>
 </section>
 
-<section class="slide">
-  <div class="k">이런 사람을 찾습니다</div>
-  <div class="where one">
-    <div class="b">공부할 사람</div>
-    <div class="b">열심히 할 사람</div>
-    <div class="b ac">의지가 있는 사람</div>
+<section class="slide" data-ch="직업 선택">
+  <div class="t1 rv" style="font-size:80px">A코스와 다른 건 <span class="hl">과목 두 개</span>뿐</div>
+  <div class="ab">
+    <div class="card b"><h3><span class="chip ln" style="height:56px;font-size:30px">A</span>A코스</h3><div class="sb">기업과 경영<br>기업 자원 통합 관리</div><div class="same">회계·금융 수업, 공기업 준비는 같습니다</div></div>
+    <div class="card bb b"><h3><span class="chip pk" style="height:56px;font-size:30px">B</span>B코스</h3><div class="sb">컴퓨터 네트워크<br>정보 처리와 관리</div><div class="plus">+ 사무자동화산업기사</div></div>
   </div>
-  <div class="sub b gap2">매일 아침 NCS 한 세트부터 시작합니다. 1년을 버틸 마음이면 됩니다.</div>
+  <div class="lead b gap1">금융마스터반도 B코스 학생이 들어갈 수 있습니다.</div>
 </section>
 
-<section class="slide">
-  <div class="k">자세한 안내 · 질문 받을 때</div>
-  <div class="dt rv">
-    <div><b>시험 구성</b><span>지필 40 · 실무 60 (한글·PPT·엑셀·액세스)</span></div>
-    <div><b>합격 기준</b><span>수업 평가 50% + 시험 50%, 평균 80점 이상</span></div>
-    <div><b>첫 시험</b><span>2학년을 마친 뒤 2~3월경 · 3학년에 재응시 가능</span></div>
-    <div><b>시험을 보려면</b><span>과목별 출석 75% 이상, 수업 평가 60점 이상</span></div>
-    <div><b>방과후</b><span>학기마다 1과목 (총무보안관리, SQL작성)</span></div>
-    <div><b>과제 대체</b><span>다른 방과후 40시간 이상이면 두 과목 모두 가능</span></div>
+<section class="slide" data-ch="플레이어 모집">
+  <div class="t1 rv" style="font-size:80px">이런 플레이어를 찾습니다</div>
+  <div class="wants">
+    <div class="wt card b"><div class="ic" style="background:var(--sky2)">1</div><b>공부할<br>사람</b></div>
+    <div class="wt card b"><div class="ic" style="background:var(--mt2)">2</div><b>열심히 할<br>사람</b></div>
+    <div class="wt card b" style="background:var(--pk2)"><div class="ic" style="background:var(--pk);color:#fff">3</div><b>의지가<br>있는 사람</b></div>
   </div>
-  <div class="src">한국산업인력공단 CQ-Net · 시험 시기는 2026년 일정 기준, 해마다 공고</div>
+  <div class="lead b gap2">잘하는 사람이 아니라, 1년을 버틸 마음이 있는 사람이면 됩니다.</div>
 </section>
 
-<section class="slide">
-  <div class="k">이것만 기억하세요</div>
-  <div class="qz rv">
-    <div class="q"><i>01</i>채용 공고 1위 능력은 <span class="blank b">엑셀</span></div>
-    <div class="q"><i>02</i>B코스는 <span class="blank b">사무자동화산업기사</span> 과정</div>
-    <div class="q"><i>03</i>배울 것 10가지 중 이미 끝낸 것은 <span class="blank b">5가지</span></div>
-    <div class="q"><i>04</i>사무자동화를 공부하면 <span class="blank b">컴활</span>도 함께</div>
-    <div class="q"><i>05</i>금융마스터반은 B코스도 <span class="blank b">갈 수 있다</span></div>
+<section class="slide" id="s-end" data-type="end" data-ch="ENDING">
+  <div class="endcard card rv">
+    <div class="hd"><div class="av" data-av="me"></div><div class="nm">2학년 끝, 나의 캐릭터<small>B코스 · 취업 준비 완료</small></div></div>
+    <div class="stats" id="end-stats">
+      <div class="st"><span>엑셀력</span><div class="g"><i style="background:var(--mt)" data-w="95"></i></div><em>MAX</em></div>
+      <div class="st"><span>회계력</span><div class="g"><i style="background:var(--sky)" data-w="85"></i></div><em>Lv.8</em></div>
+      <div class="st"><span>한국사</span><div class="g"><i style="background:var(--yl)" data-w="75"></i></div><em>Lv.7</em></div>
+      <div class="st"><span>NCS</span><div class="g"><i style="background:var(--pk)" data-w="80"></i></div><em>Lv.8</em></div>
+    </div>
+    <div class="bds"><i>사무자동화산업기사</i><i>컴활 2급</i><i>ITQ 마스터</i><i>전산회계 1·2급</i><i>한국사</i><i>틴매경</i></div>
+  </div>
+  <div class="endr">
+    <div class="t1 rv">이어하시겠습니까?</div>
+    <div class="cta rv">▶ B코스</div>
+    <div class="lead rv gap2">질문 받겠습니다</div>
   </div>
 </section>
 
-<section class="slide center" id="s-end">
-  <div class="big rv">이어하시겠습니까?</div>
-  <div class="cta rv">B코스</div>
-  <div class="sub rv gap2">질문 받겠습니다</div>
-</section>
-
-<div id="hud"></div><div id="bar"></div>
+<div id="hud"><div id="chap"><b>●</b><span id="chapT"></span></div><div id="me"><div class="mini" data-av="me"></div><div class="lv" id="lvT">LV 1</div><div class="xp"><i id="xp"></i></div></div></div>
+<div id="pg"></div>
 </div></div>
-<script>
-const W=1920,H=1080,stage=document.getElementById('stage'),$=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const slides=$$('.slide'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DONE=['문서작성','문서관리','HW 단말장치 운영관리','자료 관리','사무환경조성'],LEFT=['응용SW 기초 기술 활용','개발자 환경 구축','총무보안관리','사무자동화 프로그램 활용','SQL작성'];
-const EASY={'문서작성':'문서 만들기','문서관리':'문서 정리하기','HW 단말장치 운영관리':'컴퓨터·기기 다루기','자료 관리':'자료 정리하기','사무환경조성':'사무 환경 갖추기','응용SW 기초 기술 활용':'프로그램 기초','개발자 환경 구축':'작업 환경 설정','총무보안관리':'문서·정보 보안','사무자동화 프로그램 활용':'한글·엑셀·PPT 실전','SQL작성':'자료 뽑아내기'};
-const cellHTML=a=>a.map(t=>`<div class="cell">${t}</div>`).join(''),easyHTML=a=>a.map(t=>`<div class="cell">${EASY[t]}<small>${t}</small></div>`).join('');
-$('#ad-cells').innerHTML=cellHTML(DONE.concat(LEFT));$('#dom').innerHTML='<div class="rl ac">1학년 ✓</div>'+DONE.map(t=>`<div class="t d">${EASY[t]}<small>${t}</small></div>`).join('')+'<div class="rl">2학년</div>'+LEFT.map(t=>`<div class="t l">${EASY[t]}<small>${t}</small></div>`).join('');$$('.waf').forEach(w=>{w.innerHTML='<i></i>'.repeat(138)});
 
-/* 소리: 화면 안에서 직접 합성 */
+<script>
+const W=1920,H=1080,stage=document.getElementById('stage'),$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const slides=$$('.slide'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 캐릭터 (직접 그린 도형) */
+function avatar(o){o=Object.assign({hair:'#3A2E4F',top:'#1D2343',acc:'#FF5C8A',bob:true,glass:false},o);
+  return `<svg viewBox="0 0 200 240"><path d="${o.bob?'M34 112 Q30 28 100 28 Q170 28 166 112 L168 160 Q134 172 100 172 Q66 172 32 160Z':'M46 100 Q44 34 100 34 Q156 34 154 100Z'}" fill="${o.hair}"/>
+  <path d="M26 240 Q26 172 100 168 Q174 172 174 240Z" fill="${o.top}"/><path d="M78 170 L100 200 L122 170Z" fill="#fff"/><path d="M90 196 l10 12 l10-12 l-10-8z" fill="${o.acc}"/>
+  <rect x="88" y="140" width="24" height="30" rx="8" fill="#FFD9C4"/><circle cx="100" cy="100" r="54" fill="#FFE3D3"/>
+  <path d="M44 98 Q46 40 100 40 Q154 40 156 98 Q134 70 104 70 Q96 82 76 80 Q58 84 44 98Z" fill="${o.hair}"/>
+  <ellipse cx="80" cy="108" rx="6.5" ry="8.5" fill="#1D2343"/><ellipse cx="120" cy="108" rx="6.5" ry="8.5" fill="#1D2343"/><circle cx="82" cy="105" r="2.4" fill="#fff"/><circle cx="122" cy="105" r="2.4" fill="#fff"/>
+  ${o.glass?'<g fill="none" stroke="#1D2343" stroke-width="4"><circle cx="80" cy="108" r="15"/><circle cx="120" cy="108" r="15"/><path d="M95 108h10"/></g>':''}
+  <circle cx="68" cy="126" r="9" fill="#FF9DB5" opacity=".65"/><circle cx="132" cy="126" r="9" fill="#FF9DB5" opacity=".65"/>
+  <path d="M90 128 Q100 137 110 128" stroke="#1D2343" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`}
+const AV={me:avatar({}),t1:avatar({hair:'#5B3A2E',top:'#FF5C8A',acc:'#FFC93C',bob:false,glass:true}),t2:avatar({hair:'#2B2B3A',top:'#FF5C8A',acc:'#FFFFFF'}),t3:avatar({hair:'#7A4E2D',top:'#4E7CFF',acc:'#FFC93C'}),t4:avatar({hair:'#1D2343',top:'#4E7CFF',acc:'#21B98F',bob:false})};
+$$('[data-av]').forEach(e=>e.innerHTML=AV[e.dataset.av]);
+
+/* 세이브 데이터 타일 */
+const DONE=[['문서 만들기','문서작성'],['문서 정리하기','문서관리'],['컴퓨터·기기 다루기','HW 단말장치 운영관리'],['자료 정리하기','자료 관리'],['사무 환경 갖추기','사무환경조성']];
+const LEFT=[['프로그램 기초','2-1 컴퓨터 네트워크'],['작업 환경 설정','2-1 컴퓨터 네트워크'],['문서·정보 보안','2-1 방과후 총무보안관리'],['한글·엑셀·PPT 실전','2-2 정보 처리와 관리'],['자료 뽑아내기','2-2 방과후 SQL작성']];
+$('#dom').innerHTML='<div class="rl">1학년<small>클리어</small></div>'+DONE.map(t=>`<div class="t d">${t[0]}<small>${t[1]}</small></div>`).join('')+'<div class="rl">2학년<small>남은 5개</small></div>'+LEFT.map(t=>`<div class="t l">${t[0]}<small>${t[1]}</small></div>`).join('');
+
+/* 소리: 화면 안에서 합성 */
 let AC=null,master=null,muted=false;
-function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.5;master.connect(AC.destination)}catch(e){AC=null}}
+function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.45;master.connect(AC.destination)}catch(e){AC=null}}
 function tone(f,d,o={}){if(!AC)return;const t=AC.currentTime+(o.at||0),os=AC.createOscillator(),g=AC.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v||.2,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(master);os.start(t);os.stop(t+d+.05)}
-function noise(d,v=.2){if(!AC)return;const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),c=b.getChannelData(0);for(let k=0;k<n;k++)c[k]=(Math.random()*2-1)*(1-k/n);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(master);s.start()}
-const kick=()=>tone(130,.22,{to:42,v:.5}),tick=()=>tone(1500+Math.random()*500,.03,{type:'square',v:.05}),ping=(f=880)=>{tone(f,.35,{type:'triangle',v:.22});tone(f*2,.25,{v:.07})};
-function chord(){[261.6,329.6,392,523.3,659.3].forEach((f,k)=>tone(f,2.6,{type:'triangle',v:.13,at:k*.07}))}
-function setMute(m){muted=m;if(master)master.gain.value=m?0:.5;$('#snd').textContent=m?'꺼짐':'켜짐'}
+const pop=()=>tone(380,.16,{to:900,v:.22}),coin=()=>{tone(988,.08,{type:'square',v:.08});tone(1319,.3,{type:'square',v:.08,at:.08})},tick=()=>tone(1700,.03,{type:'square',v:.04}),
+  boing=()=>tone(220,.3,{to:520,type:'triangle',v:.2}),kick=()=>tone(120,.2,{to:45,v:.45}),
+  lvup=()=>[523,659,784,1047].forEach((f,k)=>tone(f,.28,{type:'square',v:.07,at:k*.08})),whoosh=()=>tone(200,.4,{to:1200,type:'sawtooth',v:.05});
+function setMute(m){muted=m;if(master)master.gain.value=m?0:.45;$('#snd').textContent=m?'꺼짐':'켜짐'}
 
 /* 무대 */
 let i=0,timers=[];
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function clearT(){timers.forEach(clearTimeout);timers=[]}
-function countUp(el){const to=+el.dataset.count;if(RM){el.textContent=to.toLocaleString('ko-KR');return}const t0=performance.now(),d=1300;(function f(n){const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('ko-KR');if(p<1&&el.closest('.slide').classList.contains('on'))requestAnimationFrame(f)})(t0)}
+function countUp(el){const to=+el.dataset.count;if(RM){el.textContent=to;return}const t0=performance.now(),d=1200;(function f(n){const p=Math.min(1,Math.max(0,(n-t0)/d)),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
 function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();i=n;slides.forEach((el,k)=>el.classList.toggle('on',k===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
-  $('#hud').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');$('#bar').style.width=(i/(slides.length-1)*100)+'%';
-  const ad=slides[i].dataset.type==='ad';$('#hud').style.display=$('#bar').style.display=ad?'none':'';enter(slides[i])}
+  const el=slides[i],hide=i<2;$('#hud').style.opacity=hide?0:1;$('#pg').style.display=hide?'none':'';
+  $('#pg').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  $('#chapT').textContent=el.dataset.ch||'';$('#lvT').textContent=i===slides.length-1?'MAX':'LV '+Math.max(1,i-1);$('#xp').style.width=Math.max(0,Math.min(100,(i-1)/(slides.length-2)*100))+'%';
+  enter(el)}
 function enter(el){
-  const rv=$$('.rv',el);rv.forEach(e=>e.classList.remove('in'));$$('.b',el).forEach(e=>e.classList.remove('in'));$$('.strike',el).forEach(e=>e.classList.remove('in'));void el.offsetWidth;
-  rv.forEach((e,k)=>RM?e.classList.add('in'):later(120+k*160,()=>e.classList.add('in')));
-  $$('.rv .strike',el).forEach(e=>later(RM?0:700,()=>e.classList.add('in')));
-  $$('[data-count]',el).forEach(e=>{e.textContent='0';later(350,()=>countUp(e))});
+  $$('.rv,.b,.strike,.hl',el).forEach(e=>e.classList.remove('in'));[...el.classList].filter(c=>/^s-(ans)$/.test(c)).forEach(c=>el.classList.remove(c));void el.offsetWidth;
+  $$('.rv',el).forEach((e,k)=>RM?e.classList.add('in'):later(100+k*120,()=>{e.classList.add('in');if(e.matches('.bd,.box'))pop()}));
+  $$('[data-count]',el).forEach(e=>{e.textContent='0'});
   const t=el.dataset.type;
-  if(t==='ad')playAd();
-  if(t==='half'){const d=$$('.dom .t.d',el);d.forEach(x=>x.classList.remove('fall'));d.forEach((x,k)=>later(RM?0:700+k*170,()=>{x.classList.add('fall');tick();ping(523+k*98)}))}
-  if(t==='waf'){const w=el.querySelector('.waf'),on=+w.dataset.on,d=$$('i',w);d.forEach(x=>x.classList.remove('on','off'));d.forEach((x,k)=>later(RM?0:(k<on?500+k*9:500+on*9+(k-on)*4),()=>x.classList.add(k<on?'on':'off')))}
-  if(t==='demo'){$('#sumV').textContent='?';$('#fxT').innerHTML='&nbsp;';$$('.sheet .g i').forEach(d=>d.style.width='0')}
-  if(t==='tier'){$('.tiers',el).classList.remove('focus');$$('.tr',el).forEach(x=>x.classList.remove('now'))}
+  if(t==='op')playOp();
+  if(t==='half'){$$('[data-count]',el).forEach(e=>later(300,()=>countUp(e)));const d=$$('.dom .t.d',el);d.forEach(x=>x.classList.remove('fall'));d.forEach((x,k)=>later(RM?0:800+k*180,()=>{x.classList.add('fall');tone(523+k*98,.2,{type:'triangle',v:.18})}))}
+  if(t==='map')walk(-1);
+  if(t==='end'){const g=$$('#end-stats i');g.forEach(x=>x.style.width='0');g.forEach((x,k)=>later(RM?0:700+k*200,()=>{x.style.width=x.dataset.w+'%';tone(659+k*110,.2,{type:'triangle',v:.15})}));later(RM?0:1700,lvup)}
 }
-/* 13초 오프닝 영상: 입자(21)·스크램블(18)·글리치(19)·와이프(04)·펄스(10) */
-const FX=(()=>{const cv=$('#fx'),cx=cv.getContext('2d'),N=1100;let P=[],rise=false,col='200,255,77',run=false,raf=0,t0=0;
-  function sample(txt,size,y0=540){const o=document.createElement('canvas');o.width=1920;o.height=1080;const g=o.getContext('2d');g.fillStyle='#fff';g.font='900 '+size+'px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,960,y0);const d=g.getImageData(0,0,1920,1080).data,pts=[];for(let y=0;y<1080;y+=8)for(let x=0;x<1920;x+=8)if(d[(y*1920+x)*4+3]>128)pts.push([x,y]);return pts.sort(()=>Math.random()-.5)}
-  const ring=(rx,ry)=>Array.from({length:N},(_,k)=>{const a=k/N*Math.PI*2,r=1+(Math.random()-.5)*.12;return[960+Math.cos(a)*rx*r,540+Math.sin(a)*ry*r]});
-  function to(pts){P.forEach((p,k)=>{const t=pts&&pts.length?pts[k%pts.length]:null;p.tx=t?t[0]:null;p.ty=t?t[1]:null})}
-  function burst(f=22){P.forEach(p=>{const a=Math.atan2(p.y-540,p.x-960)+(Math.random()-.5)*.8,s=Math.random()*f+3;p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;p.tx=p.ty=null})}
-  function frame(n){if(!run||!$('#s-ad').classList.contains('on')){run=false;return}
-    cx.fillStyle='rgba(5,7,11,.24)';cx.fillRect(0,0,1920,1080);cx.fillStyle='rgb('+col+')';
-    for(const p of P){if(p.tx!==null){p.vx=(p.vx+(p.tx-p.x)*.014)*.84;p.vy=(p.vy+(p.ty-p.y)*.014)*.84}else{p.vx=p.vx*.96+(Math.random()-.5)*.2;p.vy=p.vy*.96+(Math.random()-.5)*.2-(rise?.05:0)}
-      p.x+=p.vx;p.y+=p.vy;if(p.tx===null){if(p.y<-10)p.y=1090;if(p.y>1090)p.y=-10;if(p.x<-10)p.x=1930;if(p.x>1930)p.x=-10}
-      cx.globalAlpha=p.a;cx.fillRect(p.x,p.y,p.s,p.s)}cx.globalAlpha=1;
-    const e=(n-t0)/1000,f=Math.floor((e%1)*30);$('#tcv').textContent='00:'+String(Math.floor(Math.max(0,e))).padStart(2,'0')+':'+String(Math.max(0,f)).padStart(2,'0');
-    raf=requestAnimationFrame(frame)}
-  return{start(){cancelAnimationFrame(raf);P=Array.from({length:N},()=>({x:Math.random()*1920,y:Math.random()*1080,vx:0,vy:0,tx:null,ty:null,s:Math.random()*2.4+1.2,a:Math.random()*.6+.3}));cx.fillStyle='#05070B';cx.fillRect(0,0,1920,1080);rise=false;col='200,255,77';run=true;t0=performance.now();raf=requestAnimationFrame(frame)},
-    to,burst,ring,sample,rise(v){rise=v},color(c){col=c}}})();
-function scramble(el,txt,dur){const G='█▓▒░#@%&01ABCDEF',t0=performance.now();let n0=0;(function f(n){const p=Math.min(1,(n-t0)/dur),k=Math.floor(p*txt.length);el.textContent=txt.slice(0,k)+[...txt.slice(k)].map(c=>c===' '?' ':G[Math.random()*G.length|0]).join('');if(++n0%3===0)tick();if(p<1&&$('#s-ad').classList.contains('on'))requestAnimationFrame(f)})(t0)}
-function playAd(){
-  const sc=id=>{$$('#s-ad .sc').forEach(s=>s.classList.toggle('show',s.id===id))},ad=$('#s-ad'),cells=$$('#ad-cells .cell'),q=$('#ad-q'),bar=$('#ad-bar'),pc=$('#ad-pc'),cap=$('#ad-cap'),fl=$('#flash');
-  const flash=(w,ms=140)=>{fl.classList.toggle('w',!!w);fl.classList.add('on');later(ms,()=>fl.classList.remove('on'))};
-  ad.classList.remove('glitch','cine');q.textContent='';bar.style.transition='none';bar.style.width='0';pc.textContent='0';cap.textContent='';$('#ad-st').textContent='1학년 기록 불러오는 중…';
-  cells.forEach(c=>c.classList.remove('lit','open'));fl.classList.remove('on','w');$('#ad-cta').classList.remove('press');sc('');
-  if(RM){sc('ad-c');later(3000,()=>go(i+1));return}
-  FX.start();void ad.offsetWidth;ad.classList.add('cine');
-  /* 0.0 입자가 모여 B */
-  tone(60,1.7,{type:'sawtooth',to:520,v:.07});noise(1.6,.05);
-  later(250,()=>FX.to(FX.sample('B',760)));
-  later(1700,()=>{kick();flash(1,90);FX.to(null);FX.burst(10);sc('ad-a');scramble(q,'B코스 = 컴퓨터 배우는 반?',1100)});
-  /* 3.3 글리치 → 오류 */
-  later(3300,()=>{ad.classList.add('glitch');FX.color('255,82,102');FX.burst(26);noise(.7,.35);tone(90,.7,{type:'sawtooth',v:.18,to:40})});
-  later(4000,()=>{ad.classList.remove('glitch');sc('ad-b');tone(196,.4,{type:'square',v:.12});tone(147,.6,{type:'square',v:.12,at:.15})});
-  /* 5.4 저장 기록: 50%까지 와이프 */
-  later(5400,()=>{flash(0,80);FX.color('120,130,150');FX.rise(true);sc('ad-s');bar.style.transition='width 1.4s cubic-bezier(.3,.1,.3,1)';void bar.offsetWidth;bar.style.width='50%';
-    const s0=performance.now();(function f(n){const p=Math.min(1,Math.max(0,(n-s0)/1400));pc.textContent=Math.round(50*p);if(p<1&&ad.classList.contains('on'))requestAnimationFrame(f)})(s0)});
-  for(let b=0;b<7;b++)later(5400+b*500,kick);
-  cells.slice(0,5).forEach((c,k)=>later(5600+k*240,()=>{c.classList.add('lit');ping(523+k*98)}));
-  later(7000,()=>{$('#ad-st').textContent='SAVE 01 · 학습모듈 10개 중 5개 완료';cap.innerHTML='너, <span class="ac">이미 절반</span> 왔어.';tone(784,.4,{type:'triangle',v:.2})});
-  cells.slice(5).forEach((c,k)=>later(7700+k*130,()=>{c.classList.add('open');tone(330+k*40,.15,{type:'square',v:.07})}));
-  later(8100,()=>{cap.innerHTML='남은 절반은 <span class="ac">2학년</span>에.'});
-  /* 9.0 자격증 카드 + 입자 고리 */
-  later(9000,()=>{flash(1,120);FX.rise(false);FX.color('200,255,77');FX.to(FX.ring(760,330));sc('ad-k');chord()});
-  /* 11.0 이어하기 */
-  later(11000,()=>{FX.to(null);FX.burst(14);sc('ad-c');tone(440,.3,{type:'triangle',v:.2});tone(660,.5,{type:'triangle',v:.2,at:.15})});
-  later(12200,()=>{$('#ad-cta').classList.add('press');tone(880,.12,{v:.3});tone(1320,.5,{v:.2,at:.08})});
-  later(12500,()=>{fl.classList.remove('w');fl.classList.add('on');FX.burst(40);noise(.5,.12)});
-  later(13100,()=>{$('#ad-cta').classList.remove('press');go(i+1)});
+/* 월드맵: 캐릭터가 마지막으로 열린 칸으로 이동 */
+function walk(k){const w=$('#walker'),nodes=$$('#map .node');if(k<0){w.style.transition='none';w.style.left='20px';w.style.top='-70px';void w.offsetWidth;w.style.transition='';return}
+  const n=nodes[k];w.style.left=n.style.left;w.style.top=(parseInt(n.style.top)-118)+'px'}
+
+/* 13초 오프닝 영상 */
+const CF=(()=>{const cv=$('#cf'),cx=cv.getContext('2d');let P=[],run=false;const C=['#FF5C8A','#21B98F','#FFC93C','#4E7CFF','#1D2343'];
+  function burst(x,y,n=160,f=26){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,s=Math.random()*f+6;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-12,w:Math.random()*14+8,h:Math.random()*8+6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:C[k%C.length]})}if(!run){run=true;requestAnimationFrame(f0)}}
+  function f0(){cx.clearRect(0,0,1920,1080);P=P.filter(p=>p.y<1200);for(const p of P){p.vy+=.7;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+    if(P.length&&$('#s-op').classList.contains('on'))requestAnimationFrame(f0);else{run=false;P=[];cx.clearRect(0,0,1920,1080)}}
+  return{burst,clear(){P=[];cx.clearRect(0,0,1920,1080)}}})();
+function playOp(){
+  const sc=id=>$$('#s-op .sc').forEach(s=>s.classList.toggle('show',s.id===id)),wp=$('#wipe'),q=$('#op-q'),bar=$('#op-bar'),pc=$('#op-pc'),dots=$$('#op-dots i'),st=$$('#op-stats .g i'),cap=$('#op-cap');
+  const wipe=(c,id)=>{wp.className='';void wp.offsetWidth;wp.className='go '+c;whoosh();later(260,()=>sc(id))};
+  sc('');q.textContent='';bar.style.transition='none';bar.style.width='0';pc.textContent='0';$('#op-st').textContent='불러오는 중…';dots.forEach(d=>d.classList.remove('on'));st.forEach(x=>x.style.width='0');$$('#op-stats em').forEach(e=>e.textContent='Lv.?');cap.textContent='';$('#op-cta').classList.remove('press');$('#flash').classList.remove('on');CF.clear();
+  if(RM){sc('op-e');later(3000,()=>go(i+1));return}
+  /* 0.0 로고가 떨어진다 */
+  later(50,()=>sc('op-a'));[0,120,240].forEach(d=>later(d+300,boing));later(1000,()=>{CF.burst(960,520,180);coin()});
+  /* 2.4 질문 타자 */
+  later(2400,()=>wipe('y','op-b'));
+  const txt='2학년, 어떻게 키울래?';[...txt].forEach((ch,k)=>later(2800+k*85,()=>{q.textContent=txt.slice(0,k+1);if(ch!==' ')tick()}));
+  /* 4.4 세이브 불러오기 */
+  later(4400,()=>wipe('m','op-c'));
+  later(4800,()=>{bar.style.transition='width 1.3s cubic-bezier(.3,.1,.3,1)';void bar.offsetWidth;bar.style.width='50%';const s0=performance.now();(function f(n){const p=Math.min(1,Math.max(0,(n-s0)/1300));pc.textContent=Math.round(50*p);if(p<1&&$('#s-op').classList.contains('on'))requestAnimationFrame(f)})(s0)});
+  dots.slice(0,5).forEach((d,k)=>later(5000+k*230,()=>{d.classList.add('on');pop()}));
+  later(6400,()=>{$('#op-st').textContent='학습모듈 10개 중 5개 완료 · 남은 건 2학년';coin()});
+  for(let b=0;b<6;b++)later(4400+b*480,kick);
+  /* 7.2 캐릭터 등장, 스탯 */
+  later(7200,()=>wipe('k','op-d'));
+  [55,40,30,30].forEach((w,k)=>later(7900+k*220,()=>{st[k].style.width=w+'%';$$('#op-stats em')[k].textContent='Lv.'+Math.round(w/10);tone(523+k*110,.18,{type:'triangle',v:.16})}));
+  later(8900,()=>{cap.innerHTML='지금은 <span class="pk">절반</span>. 1년이면 <span class="mt">MAX</span>.';lvup()});
+  /* 10.2 이어하기 */
+  later(10200,()=>wipe('','op-e'));
+  later(11500,()=>{$('#op-cta').classList.add('press');tone(880,.1,{v:.25});CF.burst(960,640,260,32);coin()});
+  later(12300,()=>{$('#flash').classList.add('on')});
+  later(13000,()=>go(i+1));
 }
 
-/* 조작 */
-/* 다음 키 하나로 진행: 장 안에 남은 단계(.b)가 있으면 먼저 실행 */
-function doSum(){$('#fxT').textContent='=SUM(B1:B4)';$('#sumV').textContent='690';$$('.sheet .g i').forEach((d,k)=>setTimeout(()=>{d.style.width=d.dataset.w+'%';ping(523+k*98)},k*160))}
+/* 진행: 남은 단계(.b)가 있으면 먼저 */
 function step(){const el=slides[i],b=$$('.b',el).find(x=>!x.classList.contains('in'));if(!b)return false;
-  b.classList.add('in');if(b.dataset.act==='sum')doSum();else ping(b.classList.contains('blank')?659:587);
-  if(el.dataset.type==='tier'){const ts=$('.tiers',el);ts.classList.add('focus');$$('.tr',el).forEach(x=>x.classList.remove('now'));b.classList.add('now');if($$('.b',el).every(x=>x.classList.contains('in')))later(900,()=>{ts.classList.remove('focus');b.classList.remove('now')})}
+  b.classList.add('in');$$('.strike,.hl',b).forEach(x=>x.classList.add('in'));
+  if(b.dataset.act){el.classList.add('s-'+b.dataset.act);coin()}else pop();
+  $$('[data-count]',b).forEach(e=>countUp(e));
+  if(el.dataset.type==='map'){walk($$('#map .node').indexOf(b));boing()}
   return true}
-const next=()=>{audio();if(slides[i].dataset.type==='ad'){go(i+1);return}if(!step())go(i+1)},prev=()=>go(i-1);
+const next=()=>{audio();if(slides[i].dataset.type==='op'){go(i+1);return}if(!step())go(i+1)},prev=()=>go(i-1);
 $('#startBtn').addEventListener('click',e=>{e.stopPropagation();audio();if(AC&&AC.state==='suspended')AC.resume();go(1)});
 $$('[data-i]').forEach(e=>e.addEventListener('click',ev=>ev.stopPropagation()));
 function fs(){const d=document,el=d.documentElement;try{d.fullscreenElement?d.exitFullscreen():el.requestFullscreen().catch(()=>{})}catch(e){}}
-addEventListener('keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
   if(k==='ArrowRight'||k==='PageDown'||k===' '||(k==='Enter'&&!(document.activeElement&&document.activeElement.matches('button')))){e.preventDefault();next()}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
   else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
-  else if(k==='f'||k==='F'||k==='ㄹ')fs();else if(k==='m'||k==='M'||k==='ㅡ')setMute(!muted);
-});
+  else if(k==='f'||k==='F'||k==='ㄹ')fs();else if(k==='m'||k==='M'||k==='ㅡ')setMute(!muted)});
+let tx=null,swiped=0;
 $('#viewport').addEventListener('click',e=>{if(Date.now()-swiped<500)return;const r=stage.getBoundingClientRect();(e.clientX-r.left)/r.width<1/3?prev():next()});
-let tx=null,swiped=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60){swiped=Date.now();d<0?next():prev()}});
 addEventListener('resize',fit);fit();
-let h=parseInt((location.hash||'').replace('#s',''))||1;if(slides[h-1]&&slides[h-1].dataset.type==='ad')h=1;go(h-1);
+let h=parseInt((location.hash||'').replace('#s',''))||1;if(slides[h-1]&&slides[h-1].dataset.type==='op')h=1;go(h-1);
 </script>
 </body>
 </html>
