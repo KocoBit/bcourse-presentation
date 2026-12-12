@@ -1,0 +1,18 @@
+<section class="slide" id="s-ad" data-type="ad">
+  <div class="sc" id="ad-a"><div id="ad-q"></div></div>
+  <div class="sc" id="ad-b"><div id="ad-x">잘못된 정보입니다<small>컴퓨터를 배우는 곳이 아닙니다</small></div></div>
+  <div class="sc" id="ad-s">
+    <div class="save">
+      <div class="hd"><span id="ad-st">1학년 진행 기록 불러오는 중…</span><b><span id="ad-pc">0</span>%</b></div>
+      <div class="track"><i id="ad-bar"></i></div>
+      <div class="cells" id="ad-cells"></div>
+      <div class="cap" id="ad-cap"></div>
+      <div class="tools" id="ad-tools"><span class="chip a">한글</span><span class="chip a">PPT</span><span class="chip a">엑셀</span><span class="chip a">액세스</span></div>
+    </div>
+  </div>
+  <div class="sc" id="ad-k"><div class="card"><div class="t1">국가기술자격 · 산업기사</div><div class="t2">사무자동화<br>산업기사</div><div class="t3">취업의 기본기를, 학교 수업으로</div></div></div>
+  <div class="sc" id="ad-c"><div class="q">이어하시겠습니까?</div><div class="cta" id="ad-cta">B코스</div></div>
+  <div id="flash"></div>
+  <div id="adskip">→ 건너뛰기</div>
+</section>
+

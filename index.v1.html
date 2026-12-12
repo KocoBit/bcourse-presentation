@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금융정보과 B코스 설명회</title>
+<meta name="claude:search" content="금융정보과 2학년 B코스(사무자동화산업기사 과정평가형 과정)를 학생에게 소개하는 발표용 인터랙티브 슬라이드. 30초 자동 재생 오프닝 영상으로 시작해 학습모듈 10개, 평가 구조, 시험 시기, A코스와의 비교, 자격증 로드맵을 화살표 키로 넘기며 본다. 어두운 바탕에 연두색 강조의 큰 글자 화면이며, 고르기 퀴즈와 빈칸 확인 퀴즈가 들어 있다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0A0D14;--panel:#141926;--line:#283044;--tx:#F2F4F8;--dim:#8D97AB;--ac:#C8FF4D;--warn:#FF5266}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;color:var(--tx);word-break:keep-all;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--bg);overflow:hidden}
+#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(200,255,77,.07),transparent 60%),radial-gradient(900px 600px at -5% 110%,rgba(120,150,255,.06),transparent 60%);pointer-events:none}
+.slide{position:absolute;inset:0;padding:0 120px;opacity:0;visibility:hidden;transition:opacity .35s}
+.slide.on{opacity:1;visibility:visible}
+.kicker{position:absolute;left:120px;top:92px;font-size:30px;font-weight:700;letter-spacing:.06em;color:var(--ac)}
+h2{position:absolute;left:120px;right:120px;top:142px;font-size:78px;line-height:1.18;font-weight:800;letter-spacing:-.02em}
+h2 em,.ac{font-style:normal;color:var(--ac)}
+.body{position:absolute;left:120px;right:120px;top:320px;bottom:170px;display:flex;flex-direction:column;justify-content:center}
+.note{position:absolute;left:120px;right:120px;bottom:96px;font-size:30px;color:var(--dim);line-height:1.45}
+.src{position:absolute;left:120px;bottom:52px;font-size:22px;color:#69728A}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+#hud{position:absolute;right:120px;bottom:48px;font-size:24px;color:#69728A;font-variant-numeric:tabular-nums;z-index:5}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--ac);transition:width .35s;z-index:5}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.chip{display:inline-flex;align-items:center;height:64px;padding:0 28px;border-radius:32px;border:2px solid var(--line);font-size:32px;font-weight:600;background:var(--panel)}
+.chip.a{border-color:var(--ac);color:var(--ac)}
+
+/* 시작 */
+#s-start .big{position:absolute;left:120px;top:250px;font-size:330px;font-weight:900;letter-spacing:-.04em;line-height:1}
+#s-start .big span{color:var(--ac)}
+#s-start .sub{position:absolute;left:128px;top:620px;font-size:46px;color:var(--dim);font-weight:500}
+#startBtn{position:absolute;left:120px;top:760px;height:112px;padding:0 56px;border-radius:56px;background:var(--ac);color:#0A0D14;font-size:42px;font-weight:800}
+#s-start .keys{position:absolute;left:120px;top:910px;font-size:26px;color:#69728A}
+
+/* 광고 */
+#s-ad{padding:0;background:#05070B}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s}
+.sc.show{opacity:1;visibility:visible}
+#ad-q{font-size:118px;font-weight:800;letter-spacing:-.02em;min-height:150px}
+#ad-q::after{content:"";display:inline-block;width:10px;height:112px;margin-left:10px;background:var(--ac);vertical-align:-14px;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.glitch #ad-q{animation:gl .12s steps(2) infinite;text-shadow:8px 0 var(--warn),-8px 0 #49d6ff}
+@keyframes gl{0%{transform:translate(-14px,4px) skewX(-8deg)}50%{transform:translate(16px,-6px) skewX(10deg)}100%{transform:translate(-6px,2px)}}
+#ad-x{font-size:150px;font-weight:900;color:var(--warn);letter-spacing:-.02em}
+#ad-x small{display:block;text-align:center;font-size:40px;font-weight:600;color:var(--dim);margin-top:24px;letter-spacing:0}
+.save{width:1500px}
+.save .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:36px;color:var(--dim);font-weight:600}
+.save .hd b{font-size:120px;color:var(--tx);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.track{height:22px;border-radius:11px;background:#1B2130;margin:22px 0 54px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ac);border-radius:11px}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.cell{height:150px;border-radius:20px;border:2px dashed #303A52;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 18px;font-size:29px;line-height:1.25;font-weight:700;color:transparent;transition:all .35s}
+.cell.lit{border:2px solid var(--ac);background:rgba(200,255,77,.12);color:var(--ac)}
+.cell.open{border:2px solid #56617C;background:var(--panel);color:var(--tx)}
+.save .cap{margin-top:44px;font-size:52px;font-weight:800;text-align:center;min-height:70px}
+.tools{display:flex;gap:20px;justify-content:center;margin-top:30px;min-height:64px}
+.tools .chip{opacity:0;transform:scale(.6);transition:all .3s cubic-bezier(.3,1.6,.5,1)}
+.tools .chip.in{opacity:1;transform:none}
+.card{width:1180px;height:520px;border-radius:36px;border:3px solid var(--ac);background:linear-gradient(135deg,#1A2212,#0E1218 60%);display:flex;flex-direction:column;justify-content:center;padding:0 90px;transform:scale(.7) rotateX(30deg);opacity:0;transition:all .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 rgba(200,255,77,0)}
+.sc.show .card{transform:none;opacity:1;box-shadow:0 0 140px rgba(200,255,77,.28)}
+.card .t1{font-size:34px;font-weight:700;color:var(--ac);letter-spacing:.14em}
+.card .t2{font-size:120px;font-weight:900;letter-spacing:-.03em;margin:18px 0 26px;line-height:1.05}
+.card .t3{font-size:40px;color:var(--dim);font-weight:500}
+#ad-c .q{font-size:100px;font-weight:800;margin-bottom:70px}
+.cta{height:170px;padding:0 130px;border-radius:85px;background:var(--ac);color:#0A0D14;font-size:92px;font-weight:900;display:flex;align-items:center;transition:transform .15s,box-shadow .3s;box-shadow:0 0 0 0 rgba(200,255,77,.5)}
+.cta.press{transform:scale(.93);box-shadow:0 0 0 60px rgba(200,255,77,0)}
+#flash{position:absolute;inset:0;background:var(--ac);opacity:0;pointer-events:none;transition:opacity .5s}
+#flash.on{opacity:1;transition:opacity .12s}
+#adskip{position:absolute;right:60px;bottom:40px;font-size:22px;color:#4B536A}
+
+/* 표지 */
+#s-title .t{position:absolute;left:120px;top:300px;font-size:150px;font-weight:900;line-height:1.1;letter-spacing:-.03em}
+#s-title .s{position:absolute;left:124px;top:690px;font-size:50px;color:var(--dim);font-weight:500}
+
+/* 고르기 */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;height:360px}
+.opt{border-radius:28px;border:2px solid var(--line);background:var(--panel);font-size:52px;font-weight:800;line-height:1.25;padding:0 40px;transition:all .3s;position:relative}
+.opt small{display:block;font-size:36px;font-weight:600;color:var(--dim);margin-bottom:16px}
+.opt.no{opacity:.35;border-color:var(--warn);animation:shake .35s}
+.opt.no::after{content:"땡";position:absolute;right:28px;top:20px;font-size:34px;color:var(--warn)}
+.opt.yes{border-color:var(--ac);background:rgba(200,255,77,.14);color:var(--ac)}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.answer{margin-top:50px;font-size:50px;font-weight:700;opacity:0;transition:opacity .5s}
+.answer.in{opacity:1}
+
+/* 이름표 */
+.map{display:grid;grid-template-columns:520px 90px 1fr 210px;row-gap:12px;align-items:center}
+.map .h{font-size:28px;color:var(--dim);font-weight:600;padding-bottom:6px}
+.map .l{height:86px;border-radius:18px;background:var(--panel);border:2px solid var(--line);display:flex;align-items:center;padding:0 32px;font-size:38px;font-weight:700;color:var(--dim)}
+.map .ar{text-align:center;font-size:44px;color:var(--ac)}
+.map .r{font-size:42px;font-weight:800}
+.map .tg{justify-self:end;font-size:26px;font-weight:700;color:var(--ac);border:2px solid var(--ac);border-radius:22px;padding:6px 20px}
+.map .tg.n{color:var(--dim);border-color:var(--line)}
+
+/* 절반 */
+.half{display:grid;grid-template-columns:640px 1fr;gap:50px;align-items:center}
+.bignum{white-space:nowrap;font-size:400px;font-weight:900;line-height:.9;letter-spacing:-.05em;color:var(--ac);font-variant-numeric:tabular-nums}
+.bignum small{font-size:130px;color:var(--dim);font-weight:700;letter-spacing:-.02em}
+.half .cells{grid-template-columns:repeat(5,1fr);gap:16px}
+.half .cell{height:170px;font-size:27px;padding:0 12px}
+.half .lab{font-size:28px;color:var(--dim);font-weight:600;margin:0 0 14px}
+.half .lab+.cells{margin-bottom:36px}
+
+/* 2학년 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.sem{border-radius:28px;background:var(--panel);border:2px solid var(--line);padding:40px 44px;height:460px}
+.sem h3{font-size:44px;font-weight:800;margin-bottom:26px}
+.sem .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-top:2px solid var(--line);align-items:start}
+.sem .row b{font-size:28px;color:var(--dim);font-weight:700;padding-top:8px}
+.sem .row div{font-size:38px;font-weight:700;line-height:1.35}
+.sem .row div small{display:block;font-size:28px;color:var(--dim);font-weight:500}
+.sem .row.x div{color:var(--ac)}
+
+/* 공식 */
+.formula{display:flex;align-items:center;gap:36px;height:300px}
+.fbox{flex:1;height:300px;border-radius:28px;background:var(--panel);border:2px solid var(--line);padding:38px 44px}
+.fbox b{font-size:36px;color:var(--dim);font-weight:700}
+.fbox strong{display:block;font-size:92px;font-weight:900;margin:6px 0 10px;letter-spacing:-.02em}
+.fbox span{font-size:30px;color:var(--dim);line-height:1.4;display:block}
+.fbox.r{border-color:var(--ac);flex:1.05}
+.fbox.r strong{color:var(--ac)}
+.op{font-size:90px;font-weight:300;color:var(--dim)}
+.punch{margin-top:54px;font-size:50px;font-weight:800}
+
+/* 40:60 */
+.split{display:flex;height:270px;gap:12px}
+.split div{border-radius:24px;display:flex;flex-direction:column;justify-content:center;padding:0 44px;width:0;overflow:hidden;white-space:nowrap;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.split .p{background:var(--panel);border:2px solid var(--line)}
+.split .q{background:var(--ac);color:#0A0D14}
+.split b{font-size:140px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.split span{font-size:38px;font-weight:700;margin-top:6px}
+.under{display:grid;grid-template-columns:38.5% 1fr;gap:12px;margin-top:34px}
+.under p{font-size:36px;color:var(--dim);line-height:1.5;padding:0 8px}
+.under .ch{display:flex;gap:16px;flex-wrap:wrap;padding:0 8px}
+
+/* 시간표 */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:10px}
+.tl::before{content:"";position:absolute;left:30px;right:30px;top:29px;height:4px;background:var(--line)}
+.tl .n{position:relative;padding-right:36px}
+.tl .dot{width:62px;height:62px;border-radius:50%;background:var(--bg);border:4px solid var(--line);margin-bottom:30px;position:relative;z-index:1}
+.tl .n.done .dot{background:var(--ac);border-color:var(--ac)}
+.tl .n.goal .dot{border-color:var(--ac);box-shadow:0 0 0 12px rgba(200,255,77,.18)}
+.tl small{font-size:34px;color:var(--dim);font-weight:700}
+.tl b{display:block;font-size:56px;font-weight:800;line-height:1.25;margin:8px 0 10px}
+.tl .n.goal b{color:var(--ac)}
+.tl span{font-size:32px;color:var(--dim);line-height:1.4;display:block}
+.cond{margin-top:84px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cond i{font-style:normal;font-size:30px;color:var(--dim);font-weight:700;margin-right:8px}
+
+/* 오해 */
+.myth{font-size:64px;font-weight:800;color:var(--dim);position:relative;display:inline-block}
+.myth::after{content:"";position:absolute;left:-10px;top:52%;height:7px;width:0;background:var(--warn);transition:width .6s .5s}
+.myth.in::after{width:calc(100% + 20px)}
+.facts{display:grid;gap:36px}
+.facts li{list-style:none;display:grid;grid-template-columns:76px 1fr;align-items:baseline;font-size:48px;font-weight:700;line-height:1.3}
+.facts li i{font-style:normal;font-size:34px;font-weight:800;color:var(--ac)}
+.facts li small{display:block;font-size:31px;color:var(--dim);font-weight:500;margin-top:4px}
+.sum{margin-top:60px;font-size:58px;font-weight:900;color:var(--ac)}
+
+/* 비교 */
+.cmp{display:grid;grid-template-columns:470px 1fr 1fr;row-gap:0}
+.cmp>div{height:80px;display:flex;align-items:center;font-size:35px;border-bottom:2px solid var(--line);padding:0 28px}
+.cmp .hh{height:84px;font-size:44px;font-weight:900;border-bottom:3px solid var(--tx)}
+.cmp .k{color:var(--dim);font-weight:600;padding-left:0}
+.cmp .b{font-weight:800}
+.cmp .hh.b{color:var(--ac);border-bottom-color:var(--ac)}
+.cmp .d{color:var(--ac)}
+.cmp .same{grid-column:2/4;justify-content:center;color:var(--dim);font-weight:600}
+
+/* 데이터 */
+.data{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.dnum{font-size:230px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ac);font-variant-numeric:tabular-nums}
+.dnum small{font-size:90px;font-weight:800}
+.data p{font-size:38px;line-height:1.45;font-weight:600;margin-top:26px}
+.data p small{display:block;font-size:27px;color:var(--dim);font-weight:500;margin-top:12px}
+
+/* 로드맵 */
+.rm{display:grid;grid-template-columns:260px 1fr;row-gap:30px;align-items:center}
+.rm .rl{font-size:38px;font-weight:800;line-height:1.2}
+.rm .rl small{display:block;font-size:26px;color:var(--ac);font-weight:700}
+.rm .ch{display:flex;align-items:center;gap:16px}
+.rm .ch i{font-style:normal;font-size:38px;color:var(--dim)}
+.rm .bx{height:116px;min-width:280px;border-radius:18px;background:var(--panel);border:2px solid var(--line);padding:0 30px;display:flex;flex-direction:column;justify-content:center;font-size:34px;font-weight:800;line-height:1.25;white-space:nowrap}
+.rm .bx small{font-size:24px;color:var(--dim);font-weight:600}
+.rm .bx.ok{border-color:var(--ac);color:var(--ac);background:rgba(200,255,77,.1)}
+.rm .bx.ok small{color:var(--ac)}
+.rm .bx.g{background:var(--ac);color:#0A0D14;border-color:var(--ac)}
+.rm .bx.g small{color:#3A4A12}
+.rm .bx.dash{border-style:dashed;color:var(--dim)}
+
+/* 확인 */
+.qz{display:grid;gap:22px}
+.qz .q{font-size:50px;font-weight:700;display:flex;align-items:center;gap:18px;height:104px;border-bottom:2px solid var(--line)}
+.qz .q i{font-style:normal;font-size:30px;color:var(--dim);width:60px;font-weight:800}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:170px;height:78px;padding:0 26px;border-radius:16px;border:3px dashed #56617C;font-size:50px;font-weight:900;color:transparent;transition:all .3s}
+.blank.open{border:3px solid var(--ac);color:var(--ac);background:rgba(200,255,77,.1)}
+
+/* 끝 */
+#s-end{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s-end.slide{padding-bottom:60px}
+#s-end .q{font-size:100px;font-weight:800;margin-bottom:64px}
+#s-end .s{margin-top:64px;font-size:40px;color:var(--dim)}
+
+/* 숫자 3개 */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.tri .dnum{font-size:210px}
+.tri .dnum small{font-size:84px}
+.tri p{font-size:36px;line-height:1.4;font-weight:700;margin-top:22px}
+.tri p small{display:block;font-size:26px;color:var(--dim);font-weight:500;margin-top:10px}
+/* 보는 곳 */
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pl{height:228px;border-radius:24px;background:var(--panel);border:2px solid var(--line);padding:30px 34px}
+.pl b{display:block;font-size:30px;color:var(--ac);font-weight:800;margin-bottom:12px}
+.pl strong{display:block;font-size:38px;font-weight:800;line-height:1.28}
+.pl span{display:block;font-size:24px;color:var(--dim);margin-top:10px}
+/* 품는다 */
+.inc{display:grid;grid-template-columns:1fr 560px;gap:70px;align-items:center}
+.mx{display:grid;grid-template-columns:230px repeat(3,1fr);gap:10px}
+.mx .mh{font-size:28px;font-weight:800;text-align:center;padding-bottom:10px;color:var(--dim);line-height:1.25}
+.mx .mh.b{color:var(--ac)}
+.mx .ml{font-size:36px;font-weight:800;display:flex;align-items:center;height:86px}
+.mx .mc{height:86px;border-radius:16px;background:#111624;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#3B455C}
+.mx .mc.y{color:var(--tx);border-color:#56617C;background:var(--panel)}
+.mx .mc.b{background:var(--ac);border-color:var(--ac);color:#0A0D14}
+.cr h4{font-size:28px;color:var(--dim);font-weight:700;margin-bottom:22px}
+.cr .r{display:grid;grid-template-columns:1fr 90px;align-items:center;gap:16px;margin-bottom:20px}
+.cr .r span{display:block;font-size:28px;font-weight:700;margin-bottom:8px}
+.cr .r i{display:block;height:26px;border-radius:13px;background:#3B455C;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.cr .r.b i{background:var(--ac)}
+.cr .r.b span{color:var(--ac)}
+.cr .r em{font-style:normal;font-size:54px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+/* 체험 */
+.demo{display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:center}
+.sheet{border-radius:20px;overflow:hidden;border:2px solid var(--line);background:#0F1420}
+.sheet .fx{display:flex;align-items:center;gap:18px;height:74px;padding:0 26px;background:#182033;font-size:32px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sheet .fx b{color:var(--ac);font-style:italic}
+.sheet .rw{display:grid;grid-template-columns:70px 220px 200px 1fr;height:78px;border-top:2px solid var(--line);align-items:center;font-size:34px;font-weight:600}
+.sheet .rw>div{padding:0 22px}
+.sheet .rw .n{color:#56617C;font-size:26px;text-align:center;padding:0}
+.sheet .rw .v{text-align:right;font-variant-numeric:tabular-nums}
+.sheet .rw .g i{display:block;height:30px;border-radius:8px;background:var(--ac);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.sheet .rw.t{background:#141B2B;font-weight:900}
+.sheet .rw.t .v{color:var(--ac);font-size:44px}
+#sumBtn{margin-top:26px;height:96px;padding:0 44px;border-radius:48px;background:var(--ac);color:#0A0D14;font-size:36px;font-weight:900;align-self:flex-start}
+.mk{display:grid;gap:20px}
+.mk div{height:150px;border-radius:22px;background:var(--panel);border:2px solid var(--line);padding:0 34px;display:flex;flex-direction:column;justify-content:center}
+.mk b{font-size:40px;font-weight:800}
+.mk span{font-size:28px;color:var(--dim);margin-top:6px}
+/* 이유 3 */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.why div{border-radius:28px;background:var(--panel);border:2px solid var(--line);padding:44px 44px 48px;height:500px}
+.why i{font-style:normal;display:block;font-size:150px;font-weight:900;line-height:1;color:var(--ac);letter-spacing:-.04em}
+.why b{display:block;font-size:50px;font-weight:900;line-height:1.25;margin:26px 0 14px}
+.why span{font-size:31px;color:var(--dim);line-height:1.45;display:block}
+/* 수업 방식 */
+.how{display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
+.how>div{border-radius:28px;background:var(--panel);border:2px solid var(--line);padding:44px 48px;height:470px;display:flex;flex-direction:column}
+.how .pct{font-size:120px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--dim)}
+.how .hb .pct{color:var(--ac)}
+.how .hb{border-color:var(--ac)}
+.how b{display:block;font-size:46px;font-weight:900;margin:14px 0 18px}
+.how span{font-size:30px;color:var(--dim);line-height:1.5;display:block}
+.how .ch{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto}
+.how .chip{height:56px;font-size:28px;padding:0 22px}
+
+/* 같은 자격증 다른 의미 */
+.tier{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tier button{width:100%;min-width:0;text-align:left;word-break:keep-all;border-radius:28px;background:var(--panel);border:2px solid var(--line);padding:38px 40px;height:500px;display:flex;flex-direction:column;transition:all .3s}
+.tier button:hover,.tier button.on{border-color:var(--ac);background:rgba(200,255,77,.08)}
+.tier .lv{font-size:36px;font-weight:800;color:var(--dim)}
+.tier button.on .lv{color:var(--ac)}
+.tier .mean{font-size:88px;font-weight:900;line-height:1.1;margin:22px 0 0;letter-spacing:-.02em}
+.tier .why{font-size:29px;color:var(--dim);line-height:1.5;display:block;width:100%}
+.tier .mean,.tier .lv,.tier .say{display:block;width:100%}
+.tier .say{margin-top:auto;font-size:40px;font-weight:700;color:var(--ac);line-height:1.35;opacity:0;transition:opacity .4s}
+.tier button.on .say{opacity:1}
+
+/* 절반: 쉬운 이름 */
+.half .cell{flex-direction:column;font-size:30px;height:176px}
+.half .cell small{font-size:19px;font-weight:500;opacity:.65;margin-top:8px;line-height:1.25}
+/* 자세한 안내 */
+.dt{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+.dt div{height:166px;border-radius:22px;background:var(--panel);border:2px solid var(--line);padding:0 36px;display:flex;flex-direction:column;justify-content:center}
+.dt b{font-size:28px;color:var(--ac);font-weight:800;margin-bottom:8px}
+.dt span{font-size:36px;font-weight:700;line-height:1.3}
+#s-title .t{font-size:128px;top:270px}
+#s-title .t s{color:var(--dim);text-decoration-color:var(--warn);text-decoration-thickness:10px}
+
+@media (prefers-reduced-motion:reduce){.rv,.slide,.split div,.card,.cell{transition:none!important}.glitch #ad-q{animation:none}}
+@media print{html,body{overflow:visible;height:auto;background:#fff}#viewport{position:static}#stage{position:static;transform:none!important;height:auto;width:1920px}.slide{position:relative;height:1080px;opacity:1;visibility:visible;page-break-after:always;background:var(--bg)}.rv{opacity:1;transform:none}#hud,#bar,#s-ad,#s-start{display:none}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<section class="slide" id="s-start">
+  <div class="kicker">금융정보과 · 2학년 과정 설명회</div>
+  <div class="big"><span>B</span>코스</div>
+  <div class="sub">30초 영상으로 시작합니다</div>
+  <button id="startBtn" data-i>▶ 시작</button>
+  <div class="keys">→ 키 하나로 끝까지 진행됩니다 (고르기·버튼도 → 로) · ← 이전 · F 전체 화면 · M 소리 <span id="snd">켜짐</span></div>
+</section>
+
+<section class="slide" id="s-ad" data-type="ad">
+  <div class="sc" id="ad-a"><div id="ad-q"></div></div>
+  <div class="sc" id="ad-b"><div id="ad-x">잘못된 정보입니다<small>컴퓨터를 배우는 곳이 아닙니다</small></div></div>
+  <div class="sc" id="ad-s">
+    <div class="save">
+      <div class="hd"><span id="ad-st">1학년 진행 기록 불러오는 중…</span><b><span id="ad-pc">0</span>%</b></div>
+      <div class="track"><i id="ad-bar"></i></div>
+      <div class="cells" id="ad-cells"></div>
+      <div class="cap" id="ad-cap"></div>
+      <div class="tools" id="ad-tools"><span class="chip a">한글</span><span class="chip a">PPT</span><span class="chip a">엑셀</span><span class="chip a">액세스</span></div>
+    </div>
+  </div>
+  <div class="sc" id="ad-k"><div class="card"><div class="t1">국가기술자격 · 산업기사</div><div class="t2">사무자동화<br>산업기사</div><div class="t3">취업의 기본기를, 학교 수업으로</div></div></div>
+  <div class="sc" id="ad-c"><div class="q">이어하시겠습니까?</div><div class="cta" id="ad-cta">B코스</div></div>
+  <div id="flash"></div>
+  <div id="adskip">→ 건너뛰기</div>
+</section>
+
+<section class="slide" id="s-title">
+  <div class="kicker">금융정보과 · 2학년 과정 설명회</div>
+  <div class="t rv"><s>컴퓨터 배우는 반</s><br><span class="ac">취업 기본기</span>를 따는 반</div>
+  <div class="s rv">B코스 · 사무자동화산업기사 과정</div>
+</section>
+
+<section class="slide" data-type="pick">
+  <div class="kicker">먼저, 퀴즈 하나</div>
+  <h2 class="rv">기업이 채용 공고에서<br>가장 많이 요구한 능력은?</h2>
+  <div class="body" style="top:400px">
+    <div class="opts rv" style="height:300px">
+      <button class="opt" data-i data-ok="0"><small>①</small>포토샵</button>
+      <button class="opt" data-i data-ok="1"><small>②</small>엑셀</button>
+      <button class="opt" data-i data-ok="0"><small>③</small>코딩</button>
+    </div>
+    <div class="answer">정답은 <span class="ac">엑셀</span>. 3년 연속 1위입니다.</div>
+  </div>
+  <div class="src">출처: 잡코리아 2023~2025년 채용공고 분석 (한국경제, 2026.3)</div>
+</section>
+
+<section class="slide" data-type="count">
+  <div class="kicker">왜 사무자동화인가</div>
+  <h2 class="rv">사무 능력은 선택이 아니라 <em>기본</em>입니다</h2>
+  <div class="body">
+    <div class="tri">
+      <div class="rv"><div class="dnum"><span data-count="1">0</span><small>위</small></div><p>채용 공고가 요구한 능력, 엑셀<small>3년 연속 · 잡코리아 2023~2025년 공고 분석</small></p></div>
+      <div class="rv"><div class="dnum"><span data-count="60">0</span><small>%</small></div><p>공기업 사무직이 컴활을 인정<small>138곳 중 83곳 · 2026년 공고, 패스베리 집계</small></p></div>
+      <div class="rv"><div class="dnum"><span data-count="41">0</span><small>%</small></div><p>공기업 사무직이 사무자동화산업기사를 인정<small>138곳 중 57곳 · 같은 집계</small></p></div>
+    </div>
+  </div>
+  <div class="note rv">문서를 만들고 표를 다루는 능력. 어느 회사든 사무직이라면 먼저 봅니다.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">사무 능력을 보는 곳</div>
+  <h2 class="rv">어디를 가도 <em>따라옵니다</em></h2>
+  <div class="body">
+    <div class="places">
+      <div class="pl rv"><b>민간 기업</b><strong>채용 공고 요구 능력<br>1위 엑셀</strong><span>잡코리아 공고 분석</span></div>
+      <div class="pl rv"><b>공기업 · 공공기관</b><strong>100여 곳이 컴활로<br>채용·승진 우대</strong><span>대한상공회의소</span></div>
+      <div class="pl rv"><b>한국은행</b><strong>특성화고 전형에서<br>ITQ·워드·컴활 우대</strong><span>2026년 채용 공고</span></div>
+      <div class="pl rv"><b>소방공무원</b><strong>컴활 1급 3%,<br>2급 1% 가산</strong><span>2026년 기준</span></div>
+      <div class="pl rv"><b>군 간부</b><strong>육군 장교·부사관<br>선발 때 가점</strong><span>대한상공회의소</span></div>
+      <div class="pl rv"><b>공기업 필기시험</b><strong>NCS 정보능력에<br>엑셀 문제 출제</strong><span>응시 후기 기준</span></div>
+    </div>
+  </div>
+  <div class="src">기관마다 기준이 다르고 해마다 바뀝니다. 지원할 때는 그해 공고를 확인하세요.</div>
+</section>
+
+<section class="slide" data-type="inc">
+  <div class="kicker">사무자동화와 컴활</div>
+  <h2 class="rv">사무자동화는 컴활을 <em>품고 있습니다</em></h2>
+  <div class="body">
+    <div class="inc">
+      <div class="mx rv">
+        <div></div><div class="mh">컴활 2급</div><div class="mh">컴활 1급</div><div class="mh b">사무자동화<br>산업기사</div>
+        <div class="ml">엑셀</div><div class="mc y">●</div><div class="mc y">●</div><div class="mc b">●</div>
+        <div class="ml">액세스</div><div class="mc">–</div><div class="mc y">●</div><div class="mc b">●</div>
+        <div class="ml">PPT</div><div class="mc">–</div><div class="mc">–</div><div class="mc b">●</div>
+        <div class="ml">한글 문서</div><div class="mc">–</div><div class="mc">–</div><div class="mc b">●</div>
+      </div>
+      <div class="cr rv">
+        <h4>학점은행제가 인정하는 학점</h4>
+        <div class="r b"><div><span>사무자동화산업기사</span><i data-w="100"></i></div><em>16</em></div>
+        <div class="r"><div><span>컴활 1급</span><i data-w="87.5"></i></div><em>14</em></div>
+        <div class="r"><div><span>컴활 2급</span><i data-w="37.5"></i></div><em>6</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="note rv">사무자동화를 공부하면 컴활 준비도 함께 됩니다. 컴활은 따로 응시해서 추가로 딸 수 있습니다.</div>
+  <div class="src">실기 과목 기준 · 학점: 국가평생교육진흥원 학점은행</div>
+</section>
+
+<section class="slide" data-type="demo">
+  <div class="kicker">실제로 하는 일</div>
+  <h2 class="rv">어려운 게 아닙니다. <em>이런 걸</em> 합니다</h2>
+  <div class="body">
+    <div class="demo">
+      <div class="rv" style="display:flex;flex-direction:column">
+        <div class="sheet">
+          <div class="fx"><b>fx</b><span id="fxT">&nbsp;</span></div>
+          <div class="rw"><div class="n">1</div><div>3월</div><div class="v">120</div><div class="g"><i data-w="50"></i></div></div>
+          <div class="rw"><div class="n">2</div><div>4월</div><div class="v">180</div><div class="g"><i data-w="75"></i></div></div>
+          <div class="rw"><div class="n">3</div><div>5월</div><div class="v">150</div><div class="g"><i data-w="62.5"></i></div></div>
+          <div class="rw"><div class="n">4</div><div>6월</div><div class="v">240</div><div class="g"><i data-w="100"></i></div></div>
+          <div class="rw t"><div class="n">5</div><div>합계</div><div class="v" id="sumV">?</div><div></div></div>
+        </div>
+        <button id="sumBtn" data-i>합계 구하기 ▶</button>
+      </div>
+      <div class="mk rv">
+        <div><b>한글</b><span>보고서·공문 만들기</span></div>
+        <div><b>PPT</b><span>발표 자료 만들기</span></div>
+        <div><b>엑셀</b><span>표 계산과 차트</span></div>
+        <div><b>액세스</b><span>많은 자료에서 필요한 것 찾기</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">어렵지 않은 이유</div>
+  <h2 class="rv">B코스가 <em>할 만한</em> 세 가지 이유</h2>
+  <div class="body">
+    <div class="why">
+      <div class="rv"><i>1</i><b>이미 절반<br>했습니다</b><span>10개 중 5개는 1학년 때 끝냈습니다.</span></div>
+      <div class="rv"><i>2</i><b>수업 시간에<br>땁니다</b><span>학원이 아니라 학교 수업이 곧 자격증 과정입니다.</span></div>
+      <div class="rv"><i>3</i><b>시험 한 번이<br>아닙니다</b><span>수업 중 평가가 점수의 절반입니다. 떨어져도 다시 볼 수 있습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-type="tier">
+  <div class="kicker">같은 자격증, 다른 의미</div>
+  <h2 class="rv">누구나 딸 수 있지만, <em>의미는 다릅니다</em></h2>
+  <div class="body">
+    <div class="tier rv">
+      <button data-i><div class="lv">하위권</div><div class="mean">첫 성공<br>경험</div><div class="say">꾸준히 나오면<br>딸 수 있습니다</div></button>
+      <button data-i><div class="lv">중위권</div><div class="mean">이력서<br>한 줄 차이</div><div class="say">비슷한 친구들과<br>여기서 갈립니다</div></button>
+      <button data-i><div class="lv">상위권</div><div class="mean">공기업<br>가점 확보</div><div class="say">2학년에<br>미리 끝냅니다</div></button>
+    </div>
+  </div>
+  <div class="note rv">쉽게 시작하지만, 가벼운 자격증은 아닙니다.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">수업은 이렇게</div>
+  <h2 class="rv">외우는 수업이 아니라 <em>만드는 수업</em>입니다</h2>
+  <div class="body">
+    <div class="how">
+      <div class="hb rv"><div class="pct">60</div><b>실무: 직접 만들어 봅니다</b><span>시간표 이름은 "컴퓨터 네트워크", "정보 처리와 관리"지만, 수업에서는 사무자동화 실기 연습을 합니다. 시험과 같은 과제를 반복해서 손에 익힙니다.</span><div class="ch"><span class="chip a">한글</span><span class="chip a">PPT</span><span class="chip a">엑셀</span><span class="chip a">액세스</span></div></div>
+      <div class="rv"><div class="pct">40</div><b>지필: 따로 외우지 않습니다</b><span>선생님이 학습모듈을 분석해 직접 만든 교재로 반복 연습합니다. 실기를 하는 동안 자연스럽게 익히도록 짜여 있습니다.</span></div>
+    </div>
+  </div>
+  <div class="note rv">학원에 가지 않아도, 수업 시간만 따라오면 됩니다.</div>
+</section>
+
+<section class="slide" data-type="half">
+  <div class="kicker">배우는 것 10가지 · 이름은 어렵지만 내용은 실기 연습입니다</div>
+  <h2 class="rv">여러분은 <em>이미 절반</em> 왔습니다</h2>
+  <div class="body">
+    <div class="half">
+      <div class="bignum rv"><span data-count="5">0</span><small> / 10</small></div>
+      <div class="rv">
+        <div class="lab">1학년 때 끝낸 5가지</div>
+        <div class="cells" id="half-a"></div>
+        <div class="lab">2학년에 남은 5가지</div>
+        <div class="cells" id="half-b"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-type="myth">
+  <div class="kicker">자주 하는 오해</div>
+  <h2><span class="myth">금융마스터반은 A코스만 갈 수 있다?</span></h2>
+  <div class="body">
+    <ul class="facts">
+      <li class="rv"><i>01</i><div>금융마스터반은 코스가 아니라 <span class="ac">동아리</span>입니다.</div></li>
+      <li class="rv"><i>02</i><div>B코스 학생도 지원할 수 있습니다.<small>학교 방침입니다.</small></div></li>
+      <li class="rv"><i>03</i><div>방과후가 겹치면 B코스 방과후는 과제로 대체합니다.<small>이 경우 실기 연습은 따로 챙겨야 합니다.</small></div></li>
+    </ul>
+    <div class="sum rv">B코스 + 금융마스터반 = 공기업 준비 + 산업기사</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">A코스와 B코스</div>
+  <h2 class="rv">달라지는 것은 <em>과목 두 개</em>입니다</h2>
+  <div class="body">
+    <div class="cmp rv">
+      <div class="hh k"></div><div class="hh">A코스</div><div class="hh b">B코스</div>
+      <div class="k">2학년 1학기 선택 과목</div><div>기업과 경영</div><div class="b d">컴퓨터 네트워크</div>
+      <div class="k">2학년 2학기 선택 과목</div><div>기업 자원 통합 관리</div><div class="b d">정보 처리와 관리</div>
+      <div class="k">회계·금융·무역 등 나머지 수업</div><div class="same">같습니다</div>
+      <div class="k">금융마스터반 · 공기업 준비</div><div class="same">둘 다 할 수 있습니다</div>
+      <div class="k">회계·금융 자격증 준비</div><div class="same">둘 다 합니다</div>
+      <div class="k">1학년 때 한 5가지</div><div>자격증으로 이어지지 않음</div><div class="b d">산업기사로 이어짐</div>
+      <div class="k">사무자동화산업기사</div><div>—</div><div class="b d">응시할 수 있음</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">자격증 로드맵</div>
+  <h2 class="rv">졸업할 때 <em>손에 쥐는 것</em></h2>
+  <div class="body">
+    <div class="rm">
+      <div class="rl rv">사무<small>B코스</small></div>
+      <div class="ch rv"><span class="bx ok">5가지 완료<small>1학년</small></span><i>→</i><span class="bx">남은 5가지<small>2학년</small></span><i>→</i><span class="bx g">사무자동화산업기사</span><i>+</i><span class="bx dash">컴활<small>함께 준비 가능</small></span></div>
+      <div class="rl rv">회계·세무</div>
+      <div class="ch rv"><span class="bx">전산회계 2급</span><i>→</i><span class="bx">전산회계 1급</span><i>→</i><span class="bx g">전산세무 2급<small>여기까지가 목표</small></span><i>→</i><span class="bx dash">전산세무 1급<small>도전</small></span></div>
+      <div class="rl rv">금융</div>
+      <div class="ch rv"><span class="bx">투자권유대행인</span></div>
+      <div class="rl rv">공기업 준비</div>
+      <div class="ch rv"><span class="bx">한국사능력검정 2급 이상</span><span class="bx">NCS 직업기초능력</span></div>
+    </div>
+  </div>
+  <div class="note rv">산업기사만으로는 부족합니다. 회계·금융 자격증은 코스와 상관없이 함께 준비합니다.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">자세한 안내</div>
+  <h2 class="rv">궁금할 것만 모았습니다</h2>
+  <div class="body">
+    <div class="dt">
+      <div class="rv"><b>시험 구성</b><span>지필 40 · 실무 60 (한글·PPT·엑셀·액세스)</span></div>
+      <div class="rv"><b>합격 기준</b><span>수업 평가 50% + 시험 50%, 평균 80점 이상</span></div>
+      <div class="rv"><b>첫 시험</b><span>2학년을 마친 뒤 2~3월경. 떨어져도 3학년에 재응시</span></div>
+      <div class="rv"><b>시험을 보려면</b><span>과목별 출석 75% 이상, 수업 평가 60점 이상</span></div>
+      <div class="rv"><b>방과후</b><span>학기마다 1과목 (총무보안관리, SQL작성 · 각 40시간)</span></div>
+      <div class="rv"><b>과제 대체</b><span>다른 방과후를 40시간 이상 들으면 두 과목 모두 가능</span></div>
+    </div>
+  </div>
+  <div class="src">출처: 한국산업인력공단 CQ-Net (시험 시기는 2026년 일정 기준이며 해마다 공고됩니다)</div>
+</section>
+
+<section class="slide" data-type="quiz">
+  <div class="kicker">마지막 확인</div>
+  <h2 class="rv">이것만 기억하고 나가세요</h2>
+  <div class="body">
+    <div class="qz rv">
+      <div class="q"><i>01</i>채용 공고가 가장 많이 요구한 능력은 <button class="blank" data-i>엑셀</button></div>
+      <div class="q"><i>02</i>B코스는 <button class="blank" data-i>사무자동화산업기사</button> 과정</div>
+      <div class="q"><i>03</i>배울 것 10가지 중 이미 끝낸 것은 <button class="blank" data-i>5가지</button></div>
+      <div class="q"><i>04</i>사무자동화를 공부하면 <button class="blank" data-i>컴활</button> 준비도 함께 된다</div>
+      <div class="q"><i>05</i>금융마스터반은 B코스도 <button class="blank" data-i>갈 수 있다</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-end">
+  <div class="q rv">이어하시겠습니까?</div>
+  <div class="cta rv">B코스</div>
+  <div class="s rv">질문 받겠습니다</div>
+</section>
+
+<div id="hud"></div><div id="bar"></div>
+</div></div>
+
+<script>
+const W=1920,H=1080,stage=document.getElementById('stage'),$=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const slides=$$('.slide'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DONE=['문서작성','문서관리','HW 단말장치 운영관리','자료 관리','사무환경조성'],LEFT=['응용SW 기초 기술 활용','개발자 환경 구축','총무보안관리','사무자동화 프로그램 활용','SQL작성'];
+const EASY={'문서작성':'문서 만들기','문서관리':'문서 정리하기','HW 단말장치 운영관리':'컴퓨터·기기 다루기','자료 관리':'자료 정리하기','사무환경조성':'사무 환경 갖추기','응용SW 기초 기술 활용':'프로그램 기초','개발자 환경 구축':'작업 환경 설정','총무보안관리':'문서·정보 보안','사무자동화 프로그램 활용':'한글·엑셀·PPT 실전','SQL작성':'자료 뽑아내기'};
+const cellHTML=a=>a.map(t=>`<div class="cell">${t}</div>`).join(''),easyHTML=a=>a.map(t=>`<div class="cell">${EASY[t]}<small>${t}</small></div>`).join('');
+$('#ad-cells').innerHTML=cellHTML(DONE.concat(LEFT));$('#half-a').innerHTML=easyHTML(DONE);$('#half-b').innerHTML=easyHTML(LEFT);
+
+/* 소리: 화면 안에서 직접 합성 */
+let AC=null,master=null,muted=false;
+function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.5;master.connect(AC.destination)}catch(e){AC=null}}
+function tone(f,d,o={}){if(!AC)return;const t=AC.currentTime+(o.at||0),os=AC.createOscillator(),g=AC.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v||.2,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(master);os.start(t);os.stop(t+d+.05)}
+function noise(d,v=.2){if(!AC)return;const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),c=b.getChannelData(0);for(let k=0;k<n;k++)c[k]=(Math.random()*2-1)*(1-k/n);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(master);s.start()}
+const kick=()=>tone(130,.22,{to:42,v:.5}),tick=()=>tone(1500+Math.random()*500,.03,{type:'square',v:.05}),ping=(f=880)=>{tone(f,.35,{type:'triangle',v:.22});tone(f*2,.25,{v:.07})};
+function chord(){[261.6,329.6,392,523.3,659.3].forEach((f,k)=>tone(f,2.6,{type:'triangle',v:.13,at:k*.07}))}
+function setMute(m){muted=m;if(master)master.gain.value=m?0:.5;$('#snd').textContent=m?'꺼짐':'켜짐'}
+
+/* 무대 */
+let i=0,timers=[];
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function countUp(el){const to=+el.dataset.count;if(RM){el.textContent=to.toLocaleString('ko-KR');return}const t0=performance.now(),d=1300;(function f(n){const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('ko-KR');if(p<1&&el.closest('.slide').classList.contains('on'))requestAnimationFrame(f)})(t0)}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();i=n;slides.forEach((el,k)=>el.classList.toggle('on',k===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  $('#hud').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');$('#bar').style.width=(i/(slides.length-1)*100)+'%';
+  const ad=slides[i].dataset.type==='ad';$('#hud').style.display=$('#bar').style.display=ad?'none':'';enter(slides[i])}
+function enter(el){
+  const rv=$$('.rv',el);rv.forEach(e=>e.classList.remove('in'));void el.offsetWidth;
+  rv.forEach((e,k)=>RM?e.classList.add('in'):later(120+k*110,()=>e.classList.add('in')));
+  $$('[data-count]',el).forEach(e=>{e.textContent='0';later(350,()=>countUp(e))});
+  const t=el.dataset.type;
+  if(t==='ad')playAd();
+  if(t==='pick'){$$('.opt',el).forEach(o=>o.classList.remove('no','yes'));$('.answer',el).classList.remove('in')}
+  if(t==='half'){const c=$$('#half-a .cell');c.forEach(x=>x.classList.remove('lit'));$$('#half-b .cell').forEach(x=>x.classList.add('open'));c.forEach((x,k)=>later(RM?0:700+k*180,()=>x.classList.add('lit')))}
+  if(t==='split'){$$('.split div',el).forEach(d=>{d.style.width='0';later(RM?0:350,()=>d.style.width=d.dataset.w+'%')})}
+  if(t==='myth'){const m=$('.myth',el);m.classList.remove('in');later(RM?0:500,()=>m.classList.add('in'))}
+  if(t==='inc'){$$('.cr i',el).forEach(d=>{d.style.width='0';later(RM?0:600,()=>d.style.width=d.dataset.w+'%')})}
+  if(t==='demo'){$('#sumV').textContent='?';$('#fxT').innerHTML='&nbsp;';$$('.sheet .g i').forEach(d=>d.style.width='0')}
+  if(t==='tier')$$('.tier button',el).forEach(b=>b.classList.remove('on'));
+  if(t==='quiz')$$('.blank',el).forEach(b=>b.classList.remove('open'));
+}
+
+/* 30초 광고 */
+function playAd(){
+  const sc=id=>{$$('#s-ad .sc').forEach(s=>s.classList.toggle('show',s.id===id))},ad=$('#s-ad'),cells=$$('#ad-cells .cell'),q=$('#ad-q'),bar=$('#ad-bar'),pc=$('#ad-pc'),cap=$('#ad-cap'),tools=$$('#ad-tools .chip');
+  ad.classList.remove('glitch');q.textContent='';bar.style.transition='none';bar.style.width='0';pc.textContent='0';cap.textContent='';$('#ad-st').textContent='1학년 진행 기록 불러오는 중…';
+  cells.forEach(c=>c.classList.remove('lit','open'));tools.forEach(c=>c.classList.remove('in'));$('#ad-cta').classList.remove('press');$('#flash').classList.remove('on');
+  if(RM){sc('ad-c');later(4000,()=>go(i+1));return}
+  sc('ad-a');
+  const txt='B코스 = 컴퓨터 배우는 반?';[...txt].forEach((ch,k)=>later(500+k*150,()=>{q.textContent=txt.slice(0,k+1);if(ch!==' ')tick()}));
+  later(4000,()=>{ad.classList.add('glitch');noise(.9,.35);tone(90,.9,{type:'sawtooth',v:.18,to:40})});
+  later(4900,()=>{ad.classList.remove('glitch');sc('ad-b');tone(196,.5,{type:'square',v:.12});tone(147,.7,{type:'square',v:.12,at:.18})});
+  later(7300,()=>{sc('ad-s');bar.style.transition='width 4.2s cubic-bezier(.3,.1,.3,1)';void bar.offsetWidth;bar.style.width='50%';
+    const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/4200);pc.textContent=Math.round(50*p);if(p<1&&ad.classList.contains('on'))requestAnimationFrame(f)})(t0)});
+  for(let b=0;b<38;b++)later(7300+b*500,kick);
+  cells.slice(0,5).forEach((c,k)=>later(8100+k*800,()=>{c.classList.add('lit');ping(523+k*98)}));
+  later(11700,()=>{$('#ad-st').textContent='저장된 기록 · 학습모듈 10개 중 5개 완료';cap.innerHTML='너, <span class="ac">이미 절반</span> 왔어.';tone(784,.5,{type:'triangle',v:.2})});
+  later(13800,()=>{cap.textContent='남은 건 절반.'});
+  cells.slice(5).forEach((c,k)=>later(14400+k*700,()=>{c.classList.add('open');tone(330+k*40,.18,{type:'square',v:.08})}));
+  later(18000,()=>{cap.innerHTML='실무 장비 <span class="ac">장착</span>'});
+  tools.forEach((c,k)=>later(18300+k*380,()=>{c.classList.add('in');ping(659+k*110)}));
+  later(20600,()=>{sc('ad-k');chord()});
+  later(26000,()=>{sc('ad-c');tone(440,.3,{type:'triangle',v:.2});tone(660,.5,{type:'triangle',v:.2,at:.15})});
+  later(28300,()=>{$('#ad-cta').classList.add('press');tone(880,.12,{v:.3});tone(1320,.5,{v:.2,at:.08})});
+  later(28900,()=>{$('#flash').classList.add('on');noise(.5,.12)});
+  later(29600,()=>go(i+1));
+}
+
+/* 조작 */
+/* 다음 키 하나로 진행: 장 안에 남은 단계가 있으면 먼저 실행 */
+function step(){const el=slides[i],t=el.dataset.type;
+  if(t==='pick'){const a=$('.answer',el);if(a.classList.contains('in'))return false;$$('.opt',el).forEach(o=>o.classList.add(o.dataset.ok==='1'?'yes':'no'));a.classList.add('in');ping(784);return true}
+  if(t==='tier'){const b=$$('.tier button',el).find(b=>!b.classList.contains('on'));if(!b)return false;b.classList.add('on');ping(659);return true}
+  if(t==='demo'){if($('#sumV').textContent!=='?')return false;$('#sumBtn').click();return true}
+  if(t==='quiz'){const b=$$('.blank',el).find(b=>!b.classList.contains('open'));if(!b)return false;b.classList.add('open');ping(659);return true}
+  return false}
+const next=()=>{audio();if(slides[i].dataset.type==='ad'){go(i+1);return}if(!step())go(i+1)},prev=()=>go(i-1);
+$('#startBtn').addEventListener('click',e=>{e.stopPropagation();audio();if(AC&&AC.state==='suspended')AC.resume();go(1)});
+$$('.opt').forEach(o=>o.addEventListener('click',()=>{audio();if(o.dataset.ok==='1'){o.classList.add('yes');o.closest('.slide').querySelector('.answer').classList.add('in');ping(784)}else{o.classList.add('no');tone(150,.25,{type:'square',v:.12})}}));
+$('#sumBtn').addEventListener('click',()=>{audio();$('#fxT').textContent='=SUM(B1:B4)';$('#sumV').textContent='690';$$('.sheet .g i').forEach((d,k)=>setTimeout(()=>{d.style.width=d.dataset.w+'%';ping(523+k*98)},k*160))});
+$$('.tier button').forEach(b=>b.addEventListener('click',()=>{audio();b.classList.toggle('on');if(b.classList.contains('on'))ping(659)}));
+$$('.blank').forEach(b=>b.addEventListener('click',()=>{audio();b.classList.toggle('open');if(b.classList.contains('open'))ping(659)}));
+$$('[data-i]').forEach(e=>e.addEventListener('click',ev=>ev.stopPropagation()));
+function fs(){const d=document,el=d.documentElement;try{d.fullscreenElement?d.exitFullscreen():el.requestFullscreen().catch(()=>{})}catch(e){}}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '||(k==='Enter'&&!(document.activeElement&&document.activeElement.matches('button')))){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+  else if(k==='f'||k==='F'||k==='ㄹ')fs();else if(k==='m'||k==='M'||k==='ㅡ')setMute(!muted);
+});
+$('#viewport').addEventListener('click',e=>{if(Date.now()-swiped<500)return;const r=stage.getBoundingClientRect();(e.clientX-r.left)/r.width<1/3?prev():next()});
+let tx=null,swiped=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60){swiped=Date.now();d<0?next():prev()}});
+addEventListener('resize',fit);fit();
+let h=parseInt((location.hash||'').replace('#s',''))||1;if(slides[h-1]&&slides[h-1].dataset.type==='ad')h=1;go(h-1);
+</script>
+</body>
+</html>
