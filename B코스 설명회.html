@@ -419,7 +419,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 .qa:has(.ans.in) .ko{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{html,body{overflow:visible;height:auto}#viewport{position:static}#stage{position:static;transform:none!important;height:auto}.slide{position:relative;height:1080px;opacity:1;visibility:visible;page-break-after:always}.rv,.b{opacity:1;transform:none}#s-op,#hud,#pg{display:none}}
+@media print{html,body{overflow:visible;height:auto}#viewport{position:static}#stage{position:static;transform:none!important;height:auto}.slide{transform:none!important}.soft{filter:none!important}#ban{display:none!important}.slide{position:relative;height:1080px;opacity:1;visibility:visible;page-break-after:always}.rv,.b{opacity:1;transform:none}#s-op,#hud,#pg{display:none}}
 
 /* 말랑이 가이드 말풍선 */
 #tip{position:absolute;top:58px;right:588px;max-width:760px;height:68px;padding:0 30px;border-radius:34px;background:#fff;border:4px solid var(--ink);display:flex;align-items:center;font-size:30px;font-weight:800;white-space:nowrap;z-index:21;opacity:0;transform:translateX(30px) scale(.9);transform-origin:100% 50%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
@@ -433,7 +433,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 #tip.st:after{right:auto;left:-17px;transform:rotate(-135deg)}
 
 /* 무대 위 말랑이 + 스포트라이트 */
-#spot{position:absolute;left:0;top:0;width:10px;height:10px;border:6px solid var(--yl);border-radius:26px;box-shadow:0 0 0 4000px rgba(255,248,238,.62),0 0 0 12px rgba(255,201,60,.28),0 0 48px rgba(255,201,60,.7);z-index:24;pointer-events:none;opacity:0;transition:left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1),height .5s cubic-bezier(.4,0,.2,1),opacity .35s}
+#spot{position:absolute;left:0;top:0;width:10px;height:10px;border:8px solid #fff;border-radius:30px;box-shadow:0 26px 60px rgba(29,35,67,.28),0 0 0 2px rgba(29,35,67,.08);z-index:24;pointer-events:none;opacity:0;transition:left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1),width .9s cubic-bezier(.65,0,.25,1),height .9s cubic-bezier(.65,0,.25,1),opacity .4s}
 #spot.on{opacity:1}
 #actor{position:absolute;left:0;top:0;width:176px;height:212px;z-index:26;pointer-events:none;transform:translate(2100px,700px);transition:transform .6s cubic-bezier(.45,0,.2,1),opacity .3s;opacity:0}
 #actor.on{opacity:1}
@@ -451,20 +451,29 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 #abub.side:after{display:none}
 #ast{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;gap:8px;z-index:22;opacity:0;transition:opacity .3s;pointer-events:none}
 #ast.on{opacity:1}
-/* 장 전환 배너 */
-#ban{position:absolute;left:0;right:0;top:440px;height:200px;z-index:30;pointer-events:none;display:none}
+/* 장 전환 막 (v3.8): 남색 막 한 장이 화면 전체를 덮었다 걷힘 */
+#ban{position:absolute;inset:0;z-index:30;pointer-events:none;display:none;overflow:hidden}
 #ban.go{display:block}
-#ban .bd2{position:absolute;inset:0;background:var(--ink);transform:skewY(-3deg) translateX(105%)}
-#ban .bd3{position:absolute;inset:-16px 0 16px;background:var(--pk);transform:skewY(-3deg) translateX(105%)}
-#ban .tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transform:translateX(120%);text-align:center}
-#ban .tx small{font-size:32px;font-weight:900;color:var(--yl);letter-spacing:.12em}
-#ban .tx b{font-size:80px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
-#ban.go .bd3{animation:banI 1.05s cubic-bezier(.7,0,.3,1) forwards}
-#ban.go .bd2{animation:banI 1.05s cubic-bezier(.7,0,.3,1) .05s forwards}
-#ban.go .tx{animation:banT 1.05s cubic-bezier(.7,0,.3,1) .05s forwards}
-@keyframes banI{0%{transform:skewY(-3deg) translateX(105%)}38%,62%{transform:skewY(-3deg) translateX(0)}100%{transform:skewY(-3deg) translateX(-105%)}}
-@keyframes banT{0%{transform:translateX(120%)}38%,62%{transform:translateX(0)}100%{transform:translateX(-120%)}}
-#ban.big .tx b{font-size:96px}
+#ban .cv{position:absolute;top:0;bottom:0;left:-20%;width:140%;background:radial-gradient(ellipse at 50% 46%,#2D3670 0,var(--ink) 62%);transform:skewX(-14deg) translateX(-125%)}
+#ban .cv:after{content:'';position:absolute;top:0;bottom:0;right:0;width:10px;background:var(--yl)}
+#ban .tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0}
+#ban .tx small{font-size:30px;font-weight:800;color:var(--yl);letter-spacing:.32em;margin-bottom:22px}
+#ban .tx b{font-size:112px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+#ban .tx i{display:block;height:6px;width:0;margin-top:34px;border-radius:3px;background:var(--yl)}
+#ban.go .cv{animation:banC 1.3s cubic-bezier(.76,0,.24,1) forwards}
+#ban.go .tx{animation:banT 1.3s cubic-bezier(.3,0,.2,1) forwards}
+#ban.go .tx i{animation:banL 1.3s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes banC{0%{transform:skewX(-14deg) translateX(-125%)}28%,72%{transform:skewX(-14deg) translateX(0)}100%{transform:skewX(-14deg) translateX(125%)}}
+@keyframes banT{0%,22%{opacity:0;transform:translateY(24px)}36%,62%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes banL{0%,30%{width:0}50%,100%{width:260px}}
+#ban.big .tx b{font-size:124px}
+.slide.hold{opacity:1;visibility:visible;transition:none}
+.slide.pre{opacity:0!important}
+
+/* 말랑이 설명 확대 연출 (v3.8) */
+.slide{transform-origin:0 0}
+.slide.cam{transition:opacity .3s,transform .9s cubic-bezier(.65,0,.25,1)}
+.slide .soft{filter:blur(3px) opacity(.42) saturate(.7);transition:filter .7s ease}
 </style>
 </head>
 <body>
@@ -720,7 +729,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 </section>
 
 <div id="spot"></div><div id="actor"><div id="abub"><span id="abT"></span></div><div class="body"></div></div><div id="ast"></div>
-<div id="tip"><span id="tipT"></span><i class="cur"></i></div><div id="ban"><div class="bd3"></div><div class="bd2"></div><div class="tx"><small id="banS"></small><b id="banB"></b></div></div>
+<div id="tip"><span id="tipT"></span><i class="cur"></i></div><div id="ban"><div class="cv"></div><div class="tx"><small id="banS"></small><b id="banB"></b><i></i></div></div>
 <div id="hud"><div id="chap"><b>●</b><span id="chapT"></span></div><div id="me"><div class="mini" id="mini" data-av="s0"></div><div class="lv" id="lvT">LV 1</div><div class="xp"><i id="xp"></i></div></div></div>
 <div id="pg"></div>
 </div></div>
@@ -797,11 +806,12 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transfor
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function clearT(){timers.forEach(clearTimeout);timers=[]}
 function countUp(el){const to=+el.dataset.count;if(RM){el.textContent=to;return}const t0=performance.now(),d=1200;(function f(n){const p=Math.min(1,Math.max(0,(n-t0)/d)),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
-function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();const prevSl=slides[i];if(n===i+1&&prevSl.dataset.type==='op')fwd=true;if(n!==i+1)fwd=false;i=n;slides.forEach((el,k)=>el.classList.toggle('on',k===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();$$('.slide.hold,.slide.pre').forEach(e=>e.classList.remove('hold','pre'));const prevSl=slides[i];if(n===i+1&&prevSl.dataset.type==='op')fwd=true;if(n!==i+1)fwd=false;i=n;slides.forEach((el,k)=>el.classList.toggle('on',k===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
   const el=slides[i],hide=i<2;$('#hud').style.opacity=hide?0:1;$('#pg').style.display=hide?'none':'';
   $('#pg').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
   {const f=i/(slides.length-1),k=i===slides.length-1?4:f<.25?1:f<.5?2:3,m=$('#mini');if(m.dataset.av!=='s'+k){m.dataset.av='s'+k;m.innerHTML=AV['s'+k]}}$('#chapT').textContent=el.dataset.ch||'';$('#lvT').textContent=i===slides.length-1?'MAX':'LV '+Math.max(1,i-1);$('#xp').style.width=Math.max(0,Math.min(100,(i-1)/(slides.length-2)*100))+'%';
-  banner(prevSl,el);enter(el);guide();pres();fwd=false}
+  camReset(prevSl,true);camReset(el,true);softOff();spotOff();
+  if(banner(prevSl,el)&&prevSl!==el){prevSl.classList.add('hold');el.classList.add('pre');later(370,()=>{prevSl.classList.remove('hold');el.classList.remove('pre')});later(960,()=>enter(el))}else enter(el);guide();pres();fwd=false}
 function enter(el){
   $$('.rv,.b,.strike,.hl',el).forEach(e=>e.classList.remove('in'));[...el.classList].filter(c=>/^s-/.test(c)).forEach(c=>el.classList.remove(c));void el.offsetWidth;
   $$('.rv',el).forEach((e,k)=>RM?e.classList.add('in'):later(100+k*120,()=>{e.classList.add('in');if(e.matches('.bd,.box'))pop()}));
@@ -946,7 +956,7 @@ function talk(lines,delay,bubble=true){stopTalk();const id=tq;lines=[].concat(li
   setTimeout(()=>{if(id===tq)nx()},delay)}
 function say(t){talk(t,0)}
 const OPV=[[4700,'2학년, 어떻게 키울래?'],[7300,'1학년 때 벌써 절반 했어!'],[10900,'분기마다 배지 하나씩!'],[14850,'1년 반 뒤엔 배지 8개!'],[16000,'이어하시겠습니까?']];
-function guide(){stopTalk();stopRun();const c=SCR[i];if(!c)return;if(i>=2){runFrom(0,RM?200:(banOn?2000:1000));return}spotOff();$('#actor').classList.remove('on');actorXY=null;
+function guide(){stopTalk();stopRun();const c=SCR[i];if(!c)return;if(i>=2){runFrom(0,RM?200:(banOn?1700:1000));return}spotOff();$('#actor').classList.remove('on');actorXY=null;
   if(slides[i].dataset.type==='op'){if(!RM)OPV.forEach(([ms,t])=>later(ms,()=>talk([t],0,false)));return}
   talk(c.g,RM?0:(banOn?1000:500))}
 function guideStep(k){}
@@ -957,6 +967,20 @@ const SR=()=>{const S=stage.getBoundingClientRect();return {S,sc:S.width/W}};
 function rectOf(e){const {S,sc}=SR();let r=e.getBoundingClientRect();if(e.matches('.t1,.lead,.t2,.nxt')){const g=document.createRange();g.selectNodeContents(e);r=g.getBoundingClientRect()}
   return {x:(r.left-S.left)/sc,y:(r.top-S.top)/sc,w:r.width/sc,h:r.height/sc}}
 function pick(el,sel){if(!sel)return null;const [q,n]=sel.split('@');return $$(q,el)[+n||0]||null}
+let cam={s:1,tx:0,ty:0};
+function camSet(el,c,inst){cam={s:c.s,tx:c.tx,ty:c.ty};if(!el)return;el.classList.toggle('cam',!inst);el.style.transform=c.s===1&&!c.tx&&!c.ty?'':`translate(${c.tx.toFixed(1)}px,${c.ty.toFixed(1)}px) scale(${c.s.toFixed(3)})`}
+function camReset(el,inst){camSet(el,{s:1,tx:0,ty:0},inst)}
+function camFor(r,tg){if(RM||tg.matches('.t1,.t2')||r.w<40||r.h<24||r.w*r.h>1920*1080*.45)return {s:1,tx:0,ty:0,small:false};
+  const small=r.w<520&&r.h<300;let s=small?Math.min(2.1,1920*.42/r.w,1080*.4/r.h):Math.min(1.6,1920*.62/r.w,1080*.58/r.h);
+  if(s<1.18)return {s:1,tx:0,ty:0,small:false};
+  let tx=880-(r.x+r.w/2)*s,ty=612-(r.y+r.h/2)*s;tx=Math.max(1920-1920*s,Math.min(0,tx));ty=Math.max(1080-1080*s,Math.min(0,ty));
+  return {s,tx,ty,small}}
+function softOn(el,tg){softOff();let n=tg;while(n&&n!==el){const p=n.parentElement;if(!p)break;[...p.children].forEach(c=>{if(c!==n)c.classList.add('soft')});n=p}}
+function softOff(){$$('.soft').forEach(e=>e.classList.remove('soft'))}
+function focusOn(el,tg){const z=rectOf(tg),r={x:(z.x-cam.tx)/cam.s,y:(z.y-cam.ty)/cam.s,w:z.w/cam.s,h:z.h/cam.s},c=camFor(r,tg),moved=Math.abs(c.s-cam.s)>.01||Math.abs(c.tx-cam.tx)>4||Math.abs(c.ty-cam.ty)>4;
+  if(el.dataset.type==='track'){camReset(el);softOff();spotOff();return [z,moved]}
+  camSet(el,c);softOn(el,tg);const r1={x:r.x*c.s+c.tx,y:r.y*c.s+c.ty,w:r.w*c.s,h:r.h*c.s};
+  if(c.small)spotOn(r1);else spotOff();return [r1,moved]}
 function spotOn(r){const p=16,sp=$('#spot');Object.assign(sp.style,{left:(r.x-p)+'px',top:(r.y-p)+'px',width:(r.w+2*p)+'px',height:(r.h+2*p)+'px'});sp.classList.add('on')}
 const spotOff=()=>$('#spot').classList.remove('on');
 function actorAv(){const k=$('#mini').dataset.av,b=$('#actor .body');if(b.dataset.av!==k){b.dataset.av=k;b.innerHTML=AV[k]}}
@@ -976,26 +1000,27 @@ function wait(ms,id){return new Promise(res=>{let left=ms,last=performance.now()
 function speak(t,id){return new Promise(async res=>{const ok=vox&&!muted&&window.speechSynthesis;let fin=false;const end=()=>{if(!fin){fin=true;res()}};
   if(ok){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=koVoice();if(v)u.voice=v;u.pitch=1.15;u.rate=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u);await wait(3000+[...t].length*220,id);end()}catch(e){await wait(1000+[...t].length*110,id);end()}}
   else{await wait(1200+[...t].length*120,id);end()}})}
-function stopRun(){runId++;if(window.speechSynthesis)speechSynthesis.cancel();$('#actor').classList.remove('talk');bubble('')}
+function stopRun(){runId++;softOff();if(window.speechSynthesis)speechSynthesis.cancel();$('#actor').classList.remove('talk');bubble('')}
 async function runFrom(n,delay){stopRun();const id=runId,el=slides[i],bs=BEATS[i]||[];spotOff();if(!bs.length){$('#actor').classList.remove('on');actorXY=null;return}
   let k=0;if(n>0){let c=0;for(;k<bs.length;k++){if(bs[k][0]==='s'&&++c===n)break}}
   if(!(await wait(delay||0,id)))return;
   for(let j=k;j<bs.length;j++){const [st,sel,lines]=bs[j];
     if(st==='s'&&!(n>0&&j===k)){step();pres();if(!(await wait(el.dataset.type==='track'?1100:650,id)))return}
     const tg=pick(el,sel)||(st==='s'?$$('.b.in',el).pop():null);
-    if(tg){const r=rectOf(tg);spotOn(r);const [cx,by]=placeFor(r);actorTo(cx,by)}else spotOff();
-    if(!(await wait(lines.length?620:350,id)))return;
+    let mv=false;if(tg){const [r,m]=focusOn(el,tg);mv=m;const [cx,by]=placeFor(r);actorTo(cx,by)}else{spotOff();softOff();if(cam.s!==1){camReset(el);mv=true}}
+    if(!(await wait(mv?950:(lines.length?620:350),id)))return;
     for(const t of lines){curLines=[t];pres();bubble(t);$('#actor').classList.add('talk');$('#mini').classList.add('talk');await speak(t,id);if(id!==runId)return;$('#actor').classList.remove('talk');$('#mini').classList.remove('talk');if(!(await wait(220,id)))return}}
-  spotOff();bubble('');$('#actor').classList.add('idle');curLines=[];pres();
+  spotOff();softOff();bubble('');$('#actor').classList.add('idle');curLines=[];pres();
+  if(cam.s!==1){camReset(el);if(!(await wait(1000,id)))return}
   if(auto&&i<slides.length-1){if(!(await wait(900,id)))return;fwd=true;go(i+1)}}
 function setPause(p){paused=p;try{p?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}astShow()}
 function astShow(){const a=$('#ast');a.textContent=paused?'❚❚ 일시정지 · 스페이스로 다시 재생':auto?'▶ 자동 재생':'수동 진행 · A로 자동 재생';a.classList.toggle('on',i>=2&&(paused||!auto));clearTimeout(astShow.t);if(!paused&&auto){a.classList.add('on');astShow.t=setTimeout(()=>a.classList.remove('on'),1200)}}
 /* 장 전환 배너 */
 let banOn=false,lastCh='';
 function banner(prevEl,el){banOn=false;const c=el.dataset.ch||'',p=prevEl&&prevEl.dataset.ch||'',b=$('#ban');b.classList.remove('go','big');
-  if(RM||!c||c==='ENDING'||!fwd)return;const stg=c.match(/^STAGE (\d+)/),pst=p.match(/^STAGE (\d+)/);if(stg&&pst&&stg[1]===pst[1])return;if(c===p)return;
+  if(RM||!c||c==='ENDING'||!fwd)return false;const stg=c.match(/^STAGE (\d+)/),pst=p.match(/^STAGE (\d+)/);if(stg&&pst&&stg[1]===pst[1])return false;if(c===p)return false;
   const parts=c.split(' · ');$('#banS').textContent=pst?'STAGE '+pst[1]+' CLEAR ✓':stg?'NEW STAGE':parts.length>1?parts[0]:'NEXT';$('#banB').textContent=parts.length>1?parts[1]:parts[0];if(stg){$('#banB').textContent='STAGE '+stg[1]+' · '+parts[1];b.classList.add('big')}
-  void b.offsetWidth;b.classList.add('go');banOn=true;whoosh();later(1100,()=>b.classList.remove('go','big'))}
+  void b.offsetWidth;b.classList.add('go');banOn=true;whoosh();later(1350,()=>b.classList.remove('go','big'));return true}
 /* 발표자 화면 */
 let PW=null,t0P=0;
 function presOpen(){if(PW&&!PW.closed){PW.focus();return}PW=window.open('','bcoursePresenter','width=1100,height=760');if(!PW){alert('팝업이 막혔습니다. 주소창의 팝업 허용 후 P를 다시 누르세요.');return}t0P=Date.now();
@@ -1040,3 +1065,4 @@ let h=parseInt((location.hash||'').replace('#s',''))||1;if(slides[h-1]&&slides[h
 </script>
 </body>
 </html>
+
