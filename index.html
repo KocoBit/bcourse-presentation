@@ -470,12 +470,12 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 #ban .tx small{font-size:30px;font-weight:800;color:var(--yl);letter-spacing:.32em;margin-bottom:22px}
 #ban .tx b{font-size:112px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
 #ban .tx i{display:block;height:6px;width:0;margin-top:34px;border-radius:3px;background:var(--yl)}
-#ban.go .cv{animation:banC 1.3s cubic-bezier(.76,0,.24,1) forwards}
-#ban.go .tx{animation:banT 1.3s cubic-bezier(.3,0,.2,1) forwards}
-#ban.go .tx i{animation:banL 1.3s cubic-bezier(.3,0,.2,1) forwards}
-@keyframes banC{0%{transform:skewX(-14deg) translateX(-125%)}28%,72%{transform:skewX(-14deg) translateX(0)}100%{transform:skewX(-14deg) translateX(125%)}}
-@keyframes banT{0%,22%{opacity:0;transform:translateY(24px)}36%,62%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(-14px)}}
-@keyframes banL{0%,30%{width:0}50%,100%{width:260px}}
+#ban.go .cv{animation:banC 2.8s cubic-bezier(.76,0,.24,1) forwards}
+#ban.go .tx{animation:banT 2.8s cubic-bezier(.3,0,.2,1) forwards}
+#ban.go .tx i{animation:banL 2.8s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes banC{0%{transform:skewX(-14deg) translateX(-125%)}14%,86%{transform:skewX(-14deg) translateX(0)}100%{transform:skewX(-14deg) translateX(125%)}}
+@keyframes banT{0%,12%{opacity:0;transform:translateY(24px)}20%,76%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes banL{0%,18%{width:0}34%,100%{width:260px}}
 #ban.big .tx b{font-size:124px}
 .slide.hold{opacity:1;visibility:visible;transition:none}
 .slide.pre{opacity:0!important}
@@ -5090,7 +5090,7 @@ function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();$$('.slide.hol
   $('#pg').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
   {const f=i/(slides.length-1),k=i===slides.length-1?4:f<.25?1:f<.5?2:3,m=$('#mini');if(m.dataset.av!=='s'+k){m.dataset.av='s'+k;m.innerHTML=AV['s'+k]}}$('#chapT').textContent=el.dataset.ch||'';$('#lvT').textContent=i===slides.length-1?'MAX':'LV '+Math.max(1,i-1);$('#xp').style.width=Math.max(0,Math.min(100,(i-1)/(slides.length-2)*100))+'%';
   camReset(prevSl,true);camReset(el,true);softOff();spotOff();
-  if(banner(prevSl,el)&&prevSl!==el){prevSl.classList.add('hold');el.classList.add('pre');later(370,()=>{prevSl.classList.remove('hold');el.classList.remove('pre')});later(960,()=>enter(el))}else enter(el);guide();pres();fwd=false}
+  if(banner(prevSl,el)&&prevSl!==el){prevSl.classList.add('hold');el.classList.add('pre');later(400,()=>{prevSl.classList.remove('hold');el.classList.remove('pre')});later(2200,()=>enter(el))}else enter(el);guide();pres();fwd=false}
 const E3={};function egg3(id){if(id in E3)return E3[id];let e=null;const w=$('#'+id);try{e=window.Egg3D?Egg3D.make($('canvas',w)):null}catch(_){e=null}E3[id]=e;if(e)w.classList.add('ok');return e}
 function enter(el){Object.values(E3).forEach(e=>e&&e.stop());$('#eggO').classList.remove('on');if(el.id==='s-start'&&!RM){const e=egg3('eggS');if(e){e.reset();e.idle(true);e.start()}}
   $$('.rv,.b,.strike,.hl',el).forEach(e=>e.classList.remove('in'));[...el.classList].filter(c=>/^s-/.test(c)).forEach(c=>el.classList.remove(c));void el.offsetWidth;
@@ -5236,7 +5236,7 @@ function talk(lines,delay,bubble=true){stopTalk();const id=tq;lines=[].concat(li
   setTimeout(()=>{if(id===tq)nx()},delay)}
 function say(t){talk(t,0)}
 const OPV=[[4700,'2학년, 어떻게 키울래?'],[7300,'1학년 때 벌써 절반 했어!'],[10900,'분기마다 배지 하나씩!'],[14850,'1년 반 뒤엔 배지 8개!'],[16000,'이어하시겠습니까?']];
-function guide(){stopTalk();stopRun();const c=SCR[i];if(!c)return;if(i>=2){runFrom(0,RM?200:(banOn?1700:1000));return}spotOff();$('#actor').classList.remove('on');actorXY=null;
+function guide(){stopTalk();stopRun();const c=SCR[i];if(!c)return;if(i>=2){runFrom(0,RM?200:(banOn?3000:1000));return}spotOff();$('#actor').classList.remove('on');actorXY=null;
   if(slides[i].dataset.type==='op'){if(!RM)OPV.forEach(([ms,t])=>later(ms,()=>talk([t],0,false)));return}
   talk(c.g,RM?0:(banOn?1000:500))}
 function guideStep(k){}
@@ -5320,7 +5320,7 @@ let banOn=false,lastCh='';
 function banner(prevEl,el){banOn=false;const c=el.dataset.ch||'',p=prevEl&&prevEl.dataset.ch||'',b=$('#ban');b.classList.remove('go','big');
   if(RM||!c||c==='ENDING'||!fwd)return false;const stg=c.match(/^STAGE (\d+)/),pst=p.match(/^STAGE (\d+)/);if(stg&&pst&&stg[1]===pst[1])return false;if(c===p)return false;
   const parts=c.split(' · ');$('#banS').textContent=pst?'STAGE '+pst[1]+' CLEAR ✓':stg?'NEW STAGE':parts.length>1?parts[0]:'NEXT';$('#banB').textContent=parts.length>1?parts[1]:parts[0];if(stg){$('#banB').textContent='STAGE '+stg[1]+' · '+parts[1];b.classList.add('big')}
-  void b.offsetWidth;b.classList.add('go');banOn=true;whoosh();later(1350,()=>b.classList.remove('go','big'));return true}
+  void b.offsetWidth;b.classList.add('go');banOn=true;whoosh();later(2850,()=>b.classList.remove('go','big'));return true}
 /* 발표자 화면 */
 let PW=null,t0P=0;
 function presOpen(){if(PW&&!PW.closed){PW.focus();return}PW=window.open('','bcoursePresenter','width=1100,height=760');if(!PW){alert('팝업이 막혔습니다. 주소창의 팝업 허용 후 P를 다시 누르세요.');return}t0P=Date.now();
