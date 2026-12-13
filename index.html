@@ -305,7 +305,8 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 .rule{margin-top:auto;font-size:28px;font-weight:700;color:var(--mut);line-height:1.45}
 
 /* 10 서포터 */
-.party{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:46px}
+.party{display:flex;justify-content:space-between;align-items:flex-start;margin-top:46px}
+.grp{display:flex;transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}.grp .pm{width:380px;flex:none}.grp .pm+.pm{margin-left:-170px;transform:rotate(4deg) translateY(14px);box-shadow:-10px 10px 0 rgba(29,35,67,.12)}.grp .pm:first-child{transform:rotate(-3deg)}
 .pm{padding:30px 20px 30px;display:flex;flex-direction:column;align-items:center}
 .pm .av{width:240px;height:288px}
 .pm b{font-size:44px;font-weight:900;margin-top:10px}
@@ -638,12 +639,11 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 </section>
 
 <section class="slide" data-ch="파티원 합류">
-  <div class="t1 rv">혼자 키우지 않습니다. <span class="pk">서포터 4명</span></div>
+  <div class="t1 rv">혼자 키우지 않습니다. <span class="pk">서포터 5명</span></div>
   <div class="party">
-    <div class="pm card b"><div class="av" data-av="t1"></div><b>상업 선생님</b><span>상업 교과</span></div>
-    <div class="pm card b"><div class="av" data-av="t2"></div><b>상업 선생님</b><span>상업 교과</span></div>
-    <div class="pm card b"><div class="av" data-av="t3"></div><b>정보 선생님</b><span>정보 교과</span></div>
-    <div class="pm card b"><div class="av" data-av="t4"></div><b>정보 선생님</b><span>정보 교과</span></div>
+    <div class="grp b"><div class="pm card"><div class="av" data-av="t1"></div><b>상업 선생님</b><span>상업 교과</span></div><div class="pm card"><div class="av" data-av="t2"></div><b>상업 선생님</b><span>상업 교과</span></div></div>
+    <div class="grp b"><div class="pm card"><div class="av" data-av="t3"></div><b>정보 선생님</b><span>정보 교과</span></div><div class="pm card"><div class="av" data-av="t4"></div><b>정보 선생님</b><span>정보 교과</span></div></div>
+    <div class="grp b"><div class="pm card"><div class="av" data-av="t5"></div><b>사회 선생님</b><span>경제 · 틴매경</span></div></div>
   </div>
   <div class="care b"><span>1:1 밀착 관리</span><span class="chip pk">정규 수업</span><span class="chip pk">방과후</span><span class="chip pk">동아리*</span><span class="chip pk">사업 활동</span></div>
   <div class="src">* 산업기사 전문 동아리 학생에 한함</div>
@@ -659,7 +659,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
     <div class="box card rv"><div class="n" style="background:var(--sky2)">5</div><b>매일 아침 NCS</b><span>등교하면 한 세트</span></div>
     <div class="box card rv"><div class="n" style="background:var(--pk2)">6</div><b>AI 학습 지원</b><span>막히는 문제, 바로 풀이</span></div>
     <div class="box card rv"><div class="n" style="background:var(--mt2)">7</div><b>대외 활동</b><span>여러 사업으로 기회 많음</span></div>
-    <div class="box card rv"><div class="n" style="background:var(--yl)">8</div><b>1:1 밀착 관리</b><span>전담 선생님 4명이</span></div>
+    <div class="box card rv"><div class="n" style="background:var(--yl)">8</div><b>1:1 밀착 관리</b><span>전담 선생님 5명이</span></div>
   </div>
   <div class="src">학교가 적극적으로 지원합니다. 학생은 출석과 연습만 하면 됩니다.</div>
 </section>
@@ -676,7 +676,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
       <g id="beam"><path d="M15 70 H215" stroke="#1D2343" stroke-width="10" stroke-linecap="round"/><path d="M15 70 L-5 150 M15 70 L35 150 M215 70 L195 150 M215 70 L235 150" stroke="#1D2343" stroke-width="4"/><path d="M-15 150 H45 Q15 182 -15 150Z" fill="#fff" stroke="#1D2343" stroke-width="5"/><path d="M185 150 H245 Q215 182 185 150Z" fill="#FF5C8A" stroke="#1D2343" stroke-width="5"/></g></svg></div>
     <div class="card col get b" data-act="tilt"><h3>B가 더 받는 것</h3><ul>
       <li>사무자동화산업기사<small>국가기술자격 · 학점은행 16학점</small></li>
-      <li>전담 선생님 4명<small>수업 · 방과후 · 동아리 · 사업 활동</small></li>
+      <li>전담 선생님 5명<small>수업 · 방과후 · 동아리 · 사업 활동</small></li>
       <li>보급품 8개<small>실습실 · 캠프 · 응시료와 방과후비 페이백</small></li></ul></div>
   </div>
   <div class="lead b gap1" style="color:var(--ink);font-weight:800">조금 더 하는 대신, <span class="hl">자격증과 지원</span>을 더 받습니다.</div>
@@ -722,9 +722,9 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
       <div class="gd rv"><i style="background:var(--pk)">★</i><span><b>사무자동화산업기사</b> · 국가기술자격 + 16학점</span></div>
       <div class="gd rv"><i style="background:var(--yl);color:var(--ink)">8</i><span>분기마다 1개, <b>자격증 배지 8개</b></span></div>
       <div class="gd rv"><i style="background:var(--mt)">₩</i><span>응시료·방과후비 <b>페이백</b></span></div>
-      <div class="gd rv"><i style="background:var(--sky)">4</i><span>전담 선생님 4명이 <b>끝까지 함께</b></span></div>
+      <div class="gd rv"><i style="background:var(--sky)">5</i><span>전담 선생님 5명이 <b>끝까지 함께</b></span></div>
     </div>
-    <div class="team rv"><div class="av bob" data-av="t1"></div><div class="av bob" data-av="t2"></div><div class="av bob me" data-av="s4"></div><div class="av bob" data-av="t3"></div><div class="av bob" data-av="t4"></div></div>
+    <div class="team rv"><div class="av bob" data-av="t1"></div><div class="av bob" data-av="t2"></div><div class="av bob me" data-av="s4"></div><div class="av bob" data-av="t3"></div><div class="av bob" data-av="t4"></div><div class="av bob" data-av="t5"></div></div>
     <div class="go rv">잠시 후 <b>희망 조사서</b>에 <span class="ck">B코스 ✔</span></div>
   </div>
 </section>
@@ -782,7 +782,7 @@ ${sprout}
 ${mFace(o.face||[0,"wow","shy","wink","star"][o.stage]||"smile")}
 ${props[o.prop]||''}${crown}</g></svg>`}
 const AV={me:charC({}),s0:charC({stage:0}),s1:charC({stage:1,prop:'none'}),s2:charC({stage:2,prop:'none'}),s3:charC({stage:3}),s4:charC({stage:4}),
- t1:charC({c:['#8DE8C9','#21B98F'],prop:'glass',face:'smile'}),t2:charC({c:['#FFE08A','#F5B400'],prop:'ribbon',face:'smile'}),t3:charC({c:['#A9C0FF','#4E7CFF'],prop:'tie',face:'smile'}),t4:charC({c:['#CDB8FF','#8C6BF0'],prop:'pencil',face:'smile'})};
+ t1:charC({c:['#8DE8C9','#21B98F'],prop:'glass',face:'smile'}),t2:charC({c:['#FFE08A','#F5B400'],prop:'ribbon',face:'smile'}),t3:charC({c:['#A9C0FF','#4E7CFF'],prop:'tie',face:'smile'}),t4:charC({c:['#CDB8FF','#8C6BF0'],prop:'pencil',face:'smile'}),t5:charC({c:['#FFC9A8','#FF7A3D'],prop:'none',face:'smile'})};
 $$('[data-av]').forEach(e=>e.innerHTML=AV[e.dataset.av]);
 const MON='<path d="M14 98 Q6 34 55 16 Q104 34 96 98 L82 86 L68 100 L55 86 L42 100 L28 86Z" fill="#9B8BFF" stroke="#1D2343" stroke-width="5" stroke-linejoin="round"/><path d="M36 30 L28 10 L46 24 M74 30 L82 10 L64 24" fill="#9B8BFF" stroke="#1D2343" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="52" r="9" fill="#fff" stroke="#1D2343" stroke-width="4"/><circle cx="70" cy="52" r="9" fill="#fff" stroke="#1D2343" stroke-width="4"/><circle cx="42" cy="54" r="4" fill="#1D2343"/><circle cx="68" cy="54" r="4" fill="#1D2343"/><path d="M38 74 Q55 64 72 74" stroke="#1D2343" stroke-width="5" fill="none" stroke-linecap="round"/>';
 $$('[data-mon]').forEach(e=>e.innerHTML=MON);
@@ -923,7 +923,7 @@ $('#startBtn').addEventListener('click',e=>{e.stopPropagation();audio();if(AC&&A
 $$('[data-i]').forEach(e=>e.addEventListener('click',ev=>ev.stopPropagation()));
 
 /* 말랑이 가이드 + 발표자 대본 */
-const BEATS=[[], [], [["", ".t1", ["회사가 채용 공고에서", "가장 많이 찾는 스킬, 알려 줄게."]], ["s", ".opt@2", ["정답은 엑셀!"]], ["s", "", ["3년 연속 1위래.", "2위는 포토샵이었어."]]], [["", ".t1", ["공기업 사무직 채용 138곳이", "어떤 자격증을 인정하는지 볼게."]], ["s", "", ["컴활은 83곳!", "10곳 중 6곳이 점수를 줘."]], ["s", "", ["사무자동화산업기사는 57곳!", "B코스에서 따는 바로 그 자격증이야."]]], [["", ".nest", ["컴활 2급은 엑셀, 1급은 액세스까지.", "사무자동화산업기사는", "여기에 한글이랑 PPT까지 들어가."]], ["s", "", ["나라가 매긴 값도 달라.", "컴활 2급 6학점, 1급 14학점,", "산업기사는 16학점이야!"]], ["s", "", ["게다가 산업기사 실기 안에", "컴활 범위가 들어 있어.", "컴활도 같이 챙기는 거지!"]]], [["", ".qc", ["B코스 메인 퀘스트는 딱 하나,", "사무자동화산업기사야.", "수업 듣고 평가로 따는 과정평가형이고,", "1학년 겨울방학부터 준비해.", "합격하면 학점은행 16학점도 받아."]], ["s", "", ["그러니까 B코스는", "컴퓨터 배우는 반이 아니라,"]], ["s", "", ["취업 기본기를 자격증으로 만드는 반이야!"]], ["s", "", ["한글, PPT, 엑셀, 액세스로", "문서랑 표를 다루는 능력이지."]]], [["", ".num", ["놀라지 마.", "B코스 자격증 과정, 벌써 절반 했어!"]], ["", "#dom", ["필수 능력단위 10개 중 5개를", "1학년 수업으로 이미 끝냈거든."]], ["", ".nxt", ["남은 5개는 2학년 정규 수업이랑", "방과후에서 채우면 돼."]]], [["", ".t1", ["이제 자격증 로드맵!", "분기마다 배지 하나씩,", "준비는 겹쳐서 같이 해."]], ["s", "", ["1분기, 겨울방학이 길잖아.", "컴활 2급이랑 전산회계 2급,", "한 번에 두 개!"]], ["s", "", ["2분기엔 전산회계 1급이랑", "틴매경까지!"]], ["s", "", ["3분기는 ITQ 마스터!"]], ["s", "", ["4분기는 한국사 심화!"]], ["s", "", ["드디어 메인 퀘스트!", "사무자동화산업기사 최종 평가야."]], ["s", "", ["마지막은 전산세무 2급.", "배지 8개, 완성!"]]], [["", ".t1", ["클리어 조건은 생각보다 단순해."]], ["s", "", ["먼저 입장 조건!", "출석 75% 이상,", "그리고 내부평가 통과.", "내부평가는 학교 수업 안에서 봐."]], ["s", "", ["외부평가는 지필 40, 실무 60.", "한글, PPT, 엑셀, 액세스야."]], ["s", "", ["내부랑 외부, 평균 80점이면 합격!", "내부평가가 90점이면,", "외부평가 70점만 받으면 돼."]]], [["", ".t1", ["B코스는 혼자 키우지 않아."]], ["s", "", ["상업 선생님 두 분,"]], ["s", "", []], ["s", "", ["정보 선생님 두 분이"]], ["s", "", []], ["s", "", ["수업, 방과후, 동아리, 사업 활동까지", "1:1로 챙겨 주셔."]]], [["", ".t1", ["B코스에만 있는 보급품 8개,", "하나씩 열어 볼게."]], ["", ".box@0", ["전용 실습실!", "자습실까지 따로 있어."]], ["", ".box@1", ["캠프는 1년에 두 번,", "학기마다 한 번씩."]], ["", ".box@2", ["자격증을 따면", "응시료를 돌려받고,"]], ["", ".box@3", ["출석률 90% 넘으면", "방과후비도 돌려받아."]], ["", ".box@4", ["매일 아침 등교하면", "NCS 한 세트."]], ["", ".box@5", ["막히는 문제는", "AI 학습 지원으로 바로 풀고,"]], ["", ".box@6", ["여러 사업으로", "대외 활동 기회도 많아."]], ["", ".box@7", ["전담 선생님 4명이", "1:1로 챙겨 줘."]], ["", "", ["학교가 적극적으로 지원해 줘.", "우리는 출석이랑 연습만 하면 돼!"]]], [["", ".strip", ["솔직하게 말할게.", "A랑 B, 수업은 과목 두 개만 달라."]], ["s", "", ["B는 조금 더 해.", "학기마다 방과후 1과목,", "출석이랑 내부평가, 최종 평가까지."]], ["s", "", ["대신 더 받아!", "산업기사 자격이랑 16학점,", "선생님 4명, 보급품 8개."]], ["s", "", ["조금 더 하고, 더 받는 거지!"]]], [["", ".t1", ["걱정되는 거,", "내가 하나씩 물리칠게!"]], ["s", ".qa@0", ["자격증 하나도 없어도 괜찮아.", "겨울방학부터 순서를 짜 뒀어."]], ["s", ".qa@1", ["학원은 안 다녀도 돼.", "2학년 수업이랑 방과후에서 따."]], ["s", ".qa@2", ["금융마스터반도 같이 갈 수 있어.", "방과후가 겹치면 과제로 대신해."]], ["s", ".qa@3", ["한 번에 못 붙어도 괜찮아.", "3학년에 다시 도전할 수 있어!"]]], [["", ".t1", ["B코스는 이런 친구를 찾고 있어."]], ["s", "", ["공부할 사람!"]], ["s", "", ["열심히 할 사람!"]], ["s", "", ["그리고 의지가 있는 사람!"]], ["s", "", ["잘하는 사람 말고,", "1년 버틸 마음이면 충분해!"]]], [["", ".endcard", ["2학년이 끝나면,", "이렇게 자라 있을 거야."]], ["", ".good", ["산업기사 자격에 16학점,", "분기마다 배지 하나씩, 모두 8개.", "응시료랑 방과후비는 돌려받고,", "선생님 4명이 끝까지 함께해."]], ["", ".go", ["잠시 후 희망 조사서에서", "B코스에 체크해 줘.", "같이 키우자!"]]]];
+const BEATS=[[], [], [["", ".t1", ["회사가 채용 공고에서", "가장 많이 찾는 스킬, 알려 줄게."]], ["s", ".opt@2", ["정답은 엑셀!"]], ["s", "", ["3년 연속 1위래.", "2위는 포토샵이었어."]]], [["", ".t1", ["공기업 사무직 채용 138곳이", "어떤 자격증을 인정하는지 볼게."]], ["s", "", ["컴활은 83곳!", "10곳 중 6곳이 점수를 줘."]], ["s", "", ["사무자동화산업기사는 57곳!", "B코스에서 따는 바로 그 자격증이야."]]], [["", ".nest", ["컴활 2급은 엑셀, 1급은 액세스까지.", "사무자동화산업기사는", "여기에 한글이랑 PPT까지 들어가."]], ["s", "", ["나라가 매긴 값도 달라.", "컴활 2급 6학점, 1급 14학점,", "산업기사는 16학점이야!"]], ["s", "", ["게다가 산업기사 실기 안에", "컴활 범위가 들어 있어.", "컴활도 같이 챙기는 거지!"]]], [["", ".qc", ["B코스 메인 퀘스트는 딱 하나,", "사무자동화산업기사야.", "수업 듣고 평가로 따는 과정평가형이고,", "1학년 겨울방학부터 준비해.", "합격하면 학점은행 16학점도 받아."]], ["s", "", ["그러니까 B코스는", "컴퓨터 배우는 반이 아니라,"]], ["s", "", ["취업 기본기를 자격증으로 만드는 반이야!"]], ["s", "", ["한글, PPT, 엑셀, 액세스로", "문서랑 표를 다루는 능력이지."]]], [["", ".num", ["놀라지 마.", "B코스 자격증 과정, 벌써 절반 했어!"]], ["", "#dom", ["필수 능력단위 10개 중 5개를", "1학년 수업으로 이미 끝냈거든."]], ["", ".nxt", ["남은 5개는 2학년 정규 수업이랑", "방과후에서 채우면 돼."]]], [["", ".t1", ["이제 자격증 로드맵!", "분기마다 배지 하나씩,", "준비는 겹쳐서 같이 해."]], ["s", "", ["1분기, 겨울방학이 길잖아.", "컴활 2급이랑 전산회계 2급,", "한 번에 두 개!"]], ["s", "", ["2분기엔 전산회계 1급이랑", "틴매경까지!"]], ["s", "", ["3분기는 ITQ 마스터!"]], ["s", "", ["4분기는 한국사 심화!"]], ["s", "", ["드디어 메인 퀘스트!", "사무자동화산업기사 최종 평가야."]], ["s", "", ["마지막은 전산세무 2급.", "배지 8개, 완성!"]]], [["", ".t1", ["클리어 조건은 생각보다 단순해."]], ["s", "", ["먼저 입장 조건!", "출석 75% 이상,", "그리고 내부평가 통과.", "내부평가는 학교 수업 안에서 봐."]], ["s", "", ["외부평가는 지필 40, 실무 60.", "한글, PPT, 엑셀, 액세스야."]], ["s", "", ["내부랑 외부, 평균 80점이면 합격!", "내부평가가 90점이면,", "외부평가 70점만 받으면 돼."]]], [["", ".t1", ["B코스는 혼자 키우지 않아.", "선생님 다섯 분이 함께해."]], ["s", "", ["상업 선생님 두 분,"]], ["s", "", ["정보 선생님 두 분,"]], ["s", "", ["그리고 사회 선생님!", "경제랑 틴매경을 맡아 주셔."]], ["s", "", ["수업, 방과후, 동아리, 사업 활동까지", "1:1로 챙겨 주셔."]]], [["", ".t1", ["B코스에만 있는 보급품 8개,", "하나씩 열어 볼게."]], ["", ".box@0", ["전용 실습실!", "자습실까지 따로 있어."]], ["", ".box@1", ["캠프는 1년에 두 번,", "학기마다 한 번씩."]], ["", ".box@2", ["자격증을 따면", "응시료를 돌려받고,"]], ["", ".box@3", ["출석률 90% 넘으면", "방과후비도 돌려받아."]], ["", ".box@4", ["매일 아침 등교하면", "NCS 한 세트."]], ["", ".box@5", ["막히는 문제는", "AI 학습 지원으로 바로 풀고,"]], ["", ".box@6", ["여러 사업으로", "대외 활동 기회도 많아."]], ["", ".box@7", ["전담 선생님 5명이", "1:1로 챙겨 줘."]], ["", "", ["학교가 적극적으로 지원해 줘.", "우리는 출석이랑 연습만 하면 돼!"]]], [["", ".strip", ["솔직하게 말할게.", "A랑 B, 수업은 과목 두 개만 달라."]], ["s", "", ["B는 조금 더 해.", "학기마다 방과후 1과목,", "출석이랑 내부평가, 최종 평가까지."]], ["s", "", ["대신 더 받아!", "산업기사 자격이랑 16학점,", "선생님 5명, 보급품 8개."]], ["s", "", ["조금 더 하고, 더 받는 거지!"]]], [["", ".t1", ["걱정되는 거,", "내가 하나씩 물리칠게!"]], ["s", ".qa@0", ["자격증 하나도 없어도 괜찮아.", "겨울방학부터 순서를 짜 뒀어."]], ["s", ".qa@1", ["학원은 안 다녀도 돼.", "2학년 수업이랑 방과후에서 따."]], ["s", ".qa@2", ["금융마스터반도 같이 갈 수 있어.", "방과후가 겹치면 과제로 대신해."]], ["s", ".qa@3", ["한 번에 못 붙어도 괜찮아.", "3학년에 다시 도전할 수 있어!"]]], [["", ".t1", ["B코스는 이런 친구를 찾고 있어."]], ["s", "", ["공부할 사람!"]], ["s", "", ["열심히 할 사람!"]], ["s", "", ["그리고 의지가 있는 사람!"]], ["s", "", ["잘하는 사람 말고,", "1년 버틸 마음이면 충분해!"]]], [["", ".endcard", ["2학년이 끝나면,", "이렇게 자라 있을 거야."]], ["", ".good", ["산업기사 자격에 16학점,", "분기마다 배지 하나씩, 모두 8개.", "응시료랑 방과후비는 돌려받고,", "선생님 5명이 끝까지 함께해."]], ["", ".go", ["잠시 후 희망 조사서에서", "B코스에 체크해 줘.", "같이 키우자!"]]]];
 const SCR=[
  {g:["안녕! 나는 말랑이야.", "오늘은 내가 B코스를 소개할게!"],st:[],s:['START를 누르면 20초 오프닝이 자동 재생됩니다.','시작 전에 소리(M)·목소리(V)·전체 화면(F) 확인']},
  {g:[],st:[],s:['오프닝 재생 중 · 끝나면 자동으로 다음 장','→ 누르면 건너뛰기']},
@@ -934,12 +934,12 @@ const SCR=[
  {g:["놀라지 마!", "필수 능력단위 10개 중 5개,", "1학년 수업으로 이미 끝냈어.", "남은 5개는 2학년 수업이랑 방과후에서!"],st:[],s:['필수 능력단위 10개 중 5개는 1학년 수업으로 이미 완료','남은 5개는 2학년 정규 수업 · 방과후에서']},
  {g:["분기마다 배지 하나씩!", "준비는 겹쳐서 같이 해.", "같이 모아 보자!"],st:[["1분기! 겨울방학이 길잖아.", "컴활 2급이랑 전산회계 2급,", "한 번에 두 개!"], ["2분기엔 전산회계 1급이랑", "틴매경까지!"], ["3분기는 ITQ 마스터!"], ["4분기는 한국사 심화!"], ["드디어 메인 퀘스트!", "사무자동화산업기사 최종 평가야."], ["마지막은 전산세무 2급!", "배지 8개, 완성!"]],s:['→ 한 번 누를 때마다 한 분기씩 진행','1분기: 컴활 2급(상시) + 전산회계 2급(1월 말)','2분기: 전산회계 1급(6월) + 틴매경(5월) · 3분기: ITQ(8월) · 4분기: 한국사(10월)','2028 1분기: 사무자동화(2~3월) · 2분기: 전산세무 2급(4월)','시험 달은 2027 공고 전 예상치']},
  {g:["클리어 조건, 생각보다 단순해!"],st:[["먼저 입장 조건!", "출석 75% 이상,", "그리고 내부평가 통과.", "내부평가는 학교 수업 안에서 봐."], ["외부평가는 지필 40, 실무 60.", "한글, PPT, 엑셀, 액세스야."], ["내부랑 외부, 평균 80점이면 합격!", "내부평가가 90점이면,", "외부평가 70점만 받으면 돼!"]],s:['입장 조건: 출석 75% 이상 + 능력단위별 내부평가 통과','외부평가: 지필 40 · 실무 60 (한글·PPT·엑셀·액세스)','내부 50% + 외부 50% 평균 80점 이상 합격','내부 90점(→45)이면 외부 70점(→35)으로 합격','첫 도전은 2학년 마친 2~3월, 3학년에 재도전 가능']},
- {g:["B코스는 혼자 키우지 않아!"],st:[["상업 선생님,"], ["두 분!"], ["정보 선생님,"], ["두 분!"], ["수업, 방과후, 동아리, 사업 활동까지", "1:1로 챙겨 주셔."]],s:['상업 선생님 2 · 정보 선생님 2, 1:1 밀착 관리','정규 수업 · 방과후 · 동아리* · 사업 활동','*동아리는 산업기사 전문 동아리 학생에 한함']},
+ {g:["B코스는 혼자 키우지 않아!"],st:[["상업 선생님 두 분,"], ["정보 선생님 두 분,"], ["사회 선생님은 경제·틴매경"], ["수업, 방과후, 동아리, 사업 활동까지", "1:1로 챙겨 주셔."]],s:['상업 선생님 2 · 정보 선생님 2 · 사회 선생님 1(경제 · 틴매경), 1:1 밀착 관리','정규 수업 · 방과후 · 동아리* · 사업 활동','*동아리는 산업기사 전문 동아리 학생에 한함']},
  {g:["B코스에만 있는 보급품 8개!", "전용 실습실, 캠프 연 2회,", "응시료랑 방과후비 페이백,", "매일 아침 NCS, AI 학습 지원,", "대외 활동, 1:1 밀착 관리!", "학교가 적극적으로 지원해 줘.", "우리는 출석이랑 연습만!"],st:[],s:['전용 실습실 · 캠프 연 2회 · 응시료 페이백 · 방과후비 페이백(출석 90% 이상)','매일 아침 NCS · AI 학습 지원 · 대외 활동 · 1:1 밀착 관리','학교는 적극 지원, 학생은 출석과 연습']},
- {g:["솔직하게 말할게.", "A랑 B, 수업은 과목 두 개만 달라."],st:[["B는 조금 더 해.", "학기마다 방과후 1과목,", "출석이랑 내부평가, 최종 평가까지."], ["대신 더 받아!", "산업기사 자격이랑 16학점,", "선생님 4명, 보급품 8개!"], ["조금 더 하고, 더 받는 거지!"]],s:['수업은 과목 두 개만 다름 (A: 기업과 경영·기업 자원 통합 관리 / B: 컴퓨터 네트워크·정보 처리와 관리)','B가 더 하는 것: 방과후 학기마다 1과목(총무보안관리·SQL작성 40시간), 출석·내부평가, 최종 평가','B가 더 받는 것: 자격 + 16학점 · 선생님 4명 · 보급품 8개']},
+ {g:["솔직하게 말할게.", "A랑 B, 수업은 과목 두 개만 달라."],st:[["B는 조금 더 해.", "학기마다 방과후 1과목,", "출석이랑 내부평가, 최종 평가까지."], ["대신 더 받아!", "산업기사 자격이랑 16학점,", "선생님 5명, 보급품 8개!"], ["조금 더 하고, 더 받는 거지!"]],s:['수업은 과목 두 개만 다름 (A: 기업과 경영·기업 자원 통합 관리 / B: 컴퓨터 네트워크·정보 처리와 관리)','B가 더 하는 것: 방과후 학기마다 1과목(총무보안관리·SQL작성 40시간), 출석·내부평가, 최종 평가','B가 더 받는 것: 자격 + 16학점 · 선생님 5명 · 보급품 8개']},
  {g:["걱정되는 거 있지?", "내가 하나씩 물리칠게!"],st:[["자격증 하나도 없어도 괜찮아.", "겨울방학부터 순서를 짜 뒀어."], ["학원? 안 다녀도 돼.", "2학년 수업이랑 방과후에서 따!"], ["금융마스터반도 같이 갈 수 있어.", "방과후가 겹치면 과제로 대신해."], ["한 번에 못 붙어도 괜찮아.", "3학년에 다시 도전할 수 있어!"]],s:['→ 누를 때마다 걱정 하나씩 격파','자격증 없음 → 겨울방학부터 순서를 짜 둠','학원 → 수업·방과후에서 취득','금융마스터반 → 같이 가능, 겹치면 과제로 대체','한 번에 못 붙으면 → 3학년 재도전']},
  {g:["이런 친구를 찾고 있어!"],st:[["공부할 사람!"], ["열심히 할 사람!"], ["그리고 의지가 있는 사람!"], ["잘하는 사람 말고,", "1년 버틸 마음이면 충분해!"]],s:['공부할 사람 · 열심히 할 사람 · 의지가 있는 사람','잘하는 사람이 아니라 1년을 버틸 마음이 있는 사람']},
- {g:["2학년 끝, 이렇게 자라 있을 거야!", "산업기사에 배지 8개,", "선생님 4명이 끝까지 함께해.", "잠시 후 희망 조사서에서,", "B코스에 체크해 줘!", "같이 키우자!"],st:[],s:['설명회 끝나면 바로 희망 조사서 작성','B코스에 체크 · 같이 하자']}];
+ {g:["2학년 끝, 이렇게 자라 있을 거야!", "산업기사에 배지 8개,", "선생님 5명이 끝까지 함께해.", "잠시 후 희망 조사서에서,", "B코스에 체크해 줘!", "같이 키우자!"],st:[],s:['설명회 끝나면 바로 희망 조사서 작성','B코스에 체크 · 같이 하자']}];
 let vox=false,tipT=0;
 function setVox(v){vox=v;try{localStorage.setItem('bc-vox',v?'1':'0')}catch(e){}if(!v&&window.speechSynthesis)speechSynthesis.cancel();if(v)guide()}
 function koVoice(){if(!window.speechSynthesis)return null;const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));return v.find(x=>/SunHi.*Natural|Natural.*SunHi/i.test(x.name))||v.find(x=>/Natural/i.test(x.name))||v.find(x=>/google/i.test(x.name))||v.find(x=>/heami|sunhi|yuna/i.test(x.name))||v[0]||null}
@@ -963,7 +963,7 @@ function guide(){stopTalk();stopRun();const c=SCR[i];if(!c)return;if(i>=2){runFr
 function guideStep(k){}
 
 /* 무대 위 말랑이: 자동 진행 엔진 */
-let runId=0,paused=false,auto=true,curLines=[],actorXY=null;
+let runId=0,paused=false,auto=false,curLines=[],actorXY=null;
 const SR=()=>{const S=stage.getBoundingClientRect();return {S,sc:S.width/W}};
 function rectOf(e){const {S,sc}=SR();let r=e.getBoundingClientRect();if(e.matches('.t1,.lead,.t2,.nxt')){const g=document.createRange();g.selectNodeContents(e);r=g.getBoundingClientRect()}
   return {x:(r.left-S.left)/sc,y:(r.top-S.top)/sc,w:r.width/sc,h:r.height/sc}}
@@ -1015,7 +1015,7 @@ async function runFrom(n,delay){stopRun();const id=runId,el=slides[i],bs=BEATS[i
   if(cam.s!==1){camReset(el);if(!(await wait(1000,id)))return}
   if(auto&&i<slides.length-1){if(!(await wait(900,id)))return;fwd=true;go(i+1)}}
 function setPause(p){paused=p;try{p?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}astShow()}
-function astShow(){const a=$('#ast');a.textContent=paused?'❚❚ 일시정지 · 스페이스로 다시 재생':auto?'▶ 자동 재생':'수동 진행 · A로 자동 재생';a.classList.toggle('on',i>=2&&(paused||!auto));clearTimeout(astShow.t);if(!paused&&auto){a.classList.add('on');astShow.t=setTimeout(()=>a.classList.remove('on'),1200)}}
+function astShow(){const a=$('#ast');a.textContent=paused?'❚❚ 일시정지 · 스페이스로 다시 재생':auto?'▶ 자동 넘김 켜짐':'■ 장 끝에서 대기 · → 로 다음 장';clearTimeout(astShow.t);a.classList.toggle('on',i>=2);if(!paused)astShow.t=setTimeout(()=>a.classList.remove('on'),1500)}
 /* 장 전환 배너 */
 let banOn=false,lastCh='';
 function banner(prevEl,el){banOn=false;const c=el.dataset.ch||'',p=prevEl&&prevEl.dataset.ch||'',b=$('#ban');b.classList.remove('go','big');
