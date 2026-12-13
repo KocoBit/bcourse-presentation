@@ -431,6 +431,26 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 @keyframes talk{from{transform:translateY(2px) scaleY(.94)}to{transform:translateY(-3px) scaleY(1.05)}}
 #tip.st{right:auto;left:1150px;top:250px;transform-origin:0 50%}
 #tip.st:after{right:auto;left:-17px;transform:rotate(-135deg)}
+
+/* 무대 위 말랑이 + 스포트라이트 */
+#spot{position:absolute;left:0;top:0;width:10px;height:10px;border:6px solid var(--yl);border-radius:26px;box-shadow:0 0 0 4000px rgba(255,248,238,.62),0 0 0 12px rgba(255,201,60,.28),0 0 48px rgba(255,201,60,.7);z-index:24;pointer-events:none;opacity:0;transition:left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1),height .5s cubic-bezier(.4,0,.2,1),opacity .35s}
+#spot.on{opacity:1}
+#actor{position:absolute;left:0;top:0;width:176px;height:212px;z-index:26;pointer-events:none;transform:translate(2100px,700px);transition:transform .6s cubic-bezier(.45,0,.2,1),opacity .3s;opacity:0}
+#actor.on{opacity:1}
+#actor .body{width:176px;height:212px;filter:drop-shadow(0 10px 0 rgba(29,35,67,.18))}
+#actor .body svg{width:100%;height:100%;overflow:visible}
+#actor.hop .body{animation:hop .6s cubic-bezier(.3,0,.3,1)}
+@keyframes hop{0%{transform:none}20%{transform:translateY(8px) scale(1.08,.9)}55%{transform:translateY(-70px) scale(.94,1.08)}85%{transform:translateY(4px) scale(1.06,.94)}100%{transform:none}}
+#actor.talk .body{animation:atalk .34s ease-in-out infinite alternate}
+@keyframes atalk{from{transform:translateY(3px) scale(1.03,.96)}to{transform:translateY(-6px) scale(.98,1.04)}}
+#actor.idle .body{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-6px) scale(1.02,.98)}}
+#abub{position:absolute;left:0;bottom:calc(100% + 18px);max-width:600px;width:max-content;padding:16px 28px;border-radius:28px;background:#fff;border:5px solid var(--ink);font-size:32px;font-weight:800;line-height:1.32;color:var(--ink);opacity:0;transform:translateY(10px) scale(.92);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);box-shadow:0 8px 0 rgba(29,35,67,.15);word-break:keep-all}
+#abub.on{opacity:1;transform:none}
+#abub:after{content:'';position:absolute;left:var(--tl,50%);bottom:-17px;width:26px;height:26px;margin-left:-13px;background:#fff;border:5px solid var(--ink);border-left:0;border-top:0;transform:rotate(45deg)}
+#abub.side:after{display:none}
+#ast{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;gap:8px;z-index:22;opacity:0;transition:opacity .3s;pointer-events:none}
+#ast.on{opacity:1}
 /* 장 전환 배너 */
 #ban{position:absolute;left:0;right:0;top:440px;height:200px;z-index:30;pointer-events:none;display:none}
 #ban.go{display:block}
@@ -459,7 +479,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
   <div class="logo" style="position:relative"><span>B</span>코스<small>키우기</small></div>
   <div class="tag" style="position:relative">금융정보과 2학년 · 1년 육성 시뮬레이션</div>
   <button id="startBtn" data-i style="position:relative">▶ START</button>
-  <div class="keys">→ 키 하나로 끝까지 진행 · ← 이전 · F 전체 화면 · M 소리 <span id="snd">켜짐</span> · V 말랑이 목소리 <span id="vox">켜짐</span> · P 발표자 화면</div>
+  <div class="keys">→ 키 하나로 끝까지 진행 · ← 이전 · F 전체 화면 · M 소리 <span id="snd">켜짐</span> · 스페이스 일시정지 · A 자동/수동 · V 목소리 <span id="vox">켜짐</span> · P 발표자 화면</div>
 </section>
 
 <section class="slide" id="s-op" data-type="op">
@@ -699,6 +719,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
   </div>
 </section>
 
+<div id="spot"></div><div id="actor"><div id="abub"><span id="abT"></span></div><div class="body"></div></div><div id="ast"></div>
 <div id="tip"><span id="tipT"></span><i class="cur"></i></div><div id="ban"><div class="bd3"></div><div class="bd2"></div><div class="tx"><small id="banS"></small><b id="banB"></b></div></div>
 <div id="hud"><div id="chap"><b>●</b><span id="chapT"></span></div><div id="me"><div class="mini" id="mini" data-av="s0"></div><div class="lv" id="lvT">LV 1</div><div class="xp"><i id="xp"></i></div></div></div>
 <div id="pg"></div>
@@ -776,7 +797,7 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transfor
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function clearT(){timers.forEach(clearTimeout);timers=[]}
 function countUp(el){const to=+el.dataset.count;if(RM){el.textContent=to;return}const t0=performance.now(),d=1200;(function f(n){const p=Math.min(1,Math.max(0,(n-t0)/d)),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
-function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();const prevSl=slides[i];if(n!==i+1)fwd=false;i=n;slides.forEach((el,k)=>el.classList.toggle('on',k===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();const prevSl=slides[i];if(n===i+1&&prevSl.dataset.type==='op')fwd=true;if(n!==i+1)fwd=false;i=n;slides.forEach((el,k)=>el.classList.toggle('on',k===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
   const el=slides[i],hide=i<2;$('#hud').style.opacity=hide?0:1;$('#pg').style.display=hide?'none':'';
   $('#pg').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
   {const f=i/(slides.length-1),k=i===slides.length-1?4:f<.25?1:f<.5?2:3,m=$('#mini');if(m.dataset.av!=='s'+k){m.dataset.av='s'+k;m.innerHTML=AV['s'+k]}}$('#chapT').textContent=el.dataset.ch||'';$('#lvT').textContent=i===slides.length-1?'MAX':'LV '+Math.max(1,i-1);$('#xp').style.width=Math.max(0,Math.min(100,(i-1)/(slides.length-2)*100))+'%';
@@ -886,13 +907,14 @@ function step(){const el=slides[i],b=$$('.b',el).find(x=>!x.classList.contains('
   if(b.classList.contains('ans'))later(150,()=>{kickq()})
   return true}
 const kickq=()=>{tone(160,.18,{to:60,v:.35});tone(1200,.12,{type:'square',v:.06,at:.12})};
-const next=()=>{audio();if(slides[i].dataset.type==='op'){fwd=true;go(i+1);return}if(!step()){fwd=true;go(i+1)}else pres()},prev=()=>go(i-1);
+const next=()=>{audio();if(paused)setPause(false);if(slides[i].dataset.type==='op'){fwd=true;go(i+1);return}stopRun();if(!step()){fwd=true;go(i+1)}else{pres();if(i>=2)runFrom($$('.b.in',slides[i]).length,500)}},prev=()=>{if(paused)setPause(false);go(i-1)};
 $('#startBtn').addEventListener('click',e=>{e.stopPropagation();audio();if(AC&&AC.state==='suspended')AC.resume();go(1)});
 $$('[data-i]').forEach(e=>e.addEventListener('click',ev=>ev.stopPropagation()));
 
 /* 말랑이 가이드 + 발표자 대본 */
+const BEATS=[[], [], [["", ".t1", ["회사가 채용 공고에서", "가장 많이 찾는 스킬, 알려 줄게."]], ["s", ".opt@2", ["정답은 엑셀!"]], ["s", "", ["3년 연속 1위래.", "2위는 포토샵이었어."]]], [["", ".t1", ["공기업 사무직 채용 138곳이", "어떤 자격증을 인정하는지 볼게."]], ["s", "", ["컴활은 83곳!", "10곳 중 6곳이 점수를 줘."]], ["s", "", ["사무자동화산업기사는 57곳!", "B코스에서 따는 바로 그 자격증이야."]]], [["", ".nest", ["컴활 2급은 엑셀, 1급은 액세스까지.", "사무자동화산업기사는", "여기에 한글이랑 PPT까지 들어가."]], ["s", "", ["나라가 매긴 값도 달라.", "컴활 2급 6학점, 1급 14학점,", "산업기사는 16학점이야!"]], ["s", "", ["게다가 산업기사 실기 안에", "컴활 범위가 들어 있어.", "컴활도 같이 챙기는 거지!"]]], [["", ".qc", ["B코스 메인 퀘스트는 딱 하나,", "사무자동화산업기사야.", "수업 듣고 평가로 따는 과정평가형이고,", "1학년 겨울방학부터 준비해.", "합격하면 학점은행 16학점도 받아."]], ["s", "", ["그러니까 B코스는", "컴퓨터 배우는 반이 아니라,"]], ["s", "", ["취업 기본기를 자격증으로 만드는 반이야!"]], ["s", "", ["한글, PPT, 엑셀, 액세스로", "문서랑 표를 다루는 능력이지."]]], [["", ".num", ["놀라지 마.", "B코스 자격증 과정, 벌써 절반 했어!"]], ["", "#dom", ["필수 능력단위 10개 중 5개를", "1학년 수업으로 이미 끝냈거든."]], ["", ".nxt", ["남은 5개는 2학년 정규 수업이랑", "방과후에서 채우면 돼."]]], [["", ".t1", ["이제 자격증 로드맵!", "분기마다 배지 하나씩,", "준비는 겹쳐서 같이 해."]], ["s", "", ["1분기, 겨울방학이 길잖아.", "컴활 2급이랑 전산회계 2급,", "한 번에 두 개!"]], ["s", "", ["2분기엔 전산회계 1급이랑", "틴매경까지!"]], ["s", "", ["3분기는 ITQ 마스터!"]], ["s", "", ["4분기는 한국사 심화!"]], ["s", "", ["드디어 메인 퀘스트!", "사무자동화산업기사 최종 평가야."]], ["s", "", ["마지막은 전산세무 2급.", "배지 8개, 완성!"]]], [["", ".t1", ["클리어 조건은 생각보다 단순해."]], ["s", "", ["먼저 입장 조건!", "출석 75% 이상,", "그리고 내부평가 통과.", "내부평가는 학교 수업 안에서 봐."]], ["s", "", ["외부평가는 지필 40, 실무 60.", "한글, PPT, 엑셀, 액세스야."]], ["s", "", ["내부랑 외부, 평균 80점이면 합격!", "내부평가가 90점이면,", "외부평가 70점만 받으면 돼."]]], [["", ".t1", ["B코스는 혼자 키우지 않아."]], ["s", "", ["상업 선생님 두 분,"]], ["s", "", []], ["s", "", ["정보 선생님 두 분이"]], ["s", "", []], ["s", "", ["수업, 방과후, 동아리, 사업 활동까지", "1:1로 챙겨 주셔."]]], [["", ".t1", ["B코스에만 있는 보급품 8개,", "하나씩 열어 볼게."]], ["", ".box@0", ["전용 실습실!", "자습실까지 따로 있어."]], ["", ".box@1", ["캠프는 1년에 두 번,", "학기마다 한 번씩."]], ["", ".box@2", ["자격증을 따면", "응시료를 돌려받고,"]], ["", ".box@3", ["출석률 90% 넘으면", "방과후비도 돌려받아."]], ["", ".box@4", ["매일 아침 등교하면", "NCS 한 세트."]], ["", ".box@5", ["막히는 문제는", "AI 학습 지원으로 바로 풀고,"]], ["", ".box@6", ["여러 사업으로", "대외 활동 기회도 많아."]], ["", ".box@7", ["전담 선생님 4명이", "1:1로 챙겨 줘."]], ["", "", ["돈과 시간은 학교가 대 줘.", "우리는 출석이랑 연습만 하면 돼!"]]], [["", ".strip", ["솔직하게 말할게.", "A랑 B, 수업은 과목 두 개만 달라."]], ["s", "", ["B는 조금 더 해.", "학기마다 방과후 1과목,", "출석이랑 내부평가, 최종 평가까지."]], ["s", "", ["대신 더 받아!", "산업기사 자격이랑 16학점,", "선생님 4명, 보급품 8개."]], ["s", "", ["조금 더 하고, 더 받는 거지!"]]], [["", ".t1", ["걱정되는 거,", "내가 하나씩 물리칠게!"]], ["s", ".qa@0", ["자격증 하나도 없어도 괜찮아.", "겨울방학부터 순서를 짜 뒀어."]], ["s", ".qa@1", ["학원은 안 다녀도 돼.", "2학년 수업이랑 방과후에서 따."]], ["s", ".qa@2", ["금융마스터반도 같이 갈 수 있어.", "방과후가 겹치면 과제로 대신해."]], ["s", ".qa@3", ["한 번에 못 붙어도 괜찮아.", "3학년에 다시 도전할 수 있어!"]]], [["", ".t1", ["B코스는 이런 친구를 찾고 있어."]], ["s", "", ["공부할 사람!"]], ["s", "", ["열심히 할 사람!"]], ["s", "", ["그리고 의지가 있는 사람!"]], ["s", "", ["잘하는 사람 말고,", "1년 버틸 마음이면 충분해!"]]], [["", ".endcard", ["2학년이 끝나면,", "이렇게 자라 있을 거야."]], ["", ".good", ["산업기사 자격에 16학점,", "분기마다 배지 하나씩, 모두 8개.", "응시료랑 방과후비는 돌려받고,", "선생님 4명이 끝까지 함께해."]], ["", ".go", ["잠시 후 희망 조사서에서", "B코스에 체크해 줘.", "같이 키우자!"]]]];
 const SCR=[
- {g:["안녕! 나는 말랑이야.", "오늘 B코스, 같이 키워 볼래?"],st:[],s:['START를 누르면 20초 오프닝이 자동 재생됩니다.','시작 전에 소리(M)·목소리(V)·전체 화면(F) 확인']},
+ {g:["안녕! 나는 말랑이야.", "오늘은 내가 B코스를 소개할게!"],st:[],s:['START를 누르면 20초 오프닝이 자동 재생됩니다.','시작 전에 소리(M)·목소리(V)·전체 화면(F) 확인']},
  {g:[],st:[],s:['오프닝 재생 중 · 끝나면 자동으로 다음 장','→ 누르면 건너뛰기']},
  {g:["회사가 채용 공고에서", "제일 많이 찾는 스킬은 뭘까?", "코딩, 포토샵, 엑셀, 영어!", "손 들어 볼까?"],st:[["정답은 엑셀!"], ["3년 연속 1위래.", "2위는 포토샵이었어."]],s:['보기 4개 읽고 손 들어 보게 하기: 코딩 · 포토샵 · 엑셀 · 영어','→ 정답 공개: 엑셀. 2023~2025 3년 연속 1위','2위는 포토샵 (잡코리아 채용공고 분석, 한국경제 2026.3)']},
  {g:["공기업 사무직 채용 138곳,", "이 자격증을 얼마나 쳐줄까?"],st:[["컴활은 83곳!", "10곳 중 6곳이 점수를 줘."], ["사무자동화산업기사는 57곳!", "B코스에서 따는 바로 그 자격증이야."]],s:['공기업 사무직 채용 138곳 (2026 공고, 패스베리 집계)','컴활 83곳(60%) · 사무자동화산업기사 57곳(41%)','사무자동화산업기사 = B코스에서 따는 바로 그 자격증']},
@@ -909,11 +931,11 @@ const SCR=[
  {g:["2학년 끝, 이렇게 자라 있을 거야!", "산업기사에 배지 8개,", "선생님 4명이 끝까지 함께해.", "잠시 후 희망 조사서에서,", "B코스에 체크해 줘!", "같이 키우자!"],st:[],s:['설명회 끝나면 바로 희망 조사서 작성','B코스에 체크 · 같이 하자']}];
 let vox=true,tipT=0;try{if(localStorage.getItem('bc-vox')==='0')vox=false}catch(e){}
 function setVox(v){vox=v;try{localStorage.setItem('bc-vox',v?'1':'0')}catch(e){}$('#vox').textContent=v?'켜짐':'꺼짐';if(!v&&window.speechSynthesis)speechSynthesis.cancel();if(v)guide()}
-function koVoice(){if(!window.speechSynthesis)return null;const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));return v.find(x=>/google/i.test(x.name))||v.find(x=>/heami|sunhi|yuna|female|여/i.test(x.name))||v[0]||null}
+function koVoice(){if(!window.speechSynthesis)return null;const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));return v.find(x=>/SunHi.*Natural|Natural.*SunHi/i.test(x.name))||v.find(x=>/Natural/i.test(x.name))||v.find(x=>/google/i.test(x.name))||v.find(x=>/heami|sunhi|yuna/i.test(x.name))||v[0]||null}
 let tq=0,tipBox=null;
 function sayLine(t,done){let fin=false;const end=()=>{if(fin)return;fin=true;done()};
   if(!vox||muted||!window.speechSynthesis){setTimeout(end,900+[...t].length*95);return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=koVoice();if(v)u.voice=v;u.pitch=1.6;u.rate=1.08;u.volume=1;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=koVoice();if(v)u.voice=v;u.pitch=1.15;u.rate=1.05;u.volume=1;
   u.onend=u.onerror=end;speechSynthesis.speak(u);setTimeout(end,2500+[...t].length*200)}catch(e){setTimeout(end,900+[...t].length*95)}}
 function stopTalk(){tq++;clearInterval(tipT);if(window.speechSynthesis)speechSynthesis.cancel();$('#mini').classList.remove('talk');$('#tip').classList.remove('on');$('#tipT').textContent=''}
 function talk(lines,delay,bubble=true){stopTalk();const id=tq;lines=[].concat(lines||[]).filter(Boolean);if(!lines.length)return;let k=0;
@@ -924,10 +946,50 @@ function talk(lines,delay,bubble=true){stopTalk();const id=tq;lines=[].concat(li
   setTimeout(()=>{if(id===tq)nx()},delay)}
 function say(t){talk(t,0)}
 const OPV=[[4700,'2학년, 어떻게 키울래?'],[7300,'1학년 때 벌써 절반 했어!'],[10900,'분기마다 배지 하나씩!'],[14850,'1년 반 뒤엔 배지 8개!'],[16000,'이어하시겠습니까?']];
-function guide(){stopTalk();const c=SCR[i];if(!c)return;
+function guide(){stopTalk();stopRun();const c=SCR[i];if(!c)return;if(i>=2){runFrom(0,RM?200:(banOn?2000:1000));return}spotOff();$('#actor').classList.remove('on');actorXY=null;
   if(slides[i].dataset.type==='op'){if(!RM)OPV.forEach(([ms,t])=>later(ms,()=>talk([t],0,false)));return}
   talk(c.g,RM?0:(banOn?1000:500))}
-function guideStep(k){const c=SCR[i];if(c&&c.st&&c.st[k])talk(c.st[k],350)}
+function guideStep(k){}
+
+/* 무대 위 말랑이: 자동 진행 엔진 */
+let runId=0,paused=false,auto=true,curLines=[],actorXY=null;
+const SR=()=>{const S=stage.getBoundingClientRect();return {S,sc:S.width/W}};
+function rectOf(e){const {S,sc}=SR();let r=e.getBoundingClientRect();if(e.matches('.t1,.lead,.t2,.nxt')){const g=document.createRange();g.selectNodeContents(e);r=g.getBoundingClientRect()}
+  return {x:(r.left-S.left)/sc,y:(r.top-S.top)/sc,w:r.width/sc,h:r.height/sc}}
+function pick(el,sel){if(!sel)return null;const [q,n]=sel.split('@');return $$(q,el)[+n||0]||null}
+function spotOn(r){const p=16,sp=$('#spot');Object.assign(sp.style,{left:(r.x-p)+'px',top:(r.y-p)+'px',width:(r.w+2*p)+'px',height:(r.h+2*p)+'px'});sp.classList.add('on')}
+const spotOff=()=>$('#spot').classList.remove('on');
+function actorAv(){const k=$('#mini').dataset.av,b=$('#actor .body');if(b.dataset.av!==k){b.dataset.av=k;b.innerHTML=AV[k]}}
+function actorTo(cx,by){const a=$('#actor');actorAv();a.classList.remove('idle');a.classList.add('on');
+  const moved=!actorXY||Math.hypot(actorXY[0]-cx,actorXY[1]-by)>20;actorXY=[cx,by];a.style.transform=`translate(${cx-88}px,${by-212}px)`;
+  if(moved&&!RM){a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');boing()}}
+function placeFor(r){const R=r.x+r.w,Bt=r.y+r.h;let cx,by;
+  if(R+110+90<=1890){cx=R+110;by=Bt}else if(r.x-110-90>=30){cx=r.x-110;by=Bt}
+  else if(Bt+225<=1070){cx=Math.min(1800,r.x+r.w*.82);by=Bt+225}else{cx=Math.min(1800,R-110);by=Math.min(1068,Bt+70)}
+  return [cx,Math.max(360,Math.min(1068,by))]}
+function bubble(t){const b=$('#abub'),tt=$('#abT');if(!t){b.classList.remove('on');return}
+  tt.textContent=t;b.classList.remove('side');const [cx,by]=actorXY||[960,900];const bw=b.offsetWidth,bh=b.offsetHeight;
+  let x=Math.max(24,Math.min(1896-bw,cx-bw/2));b.style.left=(x-(cx-88))+'px';b.style.bottom='calc(100% + 18px)';b.style.top='auto';b.style.setProperty('--tl',(cx-x)+'px');
+  if(by-212-18-bh<16){b.classList.add('side');const right=cx+88+16+bw<1900;b.style.left=(right?176+16:-bw-16)+'px';b.style.bottom='auto';b.style.top='10px'}
+  b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+function wait(ms,id){return new Promise(res=>{let left=ms,last=performance.now();const tk=()=>{if(id!==runId)return res(false);const n=performance.now();if(!paused)left-=(n-last)*(window.__spd||1);last=n;if(left<=0)return res(true);setTimeout(tk,50)};setTimeout(tk,50)})}
+function speak(t,id){return new Promise(async res=>{const ok=vox&&!muted&&window.speechSynthesis;let fin=false;const end=()=>{if(!fin){fin=true;res()}};
+  if(ok){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=koVoice();if(v)u.voice=v;u.pitch=1.15;u.rate=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u);await wait(3000+[...t].length*220,id);end()}catch(e){await wait(1000+[...t].length*110,id);end()}}
+  else{await wait(1000+[...t].length*110,id);end()}})}
+function stopRun(){runId++;if(window.speechSynthesis)speechSynthesis.cancel();$('#actor').classList.remove('talk');bubble('')}
+async function runFrom(n,delay){stopRun();const id=runId,el=slides[i],bs=BEATS[i]||[];spotOff();if(!bs.length){$('#actor').classList.remove('on');actorXY=null;return}
+  let k=0;if(n>0){let c=0;for(;k<bs.length;k++){if(bs[k][0]==='s'&&++c===n)break}}
+  if(!(await wait(delay||0,id)))return;
+  for(let j=k;j<bs.length;j++){const [st,sel,lines]=bs[j];
+    if(st==='s'&&!(n>0&&j===k)){step();pres();if(!(await wait(el.dataset.type==='track'?1100:650,id)))return}
+    const tg=pick(el,sel)||(st==='s'?$$('.b.in',el).pop():null);
+    if(tg){const r=rectOf(tg);spotOn(r);const [cx,by]=placeFor(r);actorTo(cx,by)}else spotOff();
+    if(!(await wait(lines.length?620:350,id)))return;
+    for(const t of lines){curLines=[t];pres();bubble(t);$('#actor').classList.add('talk');$('#mini').classList.add('talk');await speak(t,id);if(id!==runId)return;$('#actor').classList.remove('talk');$('#mini').classList.remove('talk');if(!(await wait(220,id)))return}}
+  spotOff();bubble('');$('#actor').classList.add('idle');curLines=[];pres();
+  if(auto&&i<slides.length-1){if(!(await wait(900,id)))return;fwd=true;go(i+1)}}
+function setPause(p){paused=p;try{p?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}astShow()}
+function astShow(){const a=$('#ast');a.textContent=paused?'❚❚ 일시정지 · 스페이스로 다시 재생':auto?'▶ 자동 재생':'수동 진행 · A로 자동 재생';a.classList.toggle('on',i>=2&&(paused||!auto));clearTimeout(astShow.t);if(!paused&&auto){a.classList.add('on');astShow.t=setTimeout(()=>a.classList.remove('on'),1200)}}
 /* 장 전환 배너 */
 let banOn=false,lastCh='';
 function banner(prevEl,el){banOn=false;const c=el.dataset.ch||'',p=prevEl&&prevEl.dataset.ch||'',b=$('#ban');b.classList.remove('go','big');
@@ -957,12 +1019,14 @@ const ttl=el=>(el.dataset.ch||(el.id==='s-start'?'시작 화면':el.id==='s-op'?
 function presTick(){if(!PW||PW.closed){clearInterval(presOpen.iv);return}const s=Math.floor((Date.now()-t0P)/1000),d=PW.document;d.getElementById('tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');d.getElementById('ck').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
 function pres(){if(!PW||PW.closed)return;const d=PW.document,el=slides[i],c=SCR[i]||{s:[]},bs=$$('.b',el),done=bs.filter(x=>x.classList.contains('in')).length;
   d.getElementById('no').textContent=String(i+1).padStart(2,'0')+' / '+slides.length;d.getElementById('ti').textContent=ttl(el);
-  const nb=bs.filter(x=>x.classList.contains('in')).length,cur=nb&&c.st&&c.st[nb-1]?c.st[nb-1]:c.g;d.getElementById('gd').textContent=cur&&cur.length?'말랑이: “'+cur.join(' ')+'”':'';d.getElementById('st').textContent=bs.length?'→ 단계 '+done+' / '+bs.length+(done<bs.length?' (→ 누르면 다음 단계)':' · 다음 장으로'):'';
+  d.getElementById('gd').textContent=(paused?'❚❚ 일시정지 · ':auto?'▶ 자동 · ':'수동 · ')+(curLines.length?'말랑이: “'+curLines.join(' ')+'”':'');d.getElementById('st').textContent=bs.length?'→ 단계 '+done+' / '+bs.length+(done<bs.length?' (→ 누르면 다음 단계)':' · 다음 장으로'):'';
   d.getElementById('sc').innerHTML=c.s.map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('');const n=slides[i+1];d.getElementById('nx').textContent=n?'다음 장: '+ttl(n):'마지막 장'}
 let fwd=false;
 function fs(){const d=document,el=d.documentElement;try{d.fullscreenElement?d.exitFullscreen():el.requestFullscreen().catch(()=>{})}catch(e){}}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
-  if(k==='ArrowRight'||k==='PageDown'||k===' '||(k==='Enter'&&!(document.activeElement&&document.activeElement.matches('button')))){e.preventDefault();next()}
+  if(k===' '){e.preventDefault();if(i>=2)setPause(!paused);else next();return}
+  if(k==='a'||k==='A'||k==='ㅁ'){auto=!auto;astShow();if(auto&&!paused&&$('#actor').classList.contains('idle')&&i<slides.length-1){fwd=true;go(i+1)}return}
+  if(k==='ArrowRight'||k==='PageDown'||(k==='Enter'&&!(document.activeElement&&document.activeElement.matches('button')))){e.preventDefault();next()}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
   else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
   else if(k==='f'||k==='F'||k==='ㄹ')fs();else if(k==='m'||k==='M'||k==='ㅡ')setMute(!muted);else if(k==='v'||k==='V'||k==='ㅍ')setVox(!vox);else if(k==='p'||k==='P'||k==='ㅔ')presOpen()});
