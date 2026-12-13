@@ -817,7 +817,7 @@ ${sprout}
 <ellipse cx="66" cy="92" rx="20" ry="11" transform="rotate(-32 66 92)" fill="#fff" opacity=".55"/><circle cx="90" cy="78" r="5" fill="#fff" opacity=".55"/>
 ${mFace(o.face||[0,"wow","shy","wink","star"][o.stage]||"smile")}
 ${props[o.prop]||''}${crown}</g></svg>`}
-const AV={me:charC({}),s0:charC({stage:0}),s1:charC({stage:1,evo:1}),s2:charC({stage:2,evo:1}),s3:charC({stage:3,evo:1}),s4:charC({stage:4,evo:1}),
+const AV={me:charC({}),s0:charC({stage:0}),s1:charC({stage:1,prop:'none'}),s2:charC({stage:2,prop:'none'}),s3:charC({stage:3}),s4:charC({stage:4}),
  t1:charC({c:['#8DE8C9','#21B98F'],prop:'glass',face:'smile'}),t2:charC({c:['#FFE08A','#F5B400'],prop:'ribbon',face:'smile'}),t3:charC({c:['#A9C0FF','#4E7CFF'],prop:'tie',face:'smile'}),t4:charC({c:['#CDB8FF','#8C6BF0'],prop:'pencil',face:'smile'}),t5:charC({c:['#FFC9A8','#FF7A3D'],prop:'none',face:'smile'})};
 $$('[data-av]').forEach(e=>e.innerHTML=AV[e.dataset.av]);
 const MON='<path d="M14 98 Q6 34 55 16 Q104 34 96 98 L82 86 L68 100 L55 86 L42 100 L28 86Z" fill="#9B8BFF" stroke="#1D2343" stroke-width="5" stroke-linejoin="round"/><path d="M36 30 L28 10 L46 24 M74 30 L82 10 L64 24" fill="#9B8BFF" stroke="#1D2343" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="52" r="9" fill="#fff" stroke="#1D2343" stroke-width="4"/><circle cx="70" cy="52" r="9" fill="#fff" stroke="#1D2343" stroke-width="4"/><circle cx="42" cy="54" r="4" fill="#1D2343"/><circle cx="68" cy="54" r="4" fill="#1D2343"/><path d="M38 74 Q55 64 72 74" stroke="#1D2343" stroke-width="5" fill="none" stroke-linecap="round"/>';
@@ -1021,7 +1021,7 @@ function focusOn(el,tg){camPrev={...cam};const z=rectOf(tg),r={x:(z.x-cam.tx)/ca
 function spotOn(r){const p=16,sp=$('#spot');Object.assign(sp.style,{left:(r.x-p)+'px',top:(r.y-p)+'px',width:(r.w+2*p)+'px',height:(r.h+2*p)+'px'});sp.classList.add('on')}
 const spotOff=()=>$('#spot').classList.remove('on');
 function actorAv(){const k=$('#mini').dataset.av,b=$('#actor .body');if(b.dataset.av!==k){const first=!b.dataset.av;b.dataset.av=k;b.innerHTML=AV[k];
-  if(!first&&!RM){const a=$('#actor'),L=$('#evoL');L.textContent=k==='s4'?'MAX 진화!':'LEVEL UP!';a.classList.remove('evolve');void a.offsetWidth;a.classList.add('evolve');try{audio&&audio()}catch(e){}}}}
+  if(false&&!first&&!RM){const a=$('#actor'),L=$('#evoL');L.textContent=k==='s4'?'MAX 진화!':'LEVEL UP!';a.classList.remove('evolve');void a.offsetWidth;a.classList.add('evolve');try{audio&&audio()}catch(e){}}}}
 function actorTo(cx,by){const a=$('#actor');actorAv();a.classList.remove('idle');a.classList.add('on');
   const moved=!actorXY||Math.hypot(actorXY[0]-cx,actorXY[1]-by)>20;actorXY=[cx,by];a.style.transform=`translate(${cx-88}px,${by-212}px)`;
   if(moved&&!RM){a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');boing()}}
