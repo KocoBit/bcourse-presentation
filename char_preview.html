@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>캐릭터 시안 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+body{margin:0;background:#FFF8EE;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1D2343}
+.wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:36px;max-width:1860px;margin:auto}
+h1{font-size:34px;font-weight:900;margin:32px 36px 0}
+.col{background:#fff;border:4px solid #1D2343;border-radius:28px;box-shadow:0 10px 0 #1D2343;padding:28px}
+.col h2{margin:0 0 4px;font-size:30px;font-weight:900}.col p{margin:0 0 18px;color:#6B6F86;font-size:18px;font-weight:600}
+.tag{display:inline-block;background:#FF5C8A;color:#fff;border-radius:99px;padding:4px 14px;font-size:16px;font-weight:800;margin-left:8px;vertical-align:middle}
+.main{height:300px;display:flex;justify-content:center;background:#FFF1F5;border-radius:20px}
+.main svg{height:300px}
+.lbl{font-size:16px;font-weight:800;color:#6B6F86;margin:18px 0 8px}
+.row{display:flex;gap:10px;justify-content:space-between}
+.row .c{flex:1;background:#F4F6FF;border-radius:16px;display:flex;flex-direction:column;align-items:center;padding:8px 0 6px}
+.row svg{height:110px}.row span{font-size:13px;font-weight:700;color:#6B6F86}
+.hud{display:flex;align-items:center;gap:14px;border:4px solid #1D2343;border-radius:99px;padding:6px 18px 6px 8px;width:max-content}
+.hud .a{width:46px;height:46px;border-radius:50%;background:#FFE3EC;overflow:hidden;display:flex;justify-content:center}
+.hud .a svg{height:56px;margin-top:2px}.hud b{font-size:18px}
+</style></head><body>
+<h1>캐릭터 시안 3종 — 같은 크기·같은 자리에서 비교</h1>
+<div class="wrap">
+ <div class="col"><h2>A. 다듬은 플랫 일러스트</h2><p>얇은 면, 파스텔, 차분한 사람 캐릭터</p>
+  <div class="main" id="a0"></div><div class="lbl">서포터 4명</div><div class="row" id="a1"></div>
+  <div class="lbl">상단 레벨 표시 크기</div><div class="hud"><div class="a" id="a2"></div><b>LV 5</b></div></div>
+ <div class="col"><h2>B. 3D 말랑 질감</h2><p>그라데이션·광택, 앱 3D 아이콘 느낌</p>
+  <div class="main" id="b0"></div><div class="lbl">서포터 4명</div><div class="row" id="b1"></div>
+  <div class="lbl">상단 레벨 표시 크기</div><div class="hud"><div class="a" id="b2"></div><b>LV 5</b></div></div>
+ <div class="col"><h2>C. 마스코트 '말랑이'<span class="tag">추천</span></h2><p>직접 만든 생명체, 레벨 따라 자람</p>
+  <div class="main" id="c0"></div><div class="lbl">서포터 4명</div><div class="row" id="c1"></div>
+  <div class="lbl">성장 단계 (오프닝·레벨 업에 사용)</div><div class="row" id="c3"></div>
+  <div class="lbl">상단 레벨 표시 크기</div><div class="hud"><div class="a" id="c2"></div><b>LV 5</b></div></div>
+</div>
+<script src="chars.js"></script>
+<script>
+const $=s=>document.getElementById(s);
+const cell=(svg,t)=>`<div class="c">${svg}<span>${t}</span></div>`;
+$('a0').innerHTML=charA({});$('a2').innerHTML=charA({});
+$('a1').innerHTML=[charA({hair:'#6B4433',top:'#FF5C8A',acc:'#FFC93C',style:'short',glass:true}),charA({hair:'#2B2B3A',top:'#FF7FA3',acc:'#fff',style:'pony'}),charA({hair:'#8A5A36',top:'#4E7CFF',acc:'#FFC93C'}),charA({hair:'#1D2343',top:'#4E7CFF',acc:'#21B98F',style:'short'})].map((s,k)=>cell(s,['상업','상업','정보','정보'][k])).join('');
+$('b0').innerHTML=charB({});$('b2').innerHTML=charB({});
+$('b1').innerHTML=[charB({hair:['#8A6450','#4A2E22'],top:['#FF8FB0','#E2416F'],glass:true,acc:'#FFC93C'}),charB({hair:['#4A4A5E','#1E1E2A'],top:['#FF8FB0','#E2416F'],acc:'#fff'}),charB({hair:['#A0703F','#5E3A1C'],top:['#7EA0FF','#3A5FE0'],acc:'#FFC93C'}),charB({hair:['#3A4270','#141936'],top:['#7EA0FF','#3A5FE0'],acc:'#21B98F'})].map((s,k)=>cell(s,['상업','상업','정보','정보'][k])).join('');
+$('c0').innerHTML=charC({});$('c2').innerHTML=charC({});
+$('c1').innerHTML=[charC({c:['#8DE8C9','#21B98F'],prop:'glass'}),charC({c:['#FFE08A','#F5B400'],prop:'ribbon'}),charC({c:['#A9C0FF','#4E7CFF'],prop:'tie'}),charC({c:['#CDB8FF','#8C6BF0'],prop:'pencil'})].map((s,k)=>cell(s,['상업','상업','정보','정보'][k])).join('');
+$('c3').innerHTML=[0,1,2,3,4].map(k=>cell(charC({stage:k,prop:k>=3?'badge':'none'}),['알','아기','새싹','완성','MAX'][k])).join('');
+</script></body></html>
