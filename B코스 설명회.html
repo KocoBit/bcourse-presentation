@@ -438,7 +438,8 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 #spot.on{opacity:1}
 #actor{position:absolute;left:0;top:0;width:176px;height:212px;z-index:26;pointer-events:none;transform:translate(2100px,700px);transition:transform .6s cubic-bezier(.45,0,.2,1),opacity .3s;opacity:0}
 #actor.on{opacity:1}
-#evoL{position:absolute;left:50%;top:-34px;transform:translateX(-50%) scale(0);font:900 40px/1 Pretendard,sans-serif;color:#FFC93C;-webkit-text-stroke:3px #1D2343;paint-order:stroke;white-space:nowrap;opacity:0}
+#actor.ghost .body,#actor.ghost #evoL{opacity:0}
+#evoL{position:absolute;z-index:3;left:50%;top:-64px;transform:translateX(-50%) scale(0);font:900 40px/1 Pretendard,sans-serif;color:#FFC93C;-webkit-text-stroke:3px #1D2343;paint-order:stroke;white-space:nowrap;opacity:0}
 #actor.evolve #evoL{animation:evoL 1.6s ease-out}
 @keyframes evoL{15%{transform:translateX(-50%) scale(1.25);opacity:1}30%{transform:translateX(-50%) scale(1)}80%{opacity:1;transform:translateX(-50%) translateY(-30px)}100%{opacity:0;transform:translateX(-50%) translateY(-50px)}}
 #actor.evolve .body{animation:evoB 1s ease-out}
@@ -1021,7 +1022,7 @@ function focusOn(el,tg){camPrev={...cam};const z=rectOf(tg),r={x:(z.x-cam.tx)/ca
 function spotOn(r){const p=16,sp=$('#spot');Object.assign(sp.style,{left:(r.x-p)+'px',top:(r.y-p)+'px',width:(r.w+2*p)+'px',height:(r.h+2*p)+'px'});sp.classList.add('on')}
 const spotOff=()=>$('#spot').classList.remove('on');
 function actorAv(){const k=$('#mini').dataset.av,b=$('#actor .body');if(b.dataset.av!==k){const first=!b.dataset.av;b.dataset.av=k;b.innerHTML=AV[k];
-  if(false&&!first&&!RM){const a=$('#actor'),L=$('#evoL');L.textContent=k==='s4'?'MAX 진화!':'LEVEL UP!';a.classList.remove('evolve');void a.offsetWidth;a.classList.add('evolve');try{audio&&audio()}catch(e){}}}}
+  if(!first&&!RM){const a=$('#actor'),L=$('#evoL');L.textContent=k==='s4'?'MAX 진화!':'LEVEL UP!';a.classList.remove('evolve');void a.offsetWidth;a.classList.add('evolve');try{audio&&audio()}catch(e){}}}}
 function actorTo(cx,by){const a=$('#actor');actorAv();a.classList.remove('idle');a.classList.add('on');
   const moved=!actorXY||Math.hypot(actorXY[0]-cx,actorXY[1]-by)>20;actorXY=[cx,by];a.style.transform=`translate(${cx-88}px,${by-212}px)`;
   if(moved&&!RM){a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');boing()}}
@@ -1044,16 +1045,17 @@ function placeFor(r,el,lines){const R=r.x+r.w,Bt=r.y+r.h,mx=r.x+r.w/2,my=r.y+r.h
       if(!best||sc<best[0])best=[sc,cx,by,mode]}}
   if(!best)return [Math.min(1800,R+110),Math.max(360,Math.min(1068,Bt))];
   bubMode=best[3];return [best[1],best[2]]}
-function bubble(t){const b=$('#abub'),tt=$('#abT');if(!t){b.classList.remove('on');return}
+function trkGhost(){const a=$('#actor'),T=rectOf($('#trk')),wx=T.x+parseFloat($('#tkw').style.left||0),wy=T.y-8;a.classList.add('ghost','on');a.classList.remove('idle');actorXY=[wx,wy+212];a.style.transform=`translate(${wx-88}px,${wy}px)`;bubMode=wx>1250?'left':'right'}
+function bubble(t){const b=$('#abub'),tt=$('#abT');if(!t){b.classList.remove('on');return}if($('#actor').classList.contains('ghost'))trkGhost();
   tt.textContent=t;b.classList.remove('side');const [cx,by]=actorXY||[960,900];const bw=b.offsetWidth,bh=b.offsetHeight;
   let x=Math.max(24,Math.min(1896-bw,cx-bw/2));b.style.left=(x-(cx-88))+'px';b.style.bottom='calc(100% + 18px)';b.style.top='auto';b.style.setProperty('--tl',(cx-x)+'px');
   let m=bubMode;if(m==='up'&&by-212-18-bh<16)m=cx+88+16+bw<1900?'right':'left';
-  if(m!=='up'){if(m==='right'&&cx+88+16+bw>1904)m='left';if(m==='left'&&cx-88-16-bw<16)m='right';b.classList.add('side');b.style.left=(m==='right'?176+16:-bw-16)+'px';b.style.bottom='auto';b.style.top='10px'}
+  if(m!=='up'){if(m==='right'&&cx+88+16+bw>1904)m='left';if(m==='left'&&cx-88-16-bw<16)m='right';b.classList.add('side');b.style.left=(m==='right'?176+16:-bw-16)+'px';b.style.bottom='auto';b.style.top=($('#actor').classList.contains('ghost')?(48-bh/2):10)+'px'}
   b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
 function wait(ms,id){return new Promise(res=>{let left=ms,last=performance.now();const tk=()=>{if(id!==runId)return res(false);const n=performance.now();if(!paused)left-=(n-last)*(window.__spd||1);last=n;if(left<=0)return res(true);setTimeout(tk,50)};setTimeout(tk,50)})}
 function speak(t,id){return new Promise(async res=>{const ok=vox&&!muted&&window.speechSynthesis;let fin=false;const end=()=>{if(!fin){fin=true;res()}};
   if(ok){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=koVoice();if(v)u.voice=v;u.pitch=1.15;u.rate=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u);await wait(3000+[...t].length*220,id);end()}catch(e){await wait(1000+[...t].length*110,id);end()}}
-  else{await wait(650+[...t].length*70,id);end()}})}
+  else{await wait(480+[...t].length*52,id);end()}})}
 function stopRun(){runId++;softOff();if(window.speechSynthesis)speechSynthesis.cancel();$('#actor').classList.remove('talk');bubble('')}
 let beatK=0;
 async function runFrom(n,delay,startK){stopRun();const id=runId,el=slides[i],bs=BEATS[i]||[];spotOff();if(!bs.length){$('#actor').classList.remove('on');actorXY=null;return}
@@ -1062,9 +1064,9 @@ async function runFrom(n,delay,startK){stopRun();const id=runId,el=slides[i],bs=
   for(let j=k;j<bs.length;j++){const [st,sel,lines]=bs[j];beatK=j+1;
     if(st==='s'&&!(n>0&&j===k)){step();pres();if(!(await wait(el.dataset.type==='track'?1000:450,id)))return}
     const tg=pick(el,sel)||(st==='s'?$$('.b.in',el).pop():null);
-    let mv=false;if(tg){const [r,m]=focusOn(el,tg);mv=m;const [cx,by]=placeFor(r,el,lines);actorTo(cx,by)}else{bubMode='up';spotOff();softOff();if(cam.s!==1){camReset(el);mv=true}}
+    let mv=false;if(tg){const [r,m]=focusOn(el,tg);mv=m;if(el.dataset.type==='track'){trkGhost()}else{$('#actor').classList.remove('ghost');const [cx,by]=placeFor(r,el,lines);actorTo(cx,by)}}else{$('#actor').classList.remove('ghost');bubMode='up';spotOff();softOff();if(cam.s!==1){camReset(el);mv=true}}
     if(!(await wait(mv?800:(lines.length?280:150),id)))return;
-    for(const t of lines){curLines=[t];pres();bubble(t);$('#actor').classList.add('talk');$('#mini').classList.add('talk');await speak(t,id);if(id!==runId)return;$('#actor').classList.remove('talk');$('#mini').classList.remove('talk');if(!(await wait(110,id)))return}
+    for(const t of lines){curLines=[t];pres();bubble(t);$('#actor').classList.add('talk');$('#mini').classList.add('talk');await speak(t,id);if(id!==runId)return;$('#actor').classList.remove('talk');$('#mini').classList.remove('talk');if(!(await wait(70,id)))return}
     beatK=j+1;if(!auto&&j<bs.length-1){$('#actor').classList.add('idle');return}}
   spotOff();softOff();bubble('');$('#actor').classList.add('idle');if(i<slides.length-1&&!auto){await wait(900,id);if(id===runId){$('#actor').classList.remove('on');actorXY=null}}curLines=[];pres();
   if(cam.s!==1){camReset(el);if(!(await wait(1000,id)))return}
