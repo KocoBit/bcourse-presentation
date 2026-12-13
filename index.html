@@ -25,7 +25,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 #chap b{color:var(--yl)}
 #me{display:flex;align-items:center;gap:16px;height:72px;padding:0 24px 0 8px;border-radius:36px;background:#fff;border:4px solid var(--ink)}
 #me .mini{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--pk2)}
-#me .mini svg{width:56px;height:68px;margin-top:2px}
+#me .mini{display:flex;justify-content:center;align-items:center}#me .mini svg{width:50px;height:60px;margin-top:4px}
 #me .lv{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;width:76px}
 #me .xp{width:240px;height:18px;border-radius:9px;background:#EFE7D8;overflow:hidden;border:3px solid var(--ink)}
 #me .xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pk),var(--yl));transition:width .6s cubic-bezier(.2,.8,.2,1)}
@@ -133,6 +133,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 .grow .avw{position:relative;width:380px;height:456px}
 .grow .av{width:380px;height:456px;position:relative;z-index:2}
 .show .grow .av{animation:land .8s cubic-bezier(.3,1.1,.5,1) both}
+#op-av.evo{animation:evo .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes evo{0%{transform:scale(.7,1.3);filter:brightness(2.2)}60%{transform:scale(1.15,.88)}100%{transform:none;filter:none}}
 @keyframes land{0%{transform:translateY(-900px) scale(.9,1.25)}58%{transform:translateY(0) scale(1.22,.8)}80%{transform:scale(.95,1.06)}100%{transform:none}}
 .orbit{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;animation:spin 5s linear infinite;opacity:0;transition:opacity .4s}
 .orbit.on{opacity:1}
@@ -314,7 +315,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 .endcard{width:720px;padding:40px 48px;flex:none}
 .endcard .hd{display:flex;align-items:center;gap:28px}
 .endcard .av{width:170px;height:204px;background:var(--pk2);border-radius:28px;border:4px solid var(--ink);overflow:hidden}
-.endcard .av svg{margin-top:16px}
+.endcard .av svg{margin-top:6px;transform:scale(.92)}
 .endcard .nm{font-size:48px;font-weight:900}
 .endcard .nm small{display:block;font-size:28px;color:var(--mut);font-weight:700;margin-top:6px}
 .endcard .stats{width:100%;gap:16px;margin-top:30px}
@@ -392,7 +393,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
   <i class="blob" style="right:-100px;top:120px;width:380px;height:380px;background:var(--mt2)"></i>
   <i class="blob" style="left:180px;bottom:-160px;width:420px;height:420px;background:var(--yl2)"></i>
   <i class="blob" style="right:260px;bottom:-120px;width:300px;height:300px;background:var(--sky2)"></i>
-  <div class="av bob" data-av="me" style="position:relative"></div>
+  <div class="av bob" data-av="s2" style="position:relative"></div>
   <div class="logo" style="position:relative"><span>B</span>코스<small>키우기</small></div>
   <div class="tag" style="position:relative">금융정보과 2학년 · 1년 육성 시뮬레이션</div>
   <button id="startBtn" data-i style="position:relative">▶ START</button>
@@ -412,7 +413,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
       <div class="dots" id="op-dots"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="stamp" id="op-stamp">절반 클리어!</div>
     </div></div>
-    <div class="sc" id="op-d"><div class="lvl" id="op-lv">레벨 업!</div><div class="grow"><div class="avw"><div class="orbit" id="op-orb"><i style="left:250px;top:-30px">★</i><i style="left:530px;top:250px">★</i><i style="left:250px;top:530px">★</i><i style="left:-30px;top:250px">★</i></div><div class="av" data-av="me"></div></div><div>
+    <div class="sc" id="op-d"><div class="lvl" id="op-lv">레벨 업!</div><div class="grow"><div class="avw"><div class="orbit" id="op-orb"><i style="left:250px;top:-30px">★</i><i style="left:530px;top:250px">★</i><i style="left:250px;top:530px">★</i><i style="left:-30px;top:250px">★</i></div><div class="av" data-av="s2" id="op-av"></div></div><div>
       <div class="stats" id="op-stats">
         <div class="st"><span>엑셀력</span><div class="g"><i style="background:var(--mt)"></i></div><em>Lv.?</em></div>
         <div class="st"><span>회계력</span><div class="g"><i style="background:var(--sky)"></i></div><em>Lv.?</em></div>
@@ -621,7 +622,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 
 <section class="slide" id="s-end" data-type="end" data-ch="ENDING">
   <div class="endcard card rv">
-    <div class="hd"><div class="av" data-av="me"></div><div class="nm">2학년 끝, 나의 캐릭터<small>B코스 · 취업 준비 완료</small></div></div>
+    <div class="hd"><div class="av" data-av="s4"></div><div class="nm">2학년 끝, 나의 캐릭터<small>B코스 · 취업 준비 완료</small></div></div>
     <div class="stats" id="end-stats">
       <div class="st"><span>엑셀력</span><div class="g"><i style="background:var(--mt)" data-w="95"></i></div><em>MAX</em></div>
       <div class="st"><span>회계력</span><div class="g"><i style="background:var(--sky)" data-w="85"></i></div><em>Lv.8</em></div>
@@ -637,7 +638,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
   </div>
 </section>
 
-<div id="hud"><div id="chap"><b>●</b><span id="chapT"></span></div><div id="me"><div class="mini" data-av="me"></div><div class="lv" id="lvT">LV 1</div><div class="xp"><i id="xp"></i></div></div></div>
+<div id="hud"><div id="chap"><b>●</b><span id="chapT"></span></div><div id="me"><div class="mini" id="mini" data-av="s0"></div><div class="lv" id="lvT">LV 1</div><div class="xp"><i id="xp"></i></div></div></div>
 <div id="pg"></div>
 </div></div>
 
@@ -645,17 +646,44 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 const W=1920,H=1080,stage=document.getElementById('stage'),$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const slides=$$('.slide'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* 캐릭터 (직접 그린 도형) */
-function avatar(o){o=Object.assign({hair:'#3A2E4F',top:'#1D2343',acc:'#FF5C8A',bob:true,glass:false},o);
-  return `<svg viewBox="0 0 200 240"><path d="${o.bob?'M34 112 Q30 28 100 28 Q170 28 166 112 L168 160 Q134 172 100 172 Q66 172 32 160Z':'M46 100 Q44 34 100 34 Q156 34 154 100Z'}" fill="${o.hair}"/>
-  <path d="M26 240 Q26 172 100 168 Q174 172 174 240Z" fill="${o.top}"/><path d="M78 170 L100 200 L122 170Z" fill="#fff"/><path d="M90 196 l10 12 l10-12 l-10-8z" fill="${o.acc}"/>
-  <rect x="88" y="140" width="24" height="30" rx="8" fill="#FFD9C4"/><circle cx="100" cy="100" r="54" fill="#FFE3D3"/>
-  <path d="M44 98 Q46 40 100 40 Q154 40 156 98 Q134 70 104 70 Q96 82 76 80 Q58 84 44 98Z" fill="${o.hair}"/>
-  <ellipse cx="80" cy="108" rx="6.5" ry="8.5" fill="#1D2343"/><ellipse cx="120" cy="108" rx="6.5" ry="8.5" fill="#1D2343"/><circle cx="82" cy="105" r="2.4" fill="#fff"/><circle cx="122" cy="105" r="2.4" fill="#fff"/>
-  ${o.glass?'<g fill="none" stroke="#1D2343" stroke-width="4"><circle cx="80" cy="108" r="15"/><circle cx="120" cy="108" r="15"/><path d="M95 108h10"/></g>':''}
-  <circle cx="68" cy="126" r="9" fill="#FF9DB5" opacity=".65"/><circle cx="132" cy="126" r="9" fill="#FF9DB5" opacity=".65"/>
-  <path d="M90 128 Q100 137 110 128" stroke="#1D2343" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`}
-const AV={me:avatar({}),t1:avatar({hair:'#5B3A2E',top:'#FF5C8A',acc:'#FFC93C',bob:false,glass:true}),t2:avatar({hair:'#2B2B3A',top:'#FF5C8A',acc:'#FFFFFF'}),t3:avatar({hair:'#7A4E2D',top:'#4E7CFF',acc:'#FFC93C'}),t4:avatar({hair:'#1D2343',top:'#4E7CFF',acc:'#21B98F',bob:false})};
+/* 캐릭터: 마스코트 말랑이 (직접 그린 도형) */
+let _gid=0;
+/* C. 마스코트 '말랑이' (직접 만든 생명체) */
+function charC(o){o=Object.assign({c:['#FFA3BF','#FF5C8A'],stage:3,prop:'badge'},o);const g='c'+(_gid++);
+const dark=o.c[1];
+const defs=`<defs><radialGradient id="${g}b" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${o.c[0]}"/><stop offset="1" stop-color="${o.c[1]}"/></radialGradient></defs>`;
+const shadow='<ellipse cx="100" cy="228" rx="58" ry="8" fill="#1D2343" opacity=".13"/>';
+if(o.stage===0) return `<svg viewBox="0 0 200 240">${defs}${shadow}
+<path d="M100 60 C142 60 160 128 160 166 C160 204 134 224 100 224 C66 224 40 204 40 166 C40 128 58 60 100 60Z" fill="#FFF6E6" stroke="#1D2343" stroke-width="5"/>
+<path d="M54 150 l16 -10 l12 12 l14 -12 l12 12 l14 -12 l12 12 l12 -8" fill="none" stroke="#1D2343" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="76" cy="186" r="8" fill="${o.c[0]}"/><circle cx="122" cy="196" r="6" fill="#FFC93C"/><circle cx="110" cy="96" r="5" fill="#21B98F"/>
+<ellipse cx="78" cy="98" rx="10" ry="16" transform="rotate(20 78 98)" fill="#fff" opacity=".8"/></svg>`;
+const s=o.stage===1?.72:1, ty=0;
+const sprout=o.stage>=2?`<path d="M100 56 C100 42 98 34 101 24" stroke="#16946F" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M101 30 C88 12 66 14 62 28 C76 38 92 38 101 30Z" fill="#21B98F" stroke="#16946F" stroke-width="3"/>
+<path d="M101 34 C110 20 128 20 132 30 C122 40 110 40 101 34Z" fill="#5FD3AE" stroke="#16946F" stroke-width="3"/>`
+ :`<path d="M100 56 C100 46 100 42 102 36" stroke="#16946F" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="108" cy="36" rx="8" ry="5" fill="#21B98F" transform="rotate(-20 108 36)"/>`;
+const crown=o.stage>=4?`<path d="M72 44 L78 14 L92 32 L100 8 L108 32 L122 14 L128 44Z" fill="#FFC93C" stroke="#1D2343" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="30" r="4" fill="#FF5C8A"/>`:'';
+const props={
+ badge:`<g transform="translate(140 190)"><circle r="15" fill="#FFC93C" stroke="#1D2343" stroke-width="3.5"/><path d="M0 -8 l2.6 5.4 l6 .8 l-4.4 4.2 l1.1 6 l-5.3 -2.9 l-5.3 2.9 l1.1 -6 l-4.4 -4.2 l6 -.8z" fill="#fff"/></g>`,
+ glass:`<g fill="rgba(255,255,255,.25)" stroke="#1D2343" stroke-width="4"><circle cx="76" cy="132" r="18"/><circle cx="124" cy="132" r="18"/></g><path d="M94 130h12" stroke="#1D2343" stroke-width="4"/>`,
+ tie:`<path d="M92 178 h16 l-3 7 l6 22 l-11 9 l-11 -9 l6 -22z" fill="#1D2343"/>`,
+ ribbon:`<g transform="translate(134 78) rotate(18)"><path d="M0 0 l-18 -11 v22z M0 0 l18 -11 v22z" fill="#FFC93C" stroke="#1D2343" stroke-width="3" stroke-linejoin="round"/><circle r="5" fill="#FFC93C" stroke="#1D2343" stroke-width="3"/></g>`,
+ pencil:`<g transform="translate(168 168) rotate(25)"><rect x="-6" y="-34" width="12" height="44" rx="2" fill="#FFC93C" stroke="#1D2343" stroke-width="3"/><path d="M-6 10 l6 12 l6 -12z" fill="#FFE3C4" stroke="#1D2343" stroke-width="3" stroke-linejoin="round"/></g>`,
+ none:''};
+return `<svg viewBox="0 0 200 240">${defs}${shadow}<g transform="translate(${100-100*s} ${ty+ (1-s)*228}) scale(${s})">
+${o.stage>=2?`<ellipse cx="22" cy="150" rx="13" ry="19" transform="rotate(35 22 150)" fill="${dark}" stroke="#1D2343" stroke-width="4.5"/><ellipse cx="178" cy="150" rx="13" ry="19" transform="rotate(-35 178 150)" fill="${dark}" stroke="#1D2343" stroke-width="4.5"/>`:''}
+<ellipse cx="74" cy="218" rx="20" ry="11" fill="${dark}" stroke="#1D2343" stroke-width="4.5"/><ellipse cx="126" cy="218" rx="20" ry="11" fill="${dark}" stroke="#1D2343" stroke-width="4.5"/>
+${sprout}
+<path d="M100 54 C150 54 178 104 178 156 C178 200 146 220 100 220 C54 220 22 200 22 156 C22 104 50 54 100 54Z" fill="url(#${g}b)" stroke="#1D2343" stroke-width="5"/>
+<ellipse cx="66" cy="92" rx="20" ry="11" transform="rotate(-32 66 92)" fill="#fff" opacity=".55"/><circle cx="90" cy="78" r="5" fill="#fff" opacity=".55"/>
+<ellipse cx="76" cy="132" rx="10" ry="13" fill="#1D2343"/><ellipse cx="124" cy="132" rx="10" ry="13" fill="#1D2343"/>
+<circle cx="79.5" cy="127" r="4" fill="#fff"/><circle cx="127.5" cy="127" r="4" fill="#fff"/><circle cx="73" cy="138" r="1.8" fill="#fff"/><circle cx="121" cy="138" r="1.8" fill="#fff"/>
+<ellipse cx="56" cy="154" rx="12" ry="7" fill="#fff" opacity=".45"/><ellipse cx="144" cy="154" rx="12" ry="7" fill="#fff" opacity=".45"/>
+<path d="M90 152 Q100 164 110 152" stroke="#1D2343" stroke-width="5" fill="#C8406A" stroke-linecap="round" stroke-linejoin="round"/>
+${props[o.prop]||''}${crown}</g></svg>`}
+const AV={me:charC({}),s0:charC({stage:0}),s1:charC({stage:1,prop:'none'}),s2:charC({stage:2,prop:'none'}),s3:charC({stage:3}),s4:charC({stage:4}),
+ t1:charC({c:['#8DE8C9','#21B98F'],prop:'glass'}),t2:charC({c:['#FFE08A','#F5B400'],prop:'ribbon'}),t3:charC({c:['#A9C0FF','#4E7CFF'],prop:'tie'}),t4:charC({c:['#CDB8FF','#8C6BF0'],prop:'pencil'})};
 $$('[data-av]').forEach(e=>e.innerHTML=AV[e.dataset.av]);
 const MON='<path d="M14 98 Q6 34 55 16 Q104 34 96 98 L82 86 L68 100 L55 86 L42 100 L28 86Z" fill="#9B8BFF" stroke="#1D2343" stroke-width="5" stroke-linejoin="round"/><path d="M36 30 L28 10 L46 24 M74 30 L82 10 L64 24" fill="#9B8BFF" stroke="#1D2343" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="52" r="9" fill="#fff" stroke="#1D2343" stroke-width="4"/><circle cx="70" cy="52" r="9" fill="#fff" stroke="#1D2343" stroke-width="4"/><circle cx="42" cy="54" r="4" fill="#1D2343"/><circle cx="68" cy="54" r="4" fill="#1D2343"/><path d="M38 74 Q55 64 72 74" stroke="#1D2343" stroke-width="5" fill="none" stroke-linecap="round"/>';
 $$('[data-mon]').forEach(e=>e.innerHTML=MON);
@@ -683,7 +711,7 @@ function countUp(el){const to=+el.dataset.count;if(RM){el.textContent=to;return}
 function go(n){n=Math.max(0,Math.min(slides.length-1,n));clearT();i=n;slides.forEach((el,k)=>el.classList.toggle('on',k===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
   const el=slides[i],hide=i<2;$('#hud').style.opacity=hide?0:1;$('#pg').style.display=hide?'none':'';
   $('#pg').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-  $('#chapT').textContent=el.dataset.ch||'';$('#lvT').textContent=i===slides.length-1?'MAX':'LV '+Math.max(1,i-1);$('#xp').style.width=Math.max(0,Math.min(100,(i-1)/(slides.length-2)*100))+'%';
+  {const f=i/(slides.length-1),k=i===slides.length-1?4:f<.25?1:f<.5?2:3,m=$('#mini');if(m.dataset.av!=='s'+k){m.dataset.av='s'+k;m.innerHTML=AV['s'+k]}}$('#chapT').textContent=el.dataset.ch||'';$('#lvT').textContent=i===slides.length-1?'MAX':'LV '+Math.max(1,i-1);$('#xp').style.width=Math.max(0,Math.min(100,(i-1)/(slides.length-2)*100))+'%';
   enter(el)}
 function enter(el){
   $$('.rv,.b,.strike,.hl',el).forEach(e=>e.classList.remove('in'));[...el.classList].filter(c=>/^s-/.test(c)).forEach(c=>el.classList.remove(c));void el.offsetWidth;
@@ -724,7 +752,7 @@ function playOp(){
   const wipe=(c,id)=>{wp.className='';void wp.offsetWidth;wp.className='go '+c;whoosh();later(250,()=>sc(id))};
   /* 초기화 */
   sc('');ray(null);cd.className='';words.forEach(w=>w.classList.remove('in'));bar.style.transition='none';bar.style.width='0';pc.textContent='0';$('#op-st').textContent='불러오는 중…';
-  dots.forEach(d=>d.classList.remove('on'));$$('#op-dots .plusfx').forEach(x=>x.remove());$('#op-stamp').classList.remove('in');
+  dots.forEach(d=>d.classList.remove('on'));$$('#op-dots .plusfx').forEach(x=>x.remove());$('#op-stamp').classList.remove('in');$('#op-av').innerHTML=AV.s2;$('#op-av').classList.remove('evo');
   st.forEach(x=>x.style.width='0');em.forEach(e=>e.textContent='Lv.?');cap.textContent='';$('#op-lv').classList.remove('in');$('#op-orb').classList.remove('on');
   md.forEach(m=>{m.classList.remove('in');m.style.transition='none';m.style.opacity=m.classList.contains('big')?'':'0';if(!m.classList.contains('big')){const a=Math.random()*Math.PI*2;m.style.transform=`translate(${Math.cos(a)*1400}px,${Math.sin(a)*900}px) rotate(${Math.random()*720-360}deg) scale(.5)`}});
   $('#op-mcap').classList.remove('in');$('#op-cta').classList.remove('press');$('#flash').classList.remove('on');CF.clear();
@@ -750,7 +778,7 @@ function playOp(){
   later(7400,()=>{wipe('k','op-d');ray('pk')});
   later(8080,()=>{boom();shake();CF.burst(580,820,60,14)});
   [55,40,30,30].forEach((w,k)=>later(8300+k*200,()=>{st[k].style.width=w+'%';em[k].textContent='Lv.'+Math.round(w/10);tone(523+k*110,.16,{type:'triangle',v:.16})}));
-  later(9100,()=>{$('#op-lv').classList.add('in');$('#op-orb').classList.add('on');cap.innerHTML='지금은 <span class="pk">절반</span>. 1년이면 <span class="mt">MAX</span>.';lvup();shake();CF.burst(960,250,140,24);CF.sparkle(960,250,14,360)});
+  later(9100,()=>{$('#op-av').innerHTML=AV.s3;$('#op-av').classList.remove('evo');void $('#op-av').offsetWidth;$('#op-av').classList.add('evo');$('#op-lv').classList.add('in');$('#op-orb').classList.add('on');cap.innerHTML='지금은 <span class="pk">절반</span>. 1년이면 <span class="mt">MAX</span>.';lvup();shake();CF.burst(960,250,140,24);CF.sparkle(960,250,14,360)});
   /* 10.0 배지가 모인다 */
   later(10000,()=>{wipe('','op-e');ray('')});
   const sm=md.filter(m=>!m.classList.contains('big'));
