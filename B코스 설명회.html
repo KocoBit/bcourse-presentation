@@ -350,8 +350,18 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 .endcard .st .g{height:30px;border-width:3px}
 .endcard .bds{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
 .endcard .bds i{font-style:normal;height:46px;padding:0 16px;border-radius:23px;border:3px solid var(--ink);font-size:26px;font-weight:800;display:flex;align-items:center;background:var(--yl2)}
-.endr .t1{font-size:110px}
-.endr .cta{margin-top:50px}
+.endr{width:880px}
+.endr .kick{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:900;color:var(--mut)}.endr .kick b{background:var(--pk);color:#fff;border:3px solid var(--ink);border-radius:99px;padding:4px 18px;font-size:26px;animation:pulse 1s ease-in-out infinite}
+.endr .t1{font-size:100px;line-height:1.08;margin-top:10px}
+.endr .good{display:grid;gap:14px;margin-top:30px}
+.endr .gd{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700}
+.endr .gd b{font-weight:900;background:linear-gradient(transparent 62%,var(--yl2) 62%)}
+.endr .gd i{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);color:#fff;font-style:normal;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center}
+.endr .team{display:flex;align-items:flex-end;gap:6px;margin-top:30px}
+.endr .team .av{width:96px;height:115px}.endr .team .av.me{width:130px;height:156px}
+.endr .team .av:nth-child(2){animation-delay:-.3s}.endr .team .av:nth-child(4){animation-delay:-.6s}.endr .team .av:nth-child(5){animation-delay:-.9s}
+.endr .go{margin-top:20px;font-size:38px;font-weight:700}.endr .go b{font-weight:900}
+.endr .go .ck{display:inline-block;margin-left:8px;padding:2px 20px;border:4px solid var(--pk);border-radius:16px;color:var(--pk);font-weight:900;transform:rotate(-4deg)}
 
 /* 5 아이템 등급 (컴활 vs 산업기사) */
 .tier{display:grid;grid-template-columns:600px 1fr;gap:50px;margin-top:40px}
@@ -651,9 +661,16 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
     <div class="bds"><i>사무자동화산업기사</i><i>컴활 2급</i><i>ITQ 마스터</i><i>전산회계 1·2급</i><i>한국사</i><i>틴매경</i></div>
   </div>
   <div class="endr">
-    <div class="t1 rv">이어하시겠습니까?</div>
-    <div class="cta rv">▶ B코스</div>
-    <div class="lead rv gap2">질문 받겠습니다</div>
+    <div class="kick rv">이어하시겠습니까? <b>▶ YES</b></div>
+    <div class="t1 rv">같이 키우자,<br><span class="pk">B코스!</span></div>
+    <div class="good">
+      <div class="gd rv"><i style="background:var(--pk)">★</i><span><b>사무자동화산업기사</b> · 국가기술자격 + 16학점</span></div>
+      <div class="gd rv"><i style="background:var(--yl);color:var(--ink)">8</i><span>분기마다 1개, <b>자격증 배지 8개</b></span></div>
+      <div class="gd rv"><i style="background:var(--mt)">₩</i><span>응시료·방과후비 <b>페이백</b></span></div>
+      <div class="gd rv"><i style="background:var(--sky)">4</i><span>전담 선생님 4명이 <b>끝까지 함께</b></span></div>
+    </div>
+    <div class="team rv"><div class="av bob" data-av="t1"></div><div class="av bob" data-av="t2"></div><div class="av bob me" data-av="s4"></div><div class="av bob" data-av="t3"></div><div class="av bob" data-av="t4"></div></div>
+    <div class="go rv">잠시 후 <b>희망 조사서</b>에 <span class="ck">B코스 ✔</span></div>
   </div>
 </section>
 
