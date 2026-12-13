@@ -429,6 +429,8 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
 @keyframes blink{50%{opacity:0}}
 #me .mini.talk svg{animation:talk .32s ease-in-out infinite alternate}
 @keyframes talk{from{transform:translateY(2px) scaleY(.94)}to{transform:translateY(-3px) scaleY(1.05)}}
+#tip.st{right:auto;left:1150px;top:250px;transform-origin:0 50%}
+#tip.st:after{right:auto;left:-17px;transform:rotate(-135deg)}
 /* 장 전환 배너 */
 #ban{position:absolute;left:0;right:0;top:440px;height:200px;z-index:30;pointer-events:none;display:none}
 #ban.go{display:block}
@@ -876,7 +878,7 @@ function playOp(){
 }
 /* 진행: 남은 단계(.b)가 있으면 먼저 */
 function step(){const el=slides[i],b=$$('.b',el).find(x=>!x.classList.contains('in'));if(!b)return false;
-  b.classList.add('in');$$('.strike,.hl',b).forEach(x=>x.classList.add('in'));
+  b.classList.add('in');$$('.strike,.hl',b).forEach(x=>x.classList.add('in'));guideStep($$('.b',el).indexOf(b));
   if(b.dataset.act){el.classList.add('s-'+b.dataset.act);coin()}else pop();
   $$('[data-count]',b).forEach(e=>countUp(e));
   if(el.dataset.type==='track')tkStep(+b.dataset.q);
@@ -890,30 +892,42 @@ $$('[data-i]').forEach(e=>e.addEventListener('click',ev=>ev.stopPropagation()));
 
 /* 말랑이 가이드 + 발표자 대본 */
 const SCR=[
- {g:'',s:['START를 누르면 20초 오프닝이 자동 재생됩니다.','시작 전에 소리(M)·목소리(V)·전체 화면(F) 확인']},
- {g:'',s:['오프닝 재생 중 · 끝나면 자동으로 다음 장','→ 누르면 건너뛰기']},
- {g:'회사가 제일 많이 찾는 스킬, 맞혀 볼래?',s:['보기 4개 읽고 손 들어 보게 하기: 코딩 · 포토샵 · 엑셀 · 영어','→ 정답 공개: 엑셀. 2023~2025 3년 연속 1위','2위는 포토샵 (잡코리아 채용공고 분석, 한국경제 2026.3)']},
- {g:'공기업이 이 자격증을 얼마나 쳐줄까?',s:['공기업 사무직 채용 138곳 (2026 공고, 패스베리 집계)','컴활 83곳(60%) · 사무자동화산업기사 57곳(41%)','사무자동화산업기사 = B코스에서 따는 바로 그 자격증']},
- {g:'컴활이 더 많은데 왜 산업기사냐고? 등급을 봐!',s:['컴활 2급(엑셀) → 1급(+액세스) → 산업기사(+한글·PPT)','학점은행: 컴활 2급 6 · 1급 14 · 산업기사 16학점','컴활 1·2급은 상위 1개만 인정 · 산업기사 실기에 컴활 범위 포함']},
- {g:'B코스 메인 퀘스트는 딱 하나야.',s:['사무자동화산업기사 · 국가기술자격','과정평가형: 수업 듣고 평가로 취득','기간: 1학년 겨울방학 준비 + 2학년 1년 수업','보상: 산업기사 자격 + 학점은행 16학점']},
- {g:'놀라지 마. 1학년 때 벌써 절반 했어!',s:['필수 능력단위 10개 중 5개는 1학년 수업으로 이미 완료','남은 5개는 2학년 정규 수업 · 방과후에서']},
- {g:'분기마다 배지 하나씩, 같이 모아 보자!',s:['→ 한 번 누를 때마다 한 분기씩 진행','1분기: 컴활 2급(상시) + 전산회계 2급(1월 말)','2분기: 전산회계 1급(6월) + 틴매경(5월) · 3분기: ITQ(8월) · 4분기: 한국사(10월)','2028 1분기: 사무자동화(2~3월) · 2분기: 전산세무 2급(4월)','시험 달은 2027 공고 전 예상치']},
- {g:'입장 조건만 채우면, 외부평가 70점이면 클리어!',s:['입장 조건: 출석 75% 이상 + 능력단위별 내부평가 통과','외부평가: 지필 40 · 실무 60 (한글·PPT·엑셀·액세스)','내부 50% + 외부 50% 평균 80점 이상 합격','내부 90점(→45)이면 외부 70점(→35)으로 합격','첫 도전은 2학년 마친 2~3월, 3학년에 재도전 가능']},
- {g:'혼자가 아니야. 선생님 네 분이 같이 가!',s:['상업 선생님 2 · 정보 선생님 2, 1:1 밀착 관리','정규 수업 · 방과후 · 동아리* · 사업 활동','*동아리는 산업기사 전문 동아리 학생에 한함']},
- {g:'학교가 챙겨 주는 보급품, 열어 볼게!',s:['전용 실습실 · 캠프 연 2회 · 응시료 페이백 · 방과후비 페이백(출석 90% 이상)','매일 아침 NCS · AI 학습 지원 · 대외 활동 · 1:1 밀착 관리','돈과 시간은 학교가, 학생은 출석과 연습']},
- {g:'솔직하게, 더 하는 것도 다 보여 줄게.',s:['수업은 과목 두 개만 다름 (A: 기업과 경영·기업 자원 통합 관리 / B: 컴퓨터 네트워크·정보 처리와 관리)','B가 더 하는 것: 방과후 학기마다 1과목(총무보안관리·SQL작성 40시간), 출석·내부평가, 최종 평가','B가 더 받는 것: 자격 + 16학점 · 선생님 4명 · 보급품 8개']},
- {g:'걱정되는 거 있지? 내가 하나씩 물리칠게!',s:['→ 누를 때마다 걱정 하나씩 격파','자격증 없음 → 겨울방학부터 순서를 짜 둠','학원 → 수업·방과후에서 취득','금융마스터반 → 같이 가능, 겹치면 과제로 대체','한 번에 못 붙으면 → 3학년 재도전']},
- {g:'잘하는 사람 말고, 버틸 사람이면 돼.',s:['공부할 사람 · 열심히 할 사람 · 의지가 있는 사람','잘하는 사람이 아니라 1년을 버틸 마음이 있는 사람']},
- {g:'희망 조사서에서 B코스, 기다릴게!',s:['설명회 끝나면 바로 희망 조사서 작성','B코스에 체크 · 같이 하자']}];
+ {g:["안녕! 나는 말랑이야.", "오늘 B코스, 같이 키워 볼래?"],st:[],s:['START를 누르면 20초 오프닝이 자동 재생됩니다.','시작 전에 소리(M)·목소리(V)·전체 화면(F) 확인']},
+ {g:[],st:[],s:['오프닝 재생 중 · 끝나면 자동으로 다음 장','→ 누르면 건너뛰기']},
+ {g:["회사가 채용 공고에서", "제일 많이 찾는 스킬은 뭘까?", "코딩, 포토샵, 엑셀, 영어!", "손 들어 볼까?"],st:[["정답은 엑셀!"], ["3년 연속 1위래.", "2위는 포토샵이었어."]],s:['보기 4개 읽고 손 들어 보게 하기: 코딩 · 포토샵 · 엑셀 · 영어','→ 정답 공개: 엑셀. 2023~2025 3년 연속 1위','2위는 포토샵 (잡코리아 채용공고 분석, 한국경제 2026.3)']},
+ {g:["공기업 사무직 채용 138곳,", "이 자격증을 얼마나 쳐줄까?"],st:[["컴활은 83곳!", "10곳 중 6곳이 점수를 줘."], ["사무자동화산업기사는 57곳!", "B코스에서 따는 바로 그 자격증이야."]],s:['공기업 사무직 채용 138곳 (2026 공고, 패스베리 집계)','컴활 83곳(60%) · 사무자동화산업기사 57곳(41%)','사무자동화산업기사 = B코스에서 따는 바로 그 자격증']},
+ {g:["컴활이 더 많이 쓰이는데,", "왜 산업기사냐고?"],st:[["나라가 매긴 값을 봐.", "컴활 2급 6학점, 1급 14학점,", "산업기사는 16학점이야!"], ["게다가 산업기사 실기 안에", "컴활 범위가 들어 있어.", "컴활도 같이 챙기는 거지!"]],s:['컴활 2급(엑셀) → 1급(+액세스) → 산업기사(+한글·PPT)','학점은행: 컴활 2급 6 · 1급 14 · 산업기사 16학점','컴활 1·2급은 상위 1개만 인정 · 산업기사 실기에 컴활 범위 포함']},
+ {g:["B코스 메인 퀘스트는 딱 하나!", "바로 사무자동화산업기사야.", "수업 듣고 평가로 따는 과정평가형,", "1학년 겨울방학부터 준비해."],st:[["컴퓨터 배우는 반이 아니라,"], ["취업 기본기를 자격증으로 만드는 반!"], ["한글, PPT, 엑셀, 액세스로", "문서랑 표를 다루는 능력이야."]],s:['사무자동화산업기사 · 국가기술자격','과정평가형: 수업 듣고 평가로 취득','기간: 1학년 겨울방학 준비 + 2학년 1년 수업','보상: 산업기사 자격 + 학점은행 16학점']},
+ {g:["놀라지 마!", "필수 능력단위 10개 중 5개,", "1학년 수업으로 이미 끝냈어.", "남은 5개는 2학년 수업이랑 방과후에서!"],st:[],s:['필수 능력단위 10개 중 5개는 1학년 수업으로 이미 완료','남은 5개는 2학년 정규 수업 · 방과후에서']},
+ {g:["분기마다 배지 하나씩!", "준비는 겹쳐서 같이 해.", "같이 모아 보자!"],st:[["1분기! 겨울방학이 길잖아.", "컴활 2급이랑 전산회계 2급,", "한 번에 두 개!"], ["2분기엔 전산회계 1급이랑", "틴매경까지!"], ["3분기는 ITQ 마스터!"], ["4분기는 한국사 심화!"], ["드디어 메인 퀘스트!", "사무자동화산업기사 최종 평가야."], ["마지막은 전산세무 2급!", "배지 8개, 완성!"]],s:['→ 한 번 누를 때마다 한 분기씩 진행','1분기: 컴활 2급(상시) + 전산회계 2급(1월 말)','2분기: 전산회계 1급(6월) + 틴매경(5월) · 3분기: ITQ(8월) · 4분기: 한국사(10월)','2028 1분기: 사무자동화(2~3월) · 2분기: 전산세무 2급(4월)','시험 달은 2027 공고 전 예상치']},
+ {g:["클리어 조건, 생각보다 단순해!"],st:[["먼저 입장 조건!", "출석 75% 이상,", "그리고 내부평가 통과.", "내부평가는 학교 수업 안에서 봐."], ["외부평가는 지필 40, 실무 60.", "한글, PPT, 엑셀, 액세스야."], ["내부랑 외부, 평균 80점이면 합격!", "내부평가가 90점이면,", "외부평가 70점만 받으면 돼!"]],s:['입장 조건: 출석 75% 이상 + 능력단위별 내부평가 통과','외부평가: 지필 40 · 실무 60 (한글·PPT·엑셀·액세스)','내부 50% + 외부 50% 평균 80점 이상 합격','내부 90점(→45)이면 외부 70점(→35)으로 합격','첫 도전은 2학년 마친 2~3월, 3학년에 재도전 가능']},
+ {g:["B코스는 혼자 키우지 않아!"],st:[["상업 선생님,"], ["두 분!"], ["정보 선생님,"], ["두 분!"], ["수업, 방과후, 동아리, 사업 활동까지", "1:1로 챙겨 주셔."]],s:['상업 선생님 2 · 정보 선생님 2, 1:1 밀착 관리','정규 수업 · 방과후 · 동아리* · 사업 활동','*동아리는 산업기사 전문 동아리 학생에 한함']},
+ {g:["B코스에만 있는 보급품 8개!", "전용 실습실, 캠프 연 2회,", "응시료랑 방과후비 페이백,", "매일 아침 NCS, AI 학습 지원,", "대외 활동, 1:1 밀착 관리!", "돈과 시간은 학교가 대 줘.", "우리는 출석이랑 연습만!"],st:[],s:['전용 실습실 · 캠프 연 2회 · 응시료 페이백 · 방과후비 페이백(출석 90% 이상)','매일 아침 NCS · AI 학습 지원 · 대외 활동 · 1:1 밀착 관리','돈과 시간은 학교가, 학생은 출석과 연습']},
+ {g:["솔직하게 말할게.", "A랑 B, 수업은 과목 두 개만 달라."],st:[["B는 조금 더 해.", "학기마다 방과후 1과목,", "출석이랑 내부평가, 최종 평가까지."], ["대신 더 받아!", "산업기사 자격이랑 16학점,", "선생님 4명, 보급품 8개!"], ["조금 더 하고, 더 받는 거지!"]],s:['수업은 과목 두 개만 다름 (A: 기업과 경영·기업 자원 통합 관리 / B: 컴퓨터 네트워크·정보 처리와 관리)','B가 더 하는 것: 방과후 학기마다 1과목(총무보안관리·SQL작성 40시간), 출석·내부평가, 최종 평가','B가 더 받는 것: 자격 + 16학점 · 선생님 4명 · 보급품 8개']},
+ {g:["걱정되는 거 있지?", "내가 하나씩 물리칠게!"],st:[["자격증 하나도 없어도 괜찮아.", "겨울방학부터 순서를 짜 뒀어."], ["학원? 안 다녀도 돼.", "2학년 수업이랑 방과후에서 따!"], ["금융마스터반도 같이 갈 수 있어.", "방과후가 겹치면 과제로 대신해."], ["한 번에 못 붙어도 괜찮아.", "3학년에 다시 도전할 수 있어!"]],s:['→ 누를 때마다 걱정 하나씩 격파','자격증 없음 → 겨울방학부터 순서를 짜 둠','학원 → 수업·방과후에서 취득','금융마스터반 → 같이 가능, 겹치면 과제로 대체','한 번에 못 붙으면 → 3학년 재도전']},
+ {g:["이런 친구를 찾고 있어!"],st:[["공부할 사람!"], ["열심히 할 사람!"], ["그리고 의지가 있는 사람!"], ["잘하는 사람 말고,", "1년 버틸 마음이면 충분해!"]],s:['공부할 사람 · 열심히 할 사람 · 의지가 있는 사람','잘하는 사람이 아니라 1년을 버틸 마음이 있는 사람']},
+ {g:["2학년 끝, 이렇게 자라 있을 거야!", "산업기사에 배지 8개,", "선생님 4명이 끝까지 함께해.", "잠시 후 희망 조사서에서,", "B코스에 체크해 줘!", "같이 키우자!"],st:[],s:['설명회 끝나면 바로 희망 조사서 작성','B코스에 체크 · 같이 하자']}];
 let vox=true,tipT=0;try{if(localStorage.getItem('bc-vox')==='0')vox=false}catch(e){}
-function setVox(v){vox=v;try{localStorage.setItem('bc-vox',v?'1':'0')}catch(e){}$('#vox').textContent=v?'켜짐':'꺼짐';if(!v&&window.speechSynthesis)speechSynthesis.cancel();if(v)say(SCR[i]&&SCR[i].g)}
+function setVox(v){vox=v;try{localStorage.setItem('bc-vox',v?'1':'0')}catch(e){}$('#vox').textContent=v?'켜짐':'꺼짐';if(!v&&window.speechSynthesis)speechSynthesis.cancel();if(v)guide()}
 function koVoice(){if(!window.speechSynthesis)return null;const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));return v.find(x=>/google/i.test(x.name))||v.find(x=>/heami|sunhi|yuna|female|여/i.test(x.name))||v[0]||null}
-function say(t){const m=$('#mini');if(!t||!vox||muted||!window.speechSynthesis){m.classList.remove('talk');return}
+let tq=0,tipBox=null;
+function sayLine(t,done){let fin=false;const end=()=>{if(fin)return;fin=true;done()};
+  if(!vox||muted||!window.speechSynthesis){setTimeout(end,900+[...t].length*95);return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=koVoice();if(v)u.voice=v;u.pitch=1.6;u.rate=1.08;u.volume=1;
-  u.onstart=()=>m.classList.add('talk');u.onend=u.onerror=()=>m.classList.remove('talk');speechSynthesis.speak(u)}catch(e){}}
-function guide(){const g=SCR[i]&&SCR[i].g,tp=$('#tip'),tt=$('#tipT');clearInterval(tipT);tp.classList.remove('on');tt.textContent='';$('#mini').classList.remove('talk');
-  if(window.speechSynthesis)speechSynthesis.cancel();if(!g)return;
-  later(RM?0:(banOn?1000:500),()=>{tp.classList.add('on');say(g);if(RM){tt.textContent=g;return}let k=0;const a=[...g];tipT=setInterval(()=>{tt.textContent=a.slice(0,++k).join('');if(k%2)tick();if(k>=a.length)clearInterval(tipT)},45)})}
+  u.onend=u.onerror=end;speechSynthesis.speak(u);setTimeout(end,2500+[...t].length*200)}catch(e){setTimeout(end,900+[...t].length*95)}}
+function stopTalk(){tq++;clearInterval(tipT);if(window.speechSynthesis)speechSynthesis.cancel();$('#mini').classList.remove('talk');$('#tip').classList.remove('on');$('#tipT').textContent=''}
+function talk(lines,delay,bubble=true){stopTalk();const id=tq;lines=[].concat(lines||[]).filter(Boolean);if(!lines.length)return;let k=0;
+  const tp=$('#tip'),tt=$('#tipT'),mi=$('#mini');tp.classList.toggle('st',i===0);
+  const nx=()=>{if(id!==tq)return;if(k>=lines.length){mi.classList.remove('talk');return}const t=lines[k++];
+    if(bubble){tp.classList.add('on');clearInterval(tipT);tt.textContent='';if(RM)tt.textContent=t;else{let c=0;const a=[...t];tipT=setInterval(()=>{tt.textContent=a.slice(0,++c).join('');if(c%2&&!(vox&&!muted))tick();if(c>=a.length)clearInterval(tipT)},40)}}
+    mi.classList.add('talk');sayLine(t,()=>{if(id!==tq)return;mi.classList.remove('talk');setTimeout(nx,k<lines.length?260:0)})};
+  setTimeout(()=>{if(id===tq)nx()},delay)}
+function say(t){talk(t,0)}
+const OPV=[[4700,'2학년, 어떻게 키울래?'],[7300,'1학년 때 벌써 절반 했어!'],[10900,'분기마다 배지 하나씩!'],[14850,'1년 반 뒤엔 배지 8개!'],[16000,'이어하시겠습니까?']];
+function guide(){stopTalk();const c=SCR[i];if(!c)return;
+  if(slides[i].dataset.type==='op'){if(!RM)OPV.forEach(([ms,t])=>later(ms,()=>talk([t],0,false)));return}
+  talk(c.g,RM?0:(banOn?1000:500))}
+function guideStep(k){const c=SCR[i];if(c&&c.st&&c.st[k])talk(c.st[k],350)}
 /* 장 전환 배너 */
 let banOn=false,lastCh='';
 function banner(prevEl,el){banOn=false;const c=el.dataset.ch||'',p=prevEl&&prevEl.dataset.ch||'',b=$('#ban');b.classList.remove('go','big');
@@ -943,7 +957,7 @@ const ttl=el=>(el.dataset.ch||(el.id==='s-start'?'시작 화면':el.id==='s-op'?
 function presTick(){if(!PW||PW.closed){clearInterval(presOpen.iv);return}const s=Math.floor((Date.now()-t0P)/1000),d=PW.document;d.getElementById('tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');d.getElementById('ck').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
 function pres(){if(!PW||PW.closed)return;const d=PW.document,el=slides[i],c=SCR[i]||{s:[]},bs=$$('.b',el),done=bs.filter(x=>x.classList.contains('in')).length;
   d.getElementById('no').textContent=String(i+1).padStart(2,'0')+' / '+slides.length;d.getElementById('ti').textContent=ttl(el);
-  d.getElementById('gd').textContent=c.g?'말랑이: “'+c.g+'”':'';d.getElementById('st').textContent=bs.length?'→ 단계 '+done+' / '+bs.length+(done<bs.length?' (→ 누르면 다음 단계)':' · 다음 장으로'):'';
+  const nb=bs.filter(x=>x.classList.contains('in')).length,cur=nb&&c.st&&c.st[nb-1]?c.st[nb-1]:c.g;d.getElementById('gd').textContent=cur&&cur.length?'말랑이: “'+cur.join(' ')+'”':'';d.getElementById('st').textContent=bs.length?'→ 단계 '+done+' / '+bs.length+(done<bs.length?' (→ 누르면 다음 단계)':' · 다음 장으로'):'';
   d.getElementById('sc').innerHTML=c.s.map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('');const n=slides[i+1];d.getElementById('nx').textContent=n?'다음 장: '+ttl(n):'마지막 장'}
 let fwd=false;
 function fs(){const d=document,el=d.documentElement;try{d.fullscreenElement?d.exitFullscreen():el.requestFullscreen().catch(()=>{})}catch(e){}}
