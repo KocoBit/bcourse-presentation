@@ -5314,7 +5314,7 @@ async function runFrom(n,delay,startK){stopRun();const id=runId,el=slides[i],bs=
   for(let j=k;j<bs.length;j++){const [st,sel,lines]=bs[j];beatK=j+1;
     if(st==='s'&&!(n>0&&j===k)){step();pres();if(!(await wait(el.dataset.type==='track'?1000:450,id)))return}
     const tg=pick(el,sel)||(st==='s'?$$('.b.in',el).pop():null);
-    let mv=false;if(tg){const [r,m]=focusOn(el,tg);mv=m;if(el.dataset.type==='track'){trkGhost()}else{$('#actor').classList.remove('ghost');const [cx,by]=placeFor(r,el,lines);actorTo(cx,by)}}else{$('#actor').classList.remove('ghost');bubMode='up';spotOff();softOff();if(cam.s!==1){camReset(el);mv=true}}
+    let mv=false;if(tg){const [r,m]=focusOn(el,tg);mv=m;if(el.dataset.type==='track'){trkGhost()}else{$('#actor').classList.remove('ghost');const [cx,by]=placeFor(r,el,lines);actorTo(cx,by)}}else{$('#actor').classList.remove('ghost');bubMode='up';spotOff();softOff();if(cam.s!==1){camReset(el);mv=true}if(j===bs.length-1&&lines.length&&el.dataset.type!=='track'){[...el.children].forEach(c=>{if(!c.matches('.t1'))c.classList.add('soft')});actorTo(960,860);mv=true}}
     if(!(await wait(mv?800:(lines.length?280:150),id)))return;
     for(const t of lines){curLines=[t];pres();bubble(t);$('#actor').classList.add('talk');$('#mini').classList.add('talk');await speak(t,id);if(id!==runId)return;$('#actor').classList.remove('talk');$('#mini').classList.remove('talk');if(!(await wait(50,id)))return}
     beatK=j+1;if(!auto&&j<bs.length-1){$('#actor').classList.add('idle');return}}
