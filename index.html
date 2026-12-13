@@ -918,7 +918,7 @@ function step(){const el=slides[i],b=$$('.b',el).find(x=>!x.classList.contains('
   if(b.classList.contains('ans'))later(150,()=>{kickq()})
   return true}
 const kickq=()=>{tone(160,.18,{to:60,v:.35});tone(1200,.12,{type:'square',v:.06,at:.12})};
-const next=()=>{audio();if(paused)setPause(false);if(slides[i].dataset.type==='op'){fwd=true;go(i+1);return}stopRun();if(!step()){fwd=true;go(i+1)}else{pres();if(i>=2)runFrom($$('.b.in',slides[i]).length,500)}},prev=()=>{if(paused)setPause(false);go(i-1)};
+const next=()=>{audio();if(paused)setPause(false);if(slides[i].dataset.type==='op'){fwd=true;go(i+1);return}const bs=BEATS[i]||[];if(i>=2&&bs.length&&!auto){if(beatK<bs.length)runFrom(0,0,beatK);else{stopRun();fwd=true;go(i+1)}return}stopRun();if(!step()){fwd=true;go(i+1)}else{pres();if(i>=2)runFrom($$('.b.in',slides[i]).length,500)}},prev=()=>{if(paused)setPause(false);go(i-1)};
 $('#startBtn').addEventListener('click',e=>{e.stopPropagation();audio();if(AC&&AC.state==='suspended')AC.resume();go(1)});
 $$('[data-i]').forEach(e=>e.addEventListener('click',ev=>ev.stopPropagation()));
 
@@ -1000,22 +1000,24 @@ function bubble(t){const b=$('#abub'),tt=$('#abT');if(!t){b.classList.remove('on
 function wait(ms,id){return new Promise(res=>{let left=ms,last=performance.now();const tk=()=>{if(id!==runId)return res(false);const n=performance.now();if(!paused)left-=(n-last)*(window.__spd||1);last=n;if(left<=0)return res(true);setTimeout(tk,50)};setTimeout(tk,50)})}
 function speak(t,id){return new Promise(async res=>{const ok=vox&&!muted&&window.speechSynthesis;let fin=false;const end=()=>{if(!fin){fin=true;res()}};
   if(ok){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=koVoice();if(v)u.voice=v;u.pitch=1.15;u.rate=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u);await wait(3000+[...t].length*220,id);end()}catch(e){await wait(1000+[...t].length*110,id);end()}}
-  else{await wait(1200+[...t].length*120,id);end()}})}
+  else{await wait(650+[...t].length*70,id);end()}})}
 function stopRun(){runId++;softOff();if(window.speechSynthesis)speechSynthesis.cancel();$('#actor').classList.remove('talk');bubble('')}
-async function runFrom(n,delay){stopRun();const id=runId,el=slides[i],bs=BEATS[i]||[];spotOff();if(!bs.length){$('#actor').classList.remove('on');actorXY=null;return}
-  let k=0;if(n>0){let c=0;for(;k<bs.length;k++){if(bs[k][0]==='s'&&++c===n)break}}
+let beatK=0;
+async function runFrom(n,delay,startK){stopRun();const id=runId,el=slides[i],bs=BEATS[i]||[];spotOff();if(!bs.length){$('#actor').classList.remove('on');actorXY=null;return}
+  let k=0;if(startK!=null){k=startK;n=0}else if(n>0){let c=0;for(;k<bs.length;k++){if(bs[k][0]==='s'&&++c===n)break}}beatK=k;
   if(!(await wait(delay||0,id)))return;
-  for(let j=k;j<bs.length;j++){const [st,sel,lines]=bs[j];
-    if(st==='s'&&!(n>0&&j===k)){step();pres();if(!(await wait(el.dataset.type==='track'?1100:650,id)))return}
+  for(let j=k;j<bs.length;j++){const [st,sel,lines]=bs[j];beatK=j+1;
+    if(st==='s'&&!(n>0&&j===k)){step();pres();if(!(await wait(el.dataset.type==='track'?1000:450,id)))return}
     const tg=pick(el,sel)||(st==='s'?$$('.b.in',el).pop():null);
     let mv=false;if(tg){const [r,m]=focusOn(el,tg);mv=m;const [cx,by]=placeFor(r);actorTo(cx,by)}else{spotOff();softOff();if(cam.s!==1){camReset(el);mv=true}}
-    if(!(await wait(mv?950:(lines.length?620:350),id)))return;
-    for(const t of lines){curLines=[t];pres();bubble(t);$('#actor').classList.add('talk');$('#mini').classList.add('talk');await speak(t,id);if(id!==runId)return;$('#actor').classList.remove('talk');$('#mini').classList.remove('talk');if(!(await wait(220,id)))return}}
+    if(!(await wait(mv?800:(lines.length?280:150),id)))return;
+    for(const t of lines){curLines=[t];pres();bubble(t);$('#actor').classList.add('talk');$('#mini').classList.add('talk');await speak(t,id);if(id!==runId)return;$('#actor').classList.remove('talk');$('#mini').classList.remove('talk');if(!(await wait(110,id)))return}
+    beatK=j+1;if(!auto&&j<bs.length-1){$('#actor').classList.add('idle');return}}
   spotOff();softOff();bubble('');$('#actor').classList.add('idle');curLines=[];pres();
   if(cam.s!==1){camReset(el);if(!(await wait(1000,id)))return}
   if(auto&&i<slides.length-1){if(!(await wait(900,id)))return;fwd=true;go(i+1)}}
 function setPause(p){paused=p;try{p?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}astShow()}
-function astShow(){const a=$('#ast');a.textContent=paused?'❚❚ 일시정지 · 스페이스로 다시 재생':auto?'▶ 자동 넘김 켜짐':'■ 장 끝에서 대기 · → 로 다음 장';clearTimeout(astShow.t);a.classList.toggle('on',i>=2);if(!paused)astShow.t=setTimeout(()=>a.classList.remove('on'),1500)}
+function astShow(){const a=$('#ast');a.textContent=paused?'❚❚ 일시정지 · 스페이스로 다시 재생':auto?'▶ 자동 넘김 켜짐':'■ 한 단계씩 · → 로 다음';clearTimeout(astShow.t);a.classList.toggle('on',i>=2);if(!paused)astShow.t=setTimeout(()=>a.classList.remove('on'),1500)}
 /* 장 전환 배너 */
 let banOn=false,lastCh='';
 function banner(prevEl,el){banOn=false;const c=el.dataset.ch||'',p=prevEl&&prevEl.dataset.ch||'',b=$('#ban');b.classList.remove('go','big');
